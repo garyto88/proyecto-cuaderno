@@ -9,13 +9,14 @@
  * ARCHIVOS y cambia VERSION para que quede disponible sin conexión desde el inicio.
  * (Aunque no lo agregues, se guarda la primera vez que se abre con internet.)
  */
-var VERSION = 'cuaderno-v11';
+var VERSION = 'cuaderno-v12';
 
 var ARCHIVOS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './css/estilos.css',
+  './js/config.js',
   './js/datos.js',
   './js/app.js',
   './js/calculos.js',
@@ -35,6 +36,7 @@ var ARCHIVOS = [
   './js/pantallas/examenes.js',
   './ejemplos/examen-ejemplo.pdf',
   './js/pantallas/planear.js',
+  './js/pantallas/precios.js',
   './js/pantallas/mas.js',
   './iconos/icono.svg',
   './iconos/icono-192.png',

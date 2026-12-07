@@ -928,6 +928,39 @@ details#nivel-avanzado .nivel-cuenta { background: var(--verde-claro); color: va
   .partes-pdf { grid-template-columns: repeat(3, 1fr); }
 }
 
+/* ---------- Planes y precios ---------- */
+
+.plan-precio {
+  background: var(--superficie); border: 2px solid var(--azul); border-radius: var(--radio); box-shadow: var(--sombra);
+  padding: 18px 18px 8px; margin: 14px 0 8px; text-align: center;
+}
+.plan-etiqueta { display: inline-block; margin: 0 0 6px; padding: 3px 12px; border-radius: 999px; background: var(--ambar-claro); color: var(--ambar); font-size: .85rem; font-weight: 800; }
+.plan-precio h2 { margin: 0; color: var(--azul); font-size: 1.3rem; }
+.plan-cifra { display: flex; justify-content: center; align-items: flex-start; gap: 4px; margin: 6px 0 0; font-size: 4rem; font-weight: 800; line-height: 1; color: var(--texto); }
+.plan-moneda { font-size: 1.8rem; margin-top: 6px; }
+.plan-periodo { align-self: center; text-align: left; font-size: .95rem; font-weight: 700; line-height: 1.2; color: var(--texto-suave); margin-left: 6px; }
+.plan-dia { color: var(--texto-suave); margin: 6px 0 14px; }
+.plan-precio h3 { text-align: left; font-size: 1rem; color: var(--azul-oscuro); border-top: 1px solid var(--borde); padding-top: 12px; margin: 0 0 8px; }
+.plan-incluye { list-style: none; padding: 0; margin: 0; text-align: left; }
+.plan-incluye li { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.plan-incluye svg { flex: none; width: 24px; height: 24px; margin-top: 1px; fill: none; stroke: var(--verde); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.comparacion-semana { border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; background: var(--superficie); }
+.comparacion-encabezado, .comparacion-fila { display: grid; grid-template-columns: 1fr 1fr; }
+.comparacion-encabezado span { padding: 8px 12px; font-weight: 800; font-size: .9rem; }
+.comparacion-encabezado span:first-child { background: var(--fondo); color: var(--texto-suave); }
+.comparacion-encabezado span:last-child { background: var(--azul); color: #fff; }
+.comparacion-fila { border-top: 1px solid var(--borde); }
+.comparacion-fila p { margin: 0; padding: 10px 12px; font-size: .92rem; line-height: 1.35; }
+.comparacion-fila p:first-child { color: var(--texto-suave); background: #FAFBFC; }
+.comparacion-fila p:last-child { font-weight: 600; background: #F5F8FC; }
+
+.opinion-precio { margin-top: 22px; text-align: center; border: 2px solid var(--azul-medio); }
+.opinion-precio h2 { color: var(--azul); font-size: 1.25rem; margin-top: 0; }
+.opinion-precio .boton-grande { margin: 6px auto 10px; }
+.mensaje-encuesta { background: var(--verde-claro); border-radius: 10px; padding: 10px 12px; text-align: left; }
+.mensaje-encuesta[hidden] { display: none; }
+
 /* ---------- Pantallas muy angostas ---------- */
 
 @media (max-width: 359px) {

@@ -7,6 +7,7 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 1. **Regla de redondeo para la boleta (P8):** la maqueta anota 5 si el promedio es menor que 6 y, de 6 en adelante, redondea al entero más cercano (7.5 → 8). ¿Así lo hacen en tu escuela o prefieres otra regla (por ejemplo, truncar)?
 2. **"No entregó" (P7/P8):** en el cálculo cuenta como 5. ¿Te parece bien o prefieres que no cuente?
 3. **PDA de la planeación de ejemplo (P10):** no encontré en línea el texto oficial del PDA de Tecnología 2° para el contenido "Usos e implicaciones de la energía en los procesos técnicos", así que el Word lo marca como "redactado como ejemplo". Si me pasas el PDA exacto de tu Programa sintético (o el de tu programa analítico), lo cambio en `js/planeacion-ejemplo.js` y se vuelve a generar el Word. También conviene que confirmes el campo formativo (puse "De lo Humano y lo Comunitario") y la metodología (Aprendizaje Servicio).
+4. **Precio (P13):** la pantalla muestra "$99 MXN al mes, precio de prueba" y no dice si incluye IVA. En México el precio al público debe mostrarse con impuestos incluidos; para la app real conviene decidir si $99 ya trae IVA. También quedan por decidir (no los puse para no prometer nada): ¿habrá prueba gratis o un plan gratuito limitado (por ejemplo, solo pase de lista)? ¿pago anual con descuento? ¿precio para escuelas completas?
 
 ## Entradas
 
@@ -253,3 +254,18 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P13, Planes y precios ($99 MXN al mes y botón "Me interesa").
 
 **Problemas / notas:** las tarjetas de tipo de pregunta usan `:has()` para pintar el fondo; en navegadores viejos solo se ve la palomita (sigue funcionando).
+
+### 2026-12-07 06:11 (hora de Ciudad de México) — P13. Planes y precios
+
+**Qué se hizo**
+- `js/pantallas/precios.js` (`#/precios`, desde Más y desde "Acerca de"): tarjeta "Plan Docente" con etiqueta **Precio de prueba**, **$99 MXN al mes** ("unos $3.30 al día") y lo que incluye (solo funciones que ya se ven en la demo: pase de lista sin internet, calificación del trimestre en Excel, alumnos que necesitan apoyo con mensaje a la familia, planeaciones en Word y exámenes con hoja de respuestas y clave). Tabla "Lo que cambia en tu semana" (Hoy / Con la app) y tarjeta final "¿Pagarías $99 al mes por esto?" con el botón **Me interesa** y la aclaración de que no se cobra nada ni se piden datos de tarjeta.
+- Textos escritos con la guía de textos de venta: frases concretas, sin cifras ni testimonios inventados.
+- `js/config.js` (nuevo, se adelantó de P14 porque el botón lo necesita): `var URL_ENCUESTA = '';` con instrucciones. Si está vacía, "Me interesa" muestra un mensaje amable en la misma pantalla; si Edgar pone el enlace, abre la encuesta en otra pestaña (agrega `https://` si falta y quita espacios).
+- Registro en `index.html` y `sw.js` v12; ya no quedan pantallas "Próximamente" en `js/app.js`; ruta agregada a `herramientas/revisar.js`.
+- `herramientas/probar-precios.js`: 16 comprobaciones, incluida la encuesta con enlace simulado.
+
+**Verificación:** 30 rutas × 2 tamaños sin errores; las seis pruebas de pantallas sin fallas; revisé capturas a 390 px y escritorio.
+
+**Qué sigue:** P14, `ENCUESTA.md` con las 5 preguntas (el `js/config.js` ya existe).
+
+**Problemas:** ninguno. Ver pregunta 4 para Edgar (IVA, prueba gratis, otros planes).
