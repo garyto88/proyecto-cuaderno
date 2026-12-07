@@ -9,7 +9,7 @@
  *     Cuaderno.registrar('hoy', {
  *       titulo: 'Mi día',          // texto de la barra superior (puede ser función de params)
  *       seccion: 'hoy',            // botón de la barra inferior que se marca
- *       regresar: 'evaluar',       // (opcional) ruta del botón "Regresar"
+ *       regresar: 'evaluar',       // (opcional) ruta del botón "Regresar"; 'atras' = pantalla anterior
  *       sinNavegacion: false,      // (opcional) true oculta barras (pantalla de entrada)
  *       render(params) { return '<p>HTML</p>'; },        // devuelve el HTML
  *       alMostrar(contenedor, params) { ... }            // (opcional) eventos y ajustes
@@ -23,6 +23,20 @@
 
   var pantallas = {};
   var RUTA_INICIAL = 'entrada';
+
+  // Pantallas planeadas que todavía no existen: mientras no se registren, muestran
+  // "Próximamente" (con este título) en lugar de "No encontrada".
+  var RUTAS_PLANEADAS = {
+    grupo: 'Grupo',
+    lista: 'Pase de lista',
+    criterios: 'Mis criterios',
+    captura: 'Captura rápida',
+    trimestre: 'Calificación del trimestre',
+    apoyo: 'Alumnos que necesitan apoyo',
+    planeacion: 'Planeación con IA',
+    examenes: 'Generador de exámenes',
+    precios: 'Planes y precios'
+  };
   var eventoInstalacion = null;
   var temporizadorAviso = null;
 
@@ -159,6 +173,15 @@
     var titulo = document.getElementById('titulo-pantalla');
     var regresar = document.getElementById('boton-regresar');
 
+    if (!def && RUTAS_PLANEADAS[ruta.nombre]) {
+      def = {
+        titulo: RUTAS_PLANEADAS[ruta.nombre],
+        seccion: null,
+        regresar: 'atras',
+        render: function () { return App.proximamente(); }
+      };
+    }
+
     if (!def) {
       def = {
         titulo: 'No encontrada',
@@ -179,7 +202,15 @@
 
     if (def.regresar) {
       regresar.hidden = false;
-      regresar.onclick = function () { App.ir(def.regresar); };
+      regresar.onclick = function () {
+        // 'atras' = pantalla anterior (si se llegó desde la app); si no, Mi día.
+        if (def.regresar === 'atras') {
+          if (cambiosInternos > 0) history.back();
+          else App.ir('hoy');
+        } else {
+          App.ir(def.regresar);
+        }
+      };
     } else {
       regresar.hidden = true;
       regresar.onclick = null;
@@ -212,7 +243,8 @@
     mostrar.yaMostro = true;
   }
 
-  window.addEventListener('hashchange', mostrar);
+  var cambiosInternos = 0;
+  window.addEventListener('hashchange', function () { cambiosInternos++; mostrar(); });
   document.addEventListener('DOMContentLoaded', mostrar);
 
   // ---------- Instalación (PWA) ----------

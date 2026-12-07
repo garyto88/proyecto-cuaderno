@@ -242,6 +242,72 @@ body.sin-navegacion .contenido { padding-bottom: 16px; }
 .aviso-flotante.visible { opacity: 1; transform: translate(-50%, 0); }
 body.sin-navegacion .aviso-flotante { bottom: calc(var(--seguro-abajo) + 16px); }
 
+/* ---------- Comunes de pantallas ---------- */
+
+.titulo-seccion { font-size: 1.1rem; margin: 24px 0 12px; color: var(--texto); }
+.boton-chico { min-height: 48px; padding: 8px 16px; font-size: .95rem; border-radius: 10px; }
+.boton-chico svg { width: 20px; height: 20px; }
+
+/* ---------- Mi día ---------- */
+
+.saludo { margin-bottom: 4px; }
+.saludo h2 { font-size: 1.5rem; margin-bottom: 4px; }
+.saludo-fecha { color: var(--texto-suave); font-size: .95rem; margin-bottom: 2px; }
+.saludo-resumen { margin: 0; }
+.nota-dia {
+  background: var(--azul-claro); border-radius: 12px; padding: 12px 14px;
+  font-size: .95rem; margin-bottom: 12px;
+}
+
+.lista-clases { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.clase {
+  display: flex; gap: 14px;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio);
+  box-shadow: var(--sombra); padding: 16px;
+}
+.clase-hora {
+  flex: none; width: 56px; display: flex; flex-direction: column; align-items: flex-start;
+  border-right: 2px solid var(--borde); padding-right: 10px;
+}
+.clase-hora strong { font-size: 1.1rem; }
+.clase-hora span { color: var(--texto-suave); font-size: .9rem; }
+.clase-cuerpo { flex: 1; min-width: 0; }
+.clase-titulo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.clase-grupo {
+  font-size: 1.35rem; font-weight: 800; color: var(--texto);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.clase-grupo::before {
+  content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--color-grupo, var(--azul));
+}
+.clase-estado {
+  font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em;
+  padding: 2px 9px; border-radius: 999px; background: var(--fondo); color: var(--texto-suave);
+}
+.clase-datos { color: var(--texto-suave); font-size: .92rem; margin: 2px 0 12px; }
+.clase-acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+.clase-ahora { border: 2px solid var(--azul); }
+.clase-ahora .clase-estado { background: var(--azul); color: #fff; }
+.clase-ahora .clase-hora { border-right-color: var(--azul); }
+.clase-terminada { opacity: .72; }
+
+.aviso {
+  background: var(--superficie); border: 1px solid var(--borde); border-left: 6px solid var(--azul);
+  border-radius: var(--radio); box-shadow: var(--sombra);
+  padding: 14px 16px; margin-bottom: 12px;
+}
+.aviso-urgente { border-left-color: var(--rojo); }
+.aviso-pendiente { border-left-color: #C77800; }
+.aviso-encabezado { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.aviso-encabezado h3 { margin: 0; font-size: 1.02rem; }
+.aviso-icono { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--azul-claro); color: var(--azul); }
+.aviso-urgente .aviso-icono { background: var(--rojo-claro); color: var(--rojo); }
+.aviso-pendiente .aviso-icono { background: var(--ambar-claro); color: var(--ambar); }
+.aviso-icono svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.aviso-detalle { margin: 0 0 8px; padding-left: 1.2em; font-size: .95rem; }
+.aviso-detalle li { margin-bottom: 2px; }
+.aviso-sugerencia { color: var(--texto-suave); font-size: .9rem; margin-bottom: 10px; }
+
 /* ---------- Pantallas muy angostas ---------- */
 
 @media (max-width: 359px) {

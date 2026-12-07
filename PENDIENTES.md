@@ -10,7 +10,7 @@ Se hacen en orden. Marcar con `- [x]` al terminar.
 ## Pantallas
 
 - [x] **P2. Entrada:** logotipo provisional y botón "Probar la demostración" (sin contraseña).
-- [ ] **P3. Mi día:** grupos que tocan hoy en orden de horario y avisos (por ejemplo, "3 alumnos con 3 faltas seguidas").
+- [x] **P3. Mi día:** grupos que tocan hoy en orden de horario y avisos (por ejemplo, "3 alumnos con 3 faltas seguidas").
 - [ ] **P4. Mis grupos:** lista de grupos y botón "Importar alumnos desde Excel" (simulado: muestra cómo sería).
 - [ ] **P5. Pase de lista:** un toque por alumno para asistencia, falta, retardo o justificada; resumen al final; aviso de que la versión real funcionará sin internet.
 - [ ] **P6. Mis criterios de evaluación:** el maestro define criterios y porcentajes (ejemplo: prácticas 40 %, proyecto 30 %, participación 15 %, cuaderno 15 %); validar que sumen 100 %.

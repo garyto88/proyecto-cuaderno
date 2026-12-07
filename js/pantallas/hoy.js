@@ -1,8 +1,171 @@
-/* Mi día (versión base; el pendiente P3 la termina). */
-Cuaderno.registrar('hoy', {
-  titulo: 'Mi día',
-  seccion: 'hoy',
-  render: function () {
-    return Cuaderno.proximamente('Aquí verás los grupos que te tocan hoy, en orden de horario, y los avisos importantes.');
+/*
+ * Mi día: grupos que tocan hoy (en orden de horario) y avisos importantes.
+ * Si hoy no hay clases (fin de semana, vacaciones o suspensión), muestra el siguiente día de clases.
+ * Todo se calcula con los datos de ejemplo (js/datos.js).
+ */
+(function () {
+  var esc = Cuaderno.esc;
+
+  function saludo(ahora) {
+    var h = ahora.getHours();
+    if (h >= 5 && h < 12) return 'Buenos días';
+    if (h >= 12 && h < 19) return 'Buenas tardes';
+    return 'Buenas noches';
   }
-});
+
+  function mayuscula(texto) { return texto.charAt(0).toUpperCase() + texto.slice(1); }
+
+  function minutos(hhmm) {
+    var p = hhmm.split(':');
+    return Number(p[0]) * 60 + Number(p[1]);
+  }
+
+  function plural(n, uno, varios) { return n + ' ' + (n === 1 ? uno : varios); }
+
+  /** Estado de una clase respecto a la hora actual (solo si el día mostrado es hoy). */
+  function estadoClase(clase, esHoy, ahora) {
+    if (!esHoy) return null;
+    var m = ahora.getHours() * 60 + ahora.getMinutes();
+    if (m >= minutos(clase.fin)) return { clave: 'terminada', texto: 'Terminó' };
+    if (m >= minutos(clase.inicio)) return { clave: 'ahora', texto: 'Ahora' };
+    return null;
+  }
+
+  function listaTomada(grupoId, fechaISO) {
+    return (Datos.asistencias[grupoId] || []).some(function (c) { return c.fecha === fechaISO; });
+  }
+
+  // ---------- Avisos ----------
+
+  function calcularAvisos(hoyISO) {
+    var avisos = [];
+
+    // 1. Faltas seguidas (por grupo).
+    Datos.grupos.forEach(function (g) {
+      var lista = Datos.alumnosConFaltasSeguidas(g.id, 3);
+      if (!lista.length) return;
+      avisos.push({
+        tipo: 'urgente',
+        titulo: plural(lista.length, 'alumno', 'alumnos') + ' de ' + g.nombre + ' con 3 faltas seguidas',
+        detalle: lista.map(function (a) { return Datos.nombreCorto(a); }),
+        sugerencia: 'Conviene avisar a la familia o a orientación.',
+        accion: { texto: 'Ver grupo', ruta: 'grupo/' + g.id }
+      });
+    });
+
+    // 2. Actividades sin calificar (ya pasó su fecha).
+    var pendientes = Datos.actividades.filter(function (a) { return !a.calificada && a.fecha <= hoyISO; });
+    if (pendientes.length) {
+      avisos.push({
+        tipo: 'pendiente',
+        titulo: plural(pendientes.length, 'actividad sin calificar', 'actividades sin calificar'),
+        detalle: pendientes.map(function (a) { return Datos.grupo(a.grupoId).nombre + ': ' + a.nombre; }),
+        accion: { texto: 'Calificar ahora', ruta: 'captura' }
+      });
+    }
+
+    // 3. Alumnos que deben 2 o más trabajos.
+    var porGrupo = [];
+    var total = 0;
+    Datos.grupos.forEach(function (g) {
+      var acts = Datos.actividadesDe(g.id).filter(function (a) { return a.calificada; });
+      var deben = Datos.alumnosDe(g.id).filter(function (al) {
+        var faltantes = acts.filter(function (a) { return Datos.calificaciones[a.id][al.id] === null; }).length;
+        return faltantes >= 2;
+      }).length;
+      if (deben) { porGrupo.push(g.nombre + ': ' + plural(deben, 'alumno', 'alumnos')); total += deben; }
+    });
+    if (total) {
+      avisos.push({
+        tipo: 'info',
+        titulo: plural(total, 'alumno debe', 'alumnos deben') + ' 2 trabajos o más',
+        detalle: porGrupo,
+        accion: { texto: 'Ver quién necesita apoyo', ruta: 'apoyo' }
+      });
+    }
+
+    return avisos;
+  }
+
+  function htmlAviso(a) {
+    var icono = a.tipo === 'urgente' ? Cuaderno.iconos.alerta : (a.tipo === 'pendiente' ? Cuaderno.iconos.toque : Cuaderno.iconos.info);
+    return '' +
+      '<article class="aviso aviso-' + a.tipo + '">' +
+      '  <div class="aviso-encabezado"><span class="aviso-icono" aria-hidden="true">' + icono + '</span>' +
+      '    <h3>' + esc(a.titulo) + '</h3></div>' +
+      '  <ul class="aviso-detalle">' + a.detalle.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
+      (a.sugerencia ? '<p class="aviso-sugerencia">' + esc(a.sugerencia) + '</p>' : '') +
+      '  <a class="boton boton-secundario boton-chico" href="#/' + esc(a.accion.ruta) + '">' + esc(a.accion.texto) + '</a>' +
+      '</article>';
+  }
+
+  // ---------- Clases ----------
+
+  function htmlClase(c, fechaISO, esHoy, ahora) {
+    var g = c.grupo;
+    var estado = estadoClase(c, esHoy, ahora);
+    var tomada = listaTomada(g.id, fechaISO);
+    var botonLista = tomada
+      ? '<a class="boton boton-secundario boton-chico" href="#/lista/' + esc(g.id) + '">✓ Lista tomada</a>'
+      : '<a class="boton boton-chico" href="#/lista/' + esc(g.id) + '">' + Cuaderno.iconos.lista + 'Pasar lista</a>';
+    return '' +
+      '<li class="clase' + (estado ? ' clase-' + estado.clave : '') + '">' +
+      '  <div class="clase-hora"><strong>' + esc(c.inicio) + '</strong><span>' + esc(c.fin) + '</span></div>' +
+      '  <div class="clase-cuerpo">' +
+      '    <div class="clase-titulo">' +
+      '      <span class="clase-grupo" style="--color-grupo:' + esc(g.color) + '">' + esc(g.nombre) + '</span>' +
+      (estado ? '<span class="clase-estado">' + esc(estado.texto) + '</span>' : '') +
+      '    </div>' +
+      '    <p class="clase-datos">' + esc(Datos.asignatura) + ' · ' + esc(c.aula) + ' · ' + Datos.alumnosDe(g.id).length + ' alumnos</p>' +
+      '    <div class="clase-acciones">' + botonLista +
+      '      <a class="boton boton-secundario boton-chico" href="#/captura/' + esc(g.id) + '">Calificar</a>' +
+      '    </div>' +
+      '  </div>' +
+      '</li>';
+  }
+
+  Cuaderno.registrar('hoy', {
+    titulo: 'Mi día',
+    seccion: 'hoy',
+    render: function () {
+      var ahora = new Date();
+      var dia = Datos.diaDeTrabajo();
+      var fechaISO = Datos.fechaISO(dia.fecha);
+      var hoyISO = Datos.fechaISO(ahora);
+      var clases = Datos.clasesDelDia(dia.fecha);
+      var avisos = calcularAvisos(hoyISO);
+
+      var encabezado = '' +
+        '<section class="saludo">' +
+        '  <p class="saludo-fecha">' + esc(mayuscula(Datos.fechaLarga(ahora))) + ' · ' + esc(Datos.trimestre.nombre) + '</p>' +
+        '  <h2>' + esc(saludo(ahora)) + ', ' + esc(Datos.docente.saludo) + '</h2>' +
+        '  <p class="saludo-resumen">' +
+        (dia.esHoy
+          ? 'Hoy tienes ' + plural(clases.length, 'clase', 'clases')
+          : 'Hoy no tienes clases') +
+        (avisos.length ? ' y ' + plural(avisos.length, 'aviso', 'avisos') + '.' : '.') +
+        '  </p>' +
+        '</section>';
+
+      var aviso = dia.esHoy ? '' :
+        '<p class="nota-dia">Hoy no hay clases. Así se verá tu próximo día de clases.</p>';
+
+      var htmlClases = '' +
+        '<section aria-labelledby="titulo-clases">' +
+        '  <h2 class="titulo-seccion" id="titulo-clases">' + (dia.esHoy ? 'Tus clases de hoy' : 'Próximas clases: ' + esc(Datos.fechaLarga(dia.fecha))) + '</h2>' +
+        aviso +
+        '  <ol class="lista-clases">' +
+        clases.map(function (c) { return htmlClase(c, fechaISO, dia.esHoy, ahora); }).join('') +
+        '  </ol>' +
+        '</section>';
+
+      var htmlAvisos = avisos.length ? '' +
+        '<section aria-labelledby="titulo-avisos">' +
+        '  <h2 class="titulo-seccion" id="titulo-avisos">Avisos</h2>' +
+        avisos.map(htmlAviso).join('') +
+        '</section>' : '';
+
+      return encabezado + htmlClases + htmlAvisos;
+    }
+  });
+})();

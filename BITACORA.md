@@ -60,3 +60,18 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P3, Mi día.
 
 **Problemas:** ninguno.
+
+### 2026-12-07 00:14 (hora de Ciudad de México) — P3. Mi día
+
+**Qué se hizo**
+- `js/pantallas/hoy.js`: saludo según la hora ("Buenos días, profe"), fecha, trimestre y resumen ("Hoy tienes 2 clases y 4 avisos").
+- Clases del día en orden de horario: hora, grupo (con su color), aula y número de alumnos; etiqueta **Ahora** o **Terminó** según la hora real; botones "Pasar lista" (`#/lista/<grupo>`) y "Calificar" (`#/captura/<grupo>`). Si el grupo ya tiene lista de hoy, el botón cambia a "✓ Lista tomada" (listo para cuando exista P5).
+- Si hoy no hay clases (fin de semana, vacaciones o suspensión), lo dice y muestra el próximo día de clases.
+- Avisos calculados con los datos: faltas seguidas por grupo con nombres (ej. "3 alumnos de 2° B con 3 faltas seguidas"), actividades sin calificar y alumnos que deben 2 trabajos o más, cada uno con su botón.
+- Núcleo (`js/app.js`): las rutas planeadas que aún no existen (grupo, lista, criterios, captura, trimestre, apoyo, planeación, exámenes, precios) muestran "Próximamente" en vez de "No encontrada". El botón Regresar acepta `'atras'` (vuelve a la pantalla anterior o, si se entró directo, a Mi día).
+
+**Verificación:** simulé lunes 10:45 (una clase "Terminó" y otra "Ahora") y sábado (muestra el lunes siguiente); 10 rutas a 390 px y escritorio sin errores; probé "Ver grupo" → Regresar.
+
+**Qué sigue:** P4, Mis grupos (incluye la pantalla de un grupo, `#/grupo/<id>`, a la que enlaza "Ver grupo").
+
+**Notas para siguientes pendientes:** P5 debe usar la ruta `lista/<grupoId>` y guardar la lista del día en `Datos.asistencias[grupoId]` con la fecha de hoy, para que Mi día marque "Lista tomada". P7 debe aceptar `captura` sin parámetro y `captura/<grupoId>`.
