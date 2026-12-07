@@ -18,6 +18,8 @@ Se hacen en orden. Marcar con `- [x]` al terminar.
 - [x] **P8. Calificación del trimestre:** cálculo automático de la calificación final (5 a 10) por alumno y botón "Descargar en Excel" que genere un .xlsx de ejemplo (se puede usar SheetJS desde CDN).
 - [x] **P9. Alumnos que necesitan apoyo:** lista por niveles (apoyo, esperado, avanzado) según asistencia y calificaciones.
 - [ ] **P10. Planeación con IA:** formulario (asignatura, grado, campo formativo, contenido, PDA, semana, número de sesiones) y vista previa. El botón "Descargar en Word" baja una **planeación de ejemplo real** en `ejemplos/planeacion-tecnologia-2.docx`: Tecnología 2° (énfasis Electrónica), escuela ficticia, estilo institucional (azul `#1F4E79`, letra Calibri, momentos Inicio/Desarrollo/Cierre con colores, encabezado y pie de página). Generarla con la librería `docx` de npm y guardarla en el repositorio.
+  - [ ] **P10a.** Contenido de la planeación de ejemplo en `js/planeacion-ejemplo.js` (lo usan la pantalla y el generador), generador `herramientas/generar-planeacion.js` y archivo `ejemplos/planeacion-tecnologia-2.docx` revisado.
+  - [ ] **P10b.** Pantalla `#/planeacion`: formulario, "generación" simulada, vista previa y botón "Descargar en Word".
 - [ ] **P11. Actividades por niveles:** dentro de la planeación, la misma actividad en versión de apoyo, esperada y avanzada.
 - [ ] **P12. Generador de exámenes:** el maestro escribe los temas y ve un examen de ejemplo listo para imprimir; descargar `ejemplos/examen-ejemplo.pdf` con hoja de respuestas.
 - [ ] **P13. Planes y precios:** precio de prueba **$99 MXN al mes**, lo que incluye y botón "Me interesa" que abre la encuesta.
