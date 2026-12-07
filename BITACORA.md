@@ -349,3 +349,7 @@ Pendientes hechos en esta sesión: P12 (a y b), P13, P14, P15 y P16a. Solo queda
 **Qué sigue:** ya no quedan pendientes en `PENDIENTES.md`. Lo que falta depende de Edgar: crear el formulario con `ENCUESTA.md`, pegar el enlace en `js/config.js` (y subir la versión de `sw.js`), y contestar las preguntas 1 a 4. Mientras no haya pendientes nuevos, las sesiones automáticas no tienen trabajo aquí.
 
 **Problemas:** ninguno. Nota: GitHub Pages guarda en caché unos 10 minutos, así que un cambio nuevo puede tardar un poco en verse.
+
+### 2026-12-07 15:59 (hora de Ciudad de México) — Cierre de sesión
+
+Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
