@@ -1,0 +1,76 @@
+/*
+ * Service worker de Proyecto Cuaderno.
+ *
+ * Estrategia "primero la red": si hay internet se baja la versión más nueva
+ * (así los cambios publicados se ven de inmediato) y se guarda una copia;
+ * si no hay internet, se usa la copia guardada.
+ *
+ * Al agregar un archivo nuevo (por ejemplo js/pantallas/lista.js), súmalo a
+ * ARCHIVOS y cambia VERSION para que quede disponible sin conexión desde el inicio.
+ * (Aunque no lo agregues, se guarda la primera vez que se abre con internet.)
+ */
+var VERSION = 'cuaderno-v1';
+
+var ARCHIVOS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './css/estilos.css',
+  './js/app.js',
+  './js/pantallas/entrada.js',
+  './js/pantallas/hoy.js',
+  './js/pantallas/grupos.js',
+  './js/pantallas/evaluar.js',
+  './js/pantallas/planear.js',
+  './js/pantallas/mas.js',
+  './iconos/icono.svg',
+  './iconos/icono-192.png',
+  './iconos/icono-512.png',
+  './iconos/icono-maskable-512.png',
+  './iconos/apple-touch-icon.png'
+];
+
+self.addEventListener('install', function (evento) {
+  evento.waitUntil(
+    caches.open(VERSION)
+      .then(function (cache) { return cache.addAll(ARCHIVOS); })
+      .then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function (evento) {
+  evento.waitUntil(
+    caches.keys().then(function (nombres) {
+      return Promise.all(nombres
+        .filter(function (n) { return n !== VERSION; })
+        .map(function (n) { return caches.delete(n); }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener('fetch', function (evento) {
+  var peticion = evento.request;
+  if (peticion.method !== 'GET') return;
+  var url = new URL(peticion.url);
+  // Solo archivos de la propia página y de la CDN de librerías (cdn.jsdelivr.net).
+  var esPropia = url.origin === self.location.origin;
+  var esCdn = url.hostname === 'cdn.jsdelivr.net';
+  if (!esPropia && !esCdn) return;
+
+  evento.respondWith(
+    fetch(peticion).then(function (respuesta) {
+      if (respuesta && (respuesta.ok || respuesta.type === 'opaque')) {
+        var copia = respuesta.clone();
+        caches.open(VERSION).then(function (cache) { cache.put(peticion, copia); });
+      }
+      return respuesta;
+    }).catch(function () {
+      return caches.match(peticion, { ignoreSearch: esPropia }).then(function (guardada) {
+        if (guardada) return guardada;
+        // Sin internet y sin copia: para navegaciones, entrega la página principal.
+        if (peticion.mode === 'navigate') return caches.match('./index.html');
+        return new Response('', { status: 503, statusText: 'Sin conexión' });
+      });
+    })
+  );
+});

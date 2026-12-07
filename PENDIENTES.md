@@ -4,7 +4,7 @@ Se hacen en orden. Marcar con `- [x]` al terminar.
 
 ## Base
 
-- [ ] **P0. Estructura base:** `index.html`, `css/estilos.css`, `js/app.js`, navegación entre pantallas (barra inferior en celular), `manifest.webmanifest`, service worker, ícono provisional con el texto "Proyecto Cuaderno". README con instrucciones para que Edgar active GitHub Pages (Settings → Pages → rama main, carpeta raíz).
+- [x] **P0. Estructura base:** `index.html`, `css/estilos.css`, `js/app.js`, navegación entre pantallas (barra inferior en celular), `manifest.webmanifest`, service worker, ícono provisional con el texto "Proyecto Cuaderno". README con instrucciones para que Edgar active GitHub Pages (Settings → Pages → rama main, carpeta raíz).
 - [ ] **P1. Datos de ejemplo** (`js/datos.js`): escuela ficticia, 3 grupos (1°, 2° y 3°) de 25–30 alumnos con nombres inventados, horario semanal, criterios, calificaciones y asistencias de ejemplo con algunos alumnos en riesgo.
 
 ## Pantallas

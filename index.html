@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Proyecto Cuaderno — demostración</title>
+  <meta name="description" content="Maqueta de una app para docentes de secundaria: pase de lista, evaluación, planeación y exámenes. Usa datos inventados.">
+  <meta name="theme-color" content="#1F4E79">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+  <link rel="icon" href="iconos/icono-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Cuaderno">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="barra-superior" id="barra-superior">
+    <button type="button" class="boton-regresar" id="boton-regresar" hidden aria-label="Regresar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <h1 class="titulo-pantalla" id="titulo-pantalla" tabindex="-1">Proyecto Cuaderno</h1>
+    <span class="etiqueta-demo" title="Maqueta con datos inventados">Demo</span>
+  </header>
+
+  <main id="contenido" class="contenido" tabindex="-1">
+    <noscript>
+      <p class="tarjeta">Esta demostración necesita JavaScript. Actívalo en tu navegador para usarla.</p>
+    </noscript>
+  </main>
+
+  <nav class="navegacion" id="navegacion" aria-label="Secciones principales">
+    <a href="#/hoy" data-seccion="hoy">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" class="relleno"/></svg>
+      <span>Mi día</span>
+    </a>
+    <a href="#/grupos" data-seccion="grupos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.5 14.2c2.6.2 4.5 2 4.5 4.8"/></svg>
+      <span>Grupos</span>
+    </a>
+    <a href="#/evaluar" data-seccion="evaluar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 9l1.6 1.6L12.5 7.7M8 15l1.6 1.6 2.9-2.9M14.5 9.5H17M14.5 15.5H17"/></svg>
+      <span>Evaluar</span>
+    </a>
+    <a href="#/planear" data-seccion="planear">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5a2 2 0 012 2V20H7a2 2 0 01-2-2z"/><path d="M5 18a2 2 0 012-2h10.5M8.5 8.5h5.5M8.5 11.5h4"/><path d="M19 4l1.5 1.5-5 5-2 .5.5-2z" class="lapiz"/></svg>
+      <span>Planear</span>
+    </a>
+    <a href="#/mas" data-seccion="mas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.7" class="relleno"/><circle cx="12" cy="12" r="1.7" class="relleno"/><circle cx="18.5" cy="12" r="1.7" class="relleno"/></svg>
+      <span>Más</span>
+    </a>
+  </nav>
+
+  <div class="aviso-flotante" id="aviso-flotante" role="status" aria-live="polite"></div>
+
+  <!-- Núcleo: debe ir primero porque las pantallas se registran en él. -->
+  <script src="js/app.js" defer></script>
+  <!-- Pantallas: un archivo por pantalla. Cada uno llama a Cuaderno.registrar(...). -->
+  <script src="js/pantallas/entrada.js" defer></script>
+  <script src="js/pantallas/hoy.js" defer></script>
+  <script src="js/pantallas/grupos.js" defer></script>
+  <script src="js/pantallas/evaluar.js" defer></script>
+  <script src="js/pantallas/planear.js" defer></script>
+  <script src="js/pantallas/mas.js" defer></script>
+</body>
+</html>
