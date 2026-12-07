@@ -3,7 +3,7 @@
 **Objetivo:** que 10 a 15 maestros de otras escuelas prueben la maqueta y saber si **la usarían y la pagarían**.
 Duración: unos 15 minutos por maestro (10 de recorrido y 5 de plática).
 
-**Enlace:** <https://garyto88.github.io/proyecto-cuaderno/> (funciona cuando GitHub Pages está activo; ver README).
+**Enlace:** <https://garyto88.github.io/proyecto-cuaderno/> (ya publicado y revisado).
 
 ## Antes de presentarla
 

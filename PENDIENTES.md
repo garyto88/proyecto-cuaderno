@@ -30,6 +30,6 @@ Se hacen en orden. Marcar con `- [x]` al terminar.
 ## Para presentar
 
 - [x] **P15. Guía de presentación:** `GUIA_PRESENTACION.md` de 1 página (cómo enseñar la maqueta y qué preguntar) y un mensaje de WhatsApp listo para mandar con el link.
-- [ ] **P16. Revisión final:** recorrer todas las pantallas a 390 px y en escritorio, cero errores en consola, textos revisados, que se pueda instalar en el celular. Anotar en la bitácora el link final de GitHub Pages.
+- [x] **P16. Revisión final:** recorrer todas las pantallas a 390 px y en escritorio, cero errores en consola, textos revisados, que se pueda instalar en el celular. Anotar en la bitácora el link final de GitHub Pages.
   - [x] **P16a.** Revisión completa en el servidor local y simulando la subcarpeta de GitHub Pages: pantallas, consola, textos, instalación y uso sin internet.
-  - [ ] **P16b.** Cuando Edgar active GitHub Pages: abrir el enlace en vivo, repetir la revisión ahí y anotar el link final en la bitácora.
+  - [x] **P16b.** Cuando Edgar active GitHub Pages: abrir el enlace en vivo, repetir la revisión ahí y anotar el link final en la bitácora.

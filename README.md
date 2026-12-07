@@ -9,6 +9,9 @@ No tiene base de datos ni cuentas: **todos los datos son inventados** (escuela f
 
 ## Cómo publicarla en internet (GitHub Pages) — una sola vez
 
+**Ya está publicada (revisada el 7 de diciembre de 2026):** <https://garyto88.github.io/proyecto-cuaderno/>.
+Los pasos de abajo quedan solo como referencia.
+
 1. Entra a <https://github.com/garyto88/proyecto-cuaderno> con tu cuenta.
 2. Arriba, toca **Settings** (Configuración).
 3. En el menú de la izquierda, toca **Pages**.

@@ -8,7 +8,7 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 2. **"No entregó" (P7/P8):** en el cálculo cuenta como 5. ¿Te parece bien o prefieres que no cuente?
 3. **PDA de la planeación de ejemplo (P10):** no encontré en línea el texto oficial del PDA de Tecnología 2° para el contenido "Usos e implicaciones de la energía en los procesos técnicos", así que el Word lo marca como "redactado como ejemplo". Si me pasas el PDA exacto de tu Programa sintético (o el de tu programa analítico), lo cambio en `js/planeacion-ejemplo.js` y se vuelve a generar el Word. También conviene que confirmes el campo formativo (puse "De lo Humano y lo Comunitario") y la metodología (Aprendizaje Servicio).
 4. **Precio (P13):** la pantalla muestra "$99 MXN al mes, precio de prueba" y no dice si incluye IVA. En México el precio al público debe mostrarse con impuestos incluidos; para la app real conviene decidir si $99 ya trae IVA. También quedan por decidir (no los puse para no prometer nada): ¿habrá prueba gratis o un plan gratuito limitado (por ejemplo, solo pase de lista)? ¿pago anual con descuento? ¿precio para escuelas completas?
-5. **Activar GitHub Pages (necesario para presentar):** la dirección `https://garyto88.github.io/proyecto-cuaderno/` todavía da "404" porque Pages no está activado, y desde las sesiones automáticas no se puede activar. Pasos: en GitHub abre el repositorio → **Settings → Pages** → en "Build and deployment" elige **Deploy from a branch**, rama **main**, carpeta **/ (root)** → **Save**. En 1 o 2 minutos queda publicada. La siguiente sesión hará la revisión en vivo (P16b).
+5. ~~**Activar GitHub Pages**~~ — **Resuelta:** ya está activo. Enlace final: <https://garyto88.github.io/proyecto-cuaderno/> (revisado en vivo en P16b, 7 de diciembre de 2026).
 
 ## Entradas
 
@@ -330,3 +330,22 @@ Pendientes hechos en esta sesión: P12 (a y b), P13, P14, P15 y P16a. Solo queda
 **Qué sigue:** que Edgar active Pages (pregunta 5: Settings → Pages → Deploy from a branch → main → / (root) → Save); la siguiente sesión hará P16b. También falta crear el formulario con `ENCUESTA.md` y pegar el enlace en `js/config.js`.
 
 **Problemas:** ninguno nuevo. Mientras Pages no esté activo, las sesiones automáticas no tienen trabajo que hacer en este repositorio.
+
+### 2026-12-07 16:05 (hora de Ciudad de México) — P16b. Revisión en el enlace en vivo (P16 terminado)
+
+**Enlace final:** <https://garyto88.github.io/proyecto-cuaderno/>
+
+**Qué se hizo**
+- El candado de la sesión de las 11:55 seguía puesto (tenía 4 horas y no dejó entrada en la bitácora, seguramente se cortó); lo reemplacé.
+- Comprobé que GitHub Pages ya está activo: el enlace responde 200 desde el servidor de GitHub y el `index.html` publicado es idéntico al de `main`.
+- **Pantallas y consola en vivo:** `revisar.js` contra el enlace publicado: 30 rutas × 2 tamaños (390 px y 1280 px) sin errores de consola ni de red, sin desbordamiento y sin botones chicos. Revisé capturas (Mi día en celular y Precios en escritorio).
+- **Pruebas de pantallas en vivo:** captura, trimestre, apoyo, planeación, exámenes y precios sin fallas (copias de las pruebas apuntando al enlace; no cambié las del repositorio).
+- **Instalación:** el service worker se activa con alcance `/proyecto-cuaderno/`; el manifiesto (nombre, `standalone`, `start_url` y `scope` relativos) y sus 4 íconos responden 200.
+- **Descargas en vivo:** el Excel del trimestre se genera cargando SheetJS desde la CDN real (26 KB); el Word de la planeación y el PDF del examen se sirven con su tipo correcto.
+- **Sin internet:** con la red apagada abren Mi día, pase de lista, planeación, examen y precios desde la copia guardada.
+- README y `GUIA_PRESENTACION.md`: se indica que el enlace ya está publicado. Pregunta 5 marcada como resuelta.
+- Habilidades usadas: `verification-before-completion`.
+
+**Qué sigue:** ya no quedan pendientes en `PENDIENTES.md`. Lo que falta depende de Edgar: crear el formulario con `ENCUESTA.md`, pegar el enlace en `js/config.js` (y subir la versión de `sw.js`), y contestar las preguntas 1 a 4. Mientras no haya pendientes nuevos, las sesiones automáticas no tienen trabajo aquí.
+
+**Problemas:** ninguno. Nota: GitHub Pages guarda en caché unos 10 minutos, así que un cambio nuevo puede tardar un poco en verse.
