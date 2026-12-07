@@ -49,6 +49,10 @@ python3 -m http.server 8123
 | `iconos/` | Ícono provisional (SVG y PNG). |
 | `herramientas/revisar.js` | Revisión automática: abre cada pantalla a 390 px y en escritorio y busca errores. |
 | `herramientas/validar-datos.js` | Comprueba los datos de ejemplo con varias fechas (`node herramientas/validar-datos.js`). |
+| `js/planeacion-ejemplo.js`, `js/examen-ejemplo.js` | Contenido de la planeación y del examen de ejemplo. Lo usan las pantallas y los generadores. |
+| `ejemplos/` | Archivos que se descargan desde la app: `planeacion-tecnologia-2.docx` y `examen-ejemplo.pdf`. |
+| `herramientas/generar-*.js` | Vuelven a crear el Word y el PDF de `ejemplos/` cuando cambias su contenido. |
+| `herramientas/probar-*.js` | Pruebas de cada pantalla (captura, trimestre, apoyo, planeación, exámenes). |
 | `PENDIENTES.md`, `BITACORA.md` | Lista de trabajo y registro de cada sesión. |
 
 ### Para agregar una pantalla nueva
@@ -58,6 +62,18 @@ python3 -m http.server 8123
 2. Agrega `<script src="js/pantallas/mi-pantalla.js" defer></script>` en `index.html`.
 3. Agrega el archivo a la lista `ARCHIVOS` de `sw.js` y sube el número de `VERSION`.
 4. Si ya aparecía en un menú con la etiqueta "Próximamente", la etiqueta se quita sola.
+
+### Para cambiar la planeación o el examen de ejemplo
+
+Edita `js/planeacion-ejemplo.js` o `js/examen-ejemplo.js` y vuelve a generar el archivo descargable:
+
+```bash
+NODE_PATH=$(npm root -g) node herramientas/generar-planeacion.js   # Word (necesita: npm install -g docx@9)
+node herramientas/validar-examen.js                                # revisa puntos, claves y cálculos del examen
+NODE_PATH=$(npm root -g) node herramientas/generar-examen.js       # PDF (necesita Playwright con Chromium)
+```
+
+Luego sube el número de `VERSION` en `sw.js` para que los celulares bajen el archivo nuevo.
 
 ### Revisión automática
 

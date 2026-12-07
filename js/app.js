@@ -27,7 +27,6 @@
   // Pantallas planeadas que todavía no existen: mientras no se registren, muestran
   // "Próximamente" (con este título) en lugar de "No encontrada".
   var RUTAS_PLANEADAS = {
-    examenes: 'Generador de exámenes',
     precios: 'Planes y precios'
   };
   var eventoInstalacion = null;

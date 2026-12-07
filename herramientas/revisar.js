@@ -16,7 +16,7 @@ const path = require('path');
 const BASE = process.env.BASE || 'http://localhost:8123/';
 const salida = process.argv[2] || 'capturas';
 let rutas = process.argv.slice(3);
-if (!rutas.length) rutas = ['entrada', 'hoy', 'grupos', 'grupo/2B', 'importar', 'lista/2B', 'lista/2B/resumen', 'evaluar', 'criterios', 'captura', 'captura/1A', 'captura/1A/nueva', 'captura/2B/2B-act8', 'captura/2B/2B-act4', 'captura/3A/3A-act1/resumen', 'trimestre', 'trimestre/2B', 'apoyo', 'apoyo/3A', 'planeacion', 'planeacion/vista', 'planeacion/vista/niveles/apoyo', 'planear', 'mas', 'instalar', 'acerca', 'no-existe'];
+if (!rutas.length) rutas = ['entrada', 'hoy', 'grupos', 'grupo/2B', 'importar', 'lista/2B', 'lista/2B/resumen', 'evaluar', 'criterios', 'captura', 'captura/1A', 'captura/1A/nueva', 'captura/2B/2B-act8', 'captura/2B/2B-act4', 'captura/3A/3A-act1/resumen', 'trimestre', 'trimestre/2B', 'apoyo', 'apoyo/3A', 'planeacion', 'planeacion/vista', 'planeacion/vista/niveles/apoyo', 'examenes', 'examenes/vista', 'planear', 'mas', 'instalar', 'acerca', 'no-existe'];
 
 const tamanos = [
   { nombre: 'cel', ancho: 390, alto: 844, movil: true },

@@ -236,3 +236,20 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P12b, pantalla `#/examenes` (temas, generación simulada, vista previa, mostrar respuestas y descarga del PDF).
 
 **Problemas:** ninguno.
+
+### 2026-12-07 06:07 (hora de Ciudad de México) — P12b. Pantalla del Generador de exámenes (P12 completo)
+
+**Qué se hizo** (`js/pantallas/examenes.js`)
+- **Formulario** (`#/examenes`): asignatura, grado, temas (uno por renglón) y tipos de pregunta (opción múltiple, relacionar columnas, problemas) como tarjetas grandes con casilla. Viene lleno con los 5 temas del ejemplo y el aviso "Demostración: aquí siempre verás el mismo examen". Valida que haya al menos un tema y un tipo.
+- **Generación simulada** con tres pasos ("Leyendo tus temas…", "Escribiendo preguntas y respuestas…", "Preparando la hoja de respuestas y la clave…"), unos 2 segundos.
+- **Vista previa** (`#/examenes/vista`): hoja tipo documento con datos, renglón de nombre, instrucciones, las 3 secciones con los dos dibujos, y aviso de qué cambió el docente (si cambió algo).
+- Interruptor **Mostrar respuestas** (accesible: `role="switch"`, funciona con toque, Enter y espacio): marca en verde la opción correcta con "(respuesta correcta)", el porqué de cada pregunta, las letras de relacionar, las soluciones y rúbricas de los problemas, los temas por reactivo y la regla de calificación.
+- "Qué trae el PDF" (examen, hoja de respuestas y clave) con la indicación de imprimir las hojas 1 a 4 para los alumnos y la 5 solo para el docente. Barra fija con **Editar temas** y **Descargar PDF**.
+- Registro: `index.html`, `sw.js` v11 (el PDF también queda guardado para usarse sin internet), se quitó "Próximamente" de Exámenes en `js/app.js` y se agregaron las rutas a `herramientas/revisar.js`. README: tabla de archivos y cómo regenerar el Word y el PDF de ejemplo.
+- `herramientas/probar-examenes.js`: 32 comprobaciones (menú, validación, espera, aviso de cambios, conteos, las 10 respuestas correctas marcadas, letras C-E-A-F-B, teclado, descarga idéntica al PDF del repositorio, regresar).
+
+**Verificación:** 29 rutas × 2 tamaños sin errores; las cinco pruebas de pantallas y el validador de datos sin fallas; con la red apagada la vista previa abre y el PDF se descarga desde la copia guardada. Revisé capturas a 390 px y en escritorio, con y sin respuestas.
+
+**Qué sigue:** P13, Planes y precios ($99 MXN al mes y botón "Me interesa").
+
+**Problemas / notas:** las tarjetas de tipo de pregunta usan `:has()` para pintar el fondo; en navegadores viejos solo se ve la palomita (sigue funcionando).
