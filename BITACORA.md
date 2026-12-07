@@ -314,3 +314,11 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 ### 2026-12-07 06:15 (hora de Ciudad de México) — Cierre de sesión
 
 Pendientes hechos en esta sesión: P12 (a y b), P13, P14, P15 y P16a. Solo queda P16b, que necesita que Edgar active GitHub Pages. Se borra `EN_CURSO.md`.
+
+### 2026-12-07 06:56 (hora de Ciudad de México) — Sesión sin cambios en la app: P16b sigue esperando GitHub Pages
+
+**Qué se hizo:** revisé el único pendiente abierto, P16b. `https://garyto88.github.io/proyecto-cuaderno/` sigue respondiendo **404**, así que GitHub Pages aún no está activado y no se puede hacer la revisión en vivo. Desde aquí no se puede activar (la API de Pages está bloqueada para las sesiones automáticas). No inventé pendientes nuevos ni cambié la app.
+
+**Qué sigue:** que Edgar active Pages (pregunta 5, arriba); la siguiente sesión hará P16b. También falta crear el formulario con `ENCUESTA.md` y pegar el enlace en `js/config.js`.
+
+**Problemas:** ninguno nuevo. Mientras Pages no esté activo, las sesiones automáticas no tienen trabajo que hacer en este repositorio.
