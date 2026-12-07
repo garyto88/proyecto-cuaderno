@@ -8,6 +8,7 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 2. **"No entregó" (P7/P8):** en el cálculo cuenta como 5. ¿Te parece bien o prefieres que no cuente?
 3. **PDA de la planeación de ejemplo (P10):** no encontré en línea el texto oficial del PDA de Tecnología 2° para el contenido "Usos e implicaciones de la energía en los procesos técnicos", así que el Word lo marca como "redactado como ejemplo". Si me pasas el PDA exacto de tu Programa sintético (o el de tu programa analítico), lo cambio en `js/planeacion-ejemplo.js` y se vuelve a generar el Word. También conviene que confirmes el campo formativo (puse "De lo Humano y lo Comunitario") y la metodología (Aprendizaje Servicio).
 4. **Precio (P13):** la pantalla muestra "$99 MXN al mes, precio de prueba" y no dice si incluye IVA. En México el precio al público debe mostrarse con impuestos incluidos; para la app real conviene decidir si $99 ya trae IVA. También quedan por decidir (no los puse para no prometer nada): ¿habrá prueba gratis o un plan gratuito limitado (por ejemplo, solo pase de lista)? ¿pago anual con descuento? ¿precio para escuelas completas?
+5. **Activar GitHub Pages (necesario para presentar):** la dirección `https://garyto88.github.io/proyecto-cuaderno/` todavía da "404" porque Pages no está activado, y desde las sesiones automáticas no se puede activar. Pasos: en GitHub abre el repositorio → **Settings → Pages** → en "Build and deployment" elige **Deploy from a branch**, rama **main**, carpeta **/ (root)** → **Save**. En 1 o 2 minutos queda publicada. La siguiente sesión hará la revisión en vivo (P16b).
 
 ## Entradas
 
@@ -295,3 +296,21 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P16, revisión final.
 
 **Problemas:** desde aquí no puedo consultar si GitHub Pages ya está activo (la API no lo permite); hay que confirmarlo en P16 o que Edgar lo active (README, sección GitHub Pages).
+
+### 2026-12-07 06:15 (hora de Ciudad de México) — P16a. Revisión final (falta el enlace en vivo)
+
+**Qué se hizo**
+- P16 se dividió: P16a (revisión, hecha) y P16b (revisión en el enlace en vivo cuando Edgar active GitHub Pages).
+- **Pantallas y consola:** 30 rutas × 2 tamaños (390 px y 1280 px) sin errores de consola ni de red, sin desbordamiento horizontal y sin botones de menos de 44 px. Además lo repetí copiando el proyecto dentro de una subcarpeta `/proyecto-cuaderno/`, igual que la servirá GitHub Pages: todo funciona con las rutas relativas.
+- **Pruebas:** captura, trimestre, apoyo, planeación, exámenes y precios sin fallas; validadores de datos y del examen sin fallas.
+- **Textos:** extraje el texto visible de 26 pantallas y revisé la lista de palabras únicas; no encontré errores de ortografía ni de acentos.
+- **Instalación:** Chromium no reporta errores de instalación ni del manifiesto (nombre, ícono 192/512/maskable, `standalone`); el service worker se activa y la app abre sin internet (probado en P12b).
+- **Enlace de GitHub Pages:** `https://garyto88.github.io/proyecto-cuaderno/` responde **404**: Pages todavía no está activado y desde aquí no se puede activar. Ver pregunta 5 para Edgar.
+
+**Qué sigue:** P16b, en cuanto Edgar active Pages. Después, crear el formulario con `ENCUESTA.md` y pegar el enlace en `js/config.js`.
+
+**Problemas:** el enlace en vivo depende de Edgar (pregunta 5). Una orden de prueba que servía toda la carpeta de trabajo fue bloqueada por permisos; la repetí sirviendo solo una copia de este proyecto.
+
+### 2026-12-07 06:15 (hora de Ciudad de México) — Cierre de sesión
+
+Pendientes hechos en esta sesión: P12 (a y b), P13, P14, P15 y P16a. Solo queda P16b, que necesita que Edgar active GitHub Pages. Se borra `EN_CURSO.md`.
