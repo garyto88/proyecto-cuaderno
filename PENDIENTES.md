@@ -29,5 +29,5 @@ Se hacen en orden. Marcar con `- [x]` al terminar.
 
 ## Para presentar
 
-- [ ] **P15. Guía de presentación:** `GUIA_PRESENTACION.md` de 1 página (cómo enseñar la maqueta y qué preguntar) y un mensaje de WhatsApp listo para mandar con el link.
+- [x] **P15. Guía de presentación:** `GUIA_PRESENTACION.md` de 1 página (cómo enseñar la maqueta y qué preguntar) y un mensaje de WhatsApp listo para mandar con el link.
 - [ ] **P16. Revisión final:** recorrer todas las pantallas a 390 px y en escritorio, cero errores en consola, textos revisados, que se pueda instalar en el celular. Anotar en la bitácora el link final de GitHub Pages.

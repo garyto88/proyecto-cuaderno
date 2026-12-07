@@ -282,3 +282,16 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P15, guía de presentación (`GUIA_PRESENTACION.md`) y mensaje de WhatsApp.
 
 **Problemas:** ninguno. Edgar debe crear el formulario y pegar el enlace (no se puede hacer desde aquí).
+
+### 2026-12-07 06:13 (hora de Ciudad de México) — P15. Guía de presentación
+
+**Qué se hizo**
+- `GUIA_PRESENTACION.md` (cabe en una hoja carta; lo comprobé convirtiéndolo a PDF): objetivo, qué revisar antes, recorrido de 10 minutos en 8 pasos (qué pantalla y qué decir, dejando que el maestro toque el celular), plática de 5 minutos con preguntas sobre lo que ya hacen (no hipotéticas) y cuáles evitar, señales buenas y débiles, y hoja para anotar sin nombres (M1, M2…).
+- Mensaje de WhatsApp listo para mandar con el enlace y un recordatorio corto para 3 días después.
+- Enlace usado: `https://garyto88.github.io/proyecto-cuaderno/` (la dirección que da GitHub Pages a este repositorio). README actualizado.
+
+**Verificación:** las pantallas y textos citados coinciden con la app (Mi día, pase de lista, captura, trimestre, apoyo, planeación, exámenes, precios).
+
+**Qué sigue:** P16, revisión final.
+
+**Problemas:** desde aquí no puedo consultar si GitHub Pages ya está activo (la API no lo permite); hay que confirmarlo en P16 o que Edgar lo active (README, sección GitHub Pages).

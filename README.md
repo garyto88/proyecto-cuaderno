@@ -54,6 +54,7 @@ python3 -m http.server 8123
 | `herramientas/generar-*.js` | Vuelven a crear el Word y el PDF de `ejemplos/` cuando cambias su contenido. |
 | `herramientas/probar-*.js` | Pruebas de cada pantalla (captura, trimestre, apoyo, planeación, exámenes). |
 | `js/config.js`, `ENCUESTA.md` | Enlace de la encuesta (`URL_ENCUESTA`) y las 5 preguntas listas para crear el formulario de Google. |
+| `GUIA_PRESENTACION.md` | Cómo enseñar la maqueta a otros maestros, qué preguntarles y mensaje de WhatsApp para mandar el enlace. |
 | `PENDIENTES.md`, `BITACORA.md` | Lista de trabajo y registro de cada sesión. |
 
 ### Para agregar una pantalla nueva
