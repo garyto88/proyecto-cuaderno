@@ -353,3 +353,11 @@ Pendientes hechos en esta sesión: P12 (a y b), P13, P14, P15 y P16a. Solo queda
 ### 2026-12-07 15:59 (hora de Ciudad de México) — Cierre de sesión
 
 Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
+
+### 2026-12-07 16:56 (hora de Ciudad de México) — Sesión sin cambios en la app: no hay pendientes abiertos
+
+**Qué se hizo:** revisé `PENDIENTES.md` (P0 a P16 marcados) y `js/config.js` (`URL_ENCUESTA` sigue vacía). No hay trabajo nuevo; no cambié la app ni inventé pendientes. No puse candado porque no hubo trabajo que proteger.
+
+**Qué sigue:** depende de Edgar: crear el formulario con `ENCUESTA.md`, pegar el enlace en `js/config.js` (y subir `VERSION` en `sw.js`), contestar las preguntas 1 a 4 o agregar pendientes nuevos. Mientras tanto, conviene pausar la tarea programada de este repositorio.
+
+**Problemas:** ninguno.
