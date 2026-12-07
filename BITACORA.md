@@ -203,3 +203,21 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P11, Actividades por niveles dentro de la planeación (versión de apoyo, esperada y avanzada), en la vista previa y en el Word.
 
 **Problemas:** ninguno.
+
+### 2026-12-07 03:21 (hora de Ciudad de México) — P11. Actividades por niveles
+
+**Qué se hizo**
+- `js/planeacion-ejemplo.js`: la práctica de la sesión 2 ("la lámpara que se enciende sola") en tres versiones con **la misma meta y el mismo criterio** (cambia la ayuda, no la meta):
+  - **Apoyo:** tarjeta con diagrama a color paso a paso, trabajo con monitor marcando cada paso, 2 mediciones en tabla ya hecha y una frase para completar.
+  - **Esperada:** arma desde el diagrama con símbolos, 4 mediciones, ajusta el potenciómetro y explica en 3 a 5 renglones.
+  - **Avanzada:** 3 niveles de luz, calcula el voltaje de la base con la fórmula del divisor (con luz, cuando el transistor está apagado) y lo compara con lo medido, explica por qué en la oscuridad no pasa de unos 0.7 V, propone un lugar en la escuela y apoya como monitor.
+- Vista previa: sección "Actividades por niveles" con pestañas Apoyo / Esperado / Avanzado (accesibles: flechas, Inicio y Fin del teclado), colores rojo, azul y verde.
+- Word regenerado: nueva sección con tres cajas de color (5 páginas). Validador sin errores; revisé el PDF.
+- Desde "Alumnos que necesitan apoyo", los niveles de apoyo y avanzados enlazan a `#/planeacion/vista/niveles/<nivel>`, que abre la pestaña correcta y baja directo a la sección (Regresar vuelve a apoyo).
+- En el generador, el encabezado y el pie usan tabulador explícito (`Tab`); un cambio anterior para eso no se había aplicado (funcionaba igual, pero así es más seguro). `sw.js` v10.
+
+**Verificación:** 27 rutas × 2 tamaños sin errores; las cuatro pruebas (captura, trimestre, apoyo, planeación) sin fallas.
+
+**Qué sigue:** P12, Generador de exámenes (`ejemplos/examen-ejemplo.pdf` con hoja de respuestas).
+
+**Problemas:** ninguno.

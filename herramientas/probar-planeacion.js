@@ -55,6 +55,22 @@ fs.mkdirSync(D, { recursive: true });
   await p.evaluate(() => location.reload()); await p.waitForTimeout(400);
   await p.locator('#pl-generar').tap(); await p.waitForTimeout(2600);
   ok(await p.locator('.aviso-cambios').count() === 0, 'sin cambios no aparece el aviso');
+  // P11: actividades por niveles (pestañas)
+  ok(await p.locator('#panel-esperado').isVisible() && !(await p.locator('#panel-apoyo').isVisible()), 'empieza en la versión esperada');
+  await p.locator('#pestana-apoyo').tap(); await p.waitForTimeout(100);
+  ok(await p.locator('#panel-apoyo').isVisible() && (await p.getAttribute('#pestana-apoyo', 'aria-selected')) === 'true', 'toque en Apoyo muestra su versión');
+  await p.locator('#pestana-apoyo').focus(); await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(100);
+  ok(await p.locator('#panel-avanzado').isVisible() && (await p.evaluate(() => document.activeElement.id)) === 'pestana-avanzado', 'flecha izquierda da la vuelta a Avanzado');
+  await p.locator('#panel-avanzado').scrollIntoViewIfNeeded();
+  await p.screenshot({ path: D + '/p3-niveles.png' });
+  // Enlace desde "Alumnos que necesitan apoyo"
+  await p.goto(B + 'apoyo'); await p.waitForTimeout(200);
+  await p.locator('a[href="#/planeacion/vista/niveles/apoyo"]').tap(); await p.waitForTimeout(400);
+  ok(await p.locator('#panel-apoyo').isVisible(), 'el enlace de apoyo abre la versión de apoyo');
+  const y = await p.evaluate(() => document.querySelector('#niveles-plan').getBoundingClientRect().top);
+  ok(y >= 0 && y < 300, 'lleva directo a la sección de niveles (top ' + Math.round(y) + ')');
+  await p.locator('#boton-regresar').tap(); await p.waitForTimeout(300);
+  ok((await p.evaluate(() => location.hash)) === '#/apoyo', 'Regresar vuelve a apoyo');
   console.log(errores.length ? 'ERRORES: ' + errores.join(' | ') : 'SIN ERRORES');
   await b.close();
 })();

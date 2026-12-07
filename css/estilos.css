@@ -813,6 +813,31 @@ details#nivel-avanzado .nivel-cuenta { background: var(--verde-claro); color: va
   .datos-plan dt, .curricular-plan dt { font-size: inherit; }
 }
 
+/* ---------- Actividades por niveles ---------- */
+
+.niveles-plan { margin-top: 8px; scroll-margin-top: calc(var(--alto-barra-superior) + var(--seguro-arriba) + 12px); }
+.pestanas-niveles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 2px solid var(--borde); border-radius: 12px 12px 0 0; overflow: hidden; }
+.pestana {
+  min-height: 48px; border: 0; border-right: 1px solid var(--borde); background: var(--fondo);
+  font: inherit; font-weight: 700; color: var(--texto-suave); cursor: pointer;
+}
+.pestana:last-child { border-right: 0; }
+.pestana[aria-selected="true"] { color: #fff; }
+.pestana-apoyo[aria-selected="true"] { background: var(--rojo); }
+.pestana-esperado[aria-selected="true"] { background: var(--azul); }
+.pestana-avanzado[aria-selected="true"] { background: var(--verde); }
+.panel-nivel { border: 2px solid var(--borde); border-top: 0; border-radius: 0 0 12px 12px; padding: 12px 14px 4px; font-size: .95rem; }
+.panel-nivel[hidden] { display: none; }
+.panel-apoyo { background: #FFF8F7; }
+.panel-esperado { background: #F5F8FC; }
+.panel-avanzado { background: #F3F9F3; }
+.panel-para { font-weight: 700; margin-bottom: 6px; }
+.panel-apoyo .panel-para { color: var(--rojo); }
+.panel-esperado .panel-para { color: var(--azul); }
+.panel-avanzado .panel-para { color: var(--verde); }
+.panel-para span { font-weight: 400; color: var(--texto-suave); }
+.panel-producto { border-top: 1px dashed var(--borde); padding-top: 8px; }
+
 /* ---------- Pantallas muy angostas ---------- */
 
 @media (max-width: 359px) {

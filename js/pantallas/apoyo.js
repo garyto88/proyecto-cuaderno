@@ -88,7 +88,8 @@
     return '' +
       '<details class="tarjeta seccion-nivel" id="nivel-' + def.id + '"' + (def.id === 'esperado' ? '' : ' open') + '>' +
       '  <summary><span class="nivel-titulo">' + esc(def.titulo) + '</span><span class="nivel-cuenta">' + items.length + '</span></summary>' +
-      '  <p class="nivel-consejo">' + esc(def.consejo) + '</p>' +
+      '  <p class="nivel-consejo">' + esc(def.consejo) +
+      (def.id !== 'esperado' ? ' <a href="#/planeacion/vista/niveles/' + def.id + '">Ver un ejemplo de actividad en versión ' + (def.id === 'apoyo' ? 'de apoyo' : 'avanzada') + '</a>' : '') + '</p>' +
       (lista.length
         ? '<ul class="lista-apoyo">' + lista.map(function (it) { return htmlAlumno(it, def, conGrupo); }).join('') + '</ul>'
         : '<p class="nota">' + esc(def.vacio) + '</p>') +

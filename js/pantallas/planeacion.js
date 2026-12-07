@@ -152,7 +152,60 @@
       '</details>';
   }
 
-  function renderVista() {
+  /** Actividades por niveles (P11): pestañas Apoyo / Esperado / Avanzado. */
+  function htmlNiveles(elegido) {
+    var N = P.niveles;
+    var activo = N.versiones.some(function (v) { return v.id === elegido; }) ? elegido : 'esperado';
+    return '' +
+      '<section class="niveles-plan" id="niveles-plan" aria-labelledby="titulo-niveles">' +
+      '  <h3 id="titulo-niveles">Actividades por niveles</h3>' +
+      '  <p><strong>' + esc(N.actividad) + '</strong></p>' +
+      '  <p class="nota">' + esc(N.meta) + '</p>' +
+      '  <div class="pestanas-niveles" role="tablist" aria-label="Versión de la actividad">' +
+      N.versiones.map(function (v) {
+        var es = v.id === activo;
+        return '<button type="button" role="tab" class="pestana pestana-' + v.id + '" id="pestana-' + v.id + '" aria-controls="panel-' + v.id + '"' +
+          ' aria-selected="' + es + '" tabindex="' + (es ? '0' : '-1') + '">' + esc(v.nombre) + '</button>';
+      }).join('') +
+      '  </div>' +
+      N.versiones.map(function (v) {
+        return '<div class="panel-nivel panel-' + v.id + '" role="tabpanel" id="panel-' + v.id + '" aria-labelledby="pestana-' + v.id + '"' +
+          (v.id === activo ? '' : ' hidden') + ' tabindex="0">' +
+          '<p class="panel-para">' + esc(v.titulo) + ' · <span>' + esc(v.para) + '</span></p>' +
+          '<ol class="lista-simple">' + v.pasos.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
+          '<p class="panel-producto"><strong>Producto:</strong> ' + esc(v.producto) + '</p>' +
+          '</div>';
+      }).join('') +
+      '</section>';
+  }
+
+  function activarNiveles(contenedor) {
+    var pestanas = Array.prototype.slice.call(contenedor.querySelectorAll('.pestana'));
+    function elegir(b, enfocar) {
+      pestanas.forEach(function (x) {
+        var es = x === b;
+        x.setAttribute('aria-selected', String(es));
+        x.tabIndex = es ? 0 : -1;
+        contenedor.querySelector('#' + x.getAttribute('aria-controls')).hidden = !es;
+      });
+      if (enfocar) b.focus();
+    }
+    pestanas.forEach(function (b, i) {
+      b.addEventListener('click', function () { elegir(b, false); });
+      b.addEventListener('keydown', function (e) {
+        var j = null;
+        if (e.key === 'ArrowRight') j = (i + 1) % pestanas.length;
+        else if (e.key === 'ArrowLeft') j = (i - 1 + pestanas.length) % pestanas.length;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = pestanas.length - 1;
+        if (j === null) return;
+        e.preventDefault();
+        elegir(pestanas[j], true);
+      });
+    });
+  }
+
+  function renderVista(params) {
     var cambiados = cambios();
     var aviso = cambiados.length
       ? '<p class="aviso-sin-internet aviso-demo aviso-cambios">' + I.info + '<span>Cambiaste ' + esc(cambiados.join(', ').replace(/, ([^,]*)$/, ' y $1')) +
@@ -184,6 +237,7 @@
       '  <h3>Secuencia didáctica</h3>' +
       '  <p class="nota">Toca cada sesión para abrirla o cerrarla.</p>' +
       P.sesiones.map(function (s, i) { return htmlSesion(s, i === 0); }).join('') +
+      htmlNiveles(params[2]) +
       '  <h3>Evaluación</h3>' +
       '  <p>' + esc(P.evaluacion.descripcion) + '</p>' +
       '  <p class="subtitulo-plan">Lista de cotejo de la práctica</p>' +
@@ -201,12 +255,22 @@
   Cuaderno.registrar('planeacion', {
     titulo: function (params) { return params[0] === 'vista' ? 'Tu planeación' : 'Planeación con IA'; },
     seccion: 'planear',
-    regresar: function (params) { return params[0] === 'vista' ? 'planeacion' : 'planear'; },
+    regresar: function (params) {
+      // Desde "Alumnos que necesitan apoyo" se llega a #/planeacion/vista/niveles/<nivel>: Regresar vuelve allá.
+      if (params[0] === 'vista' && params[1] === 'niveles') return 'atras';
+      return params[0] === 'vista' ? 'planeacion' : 'planear';
+    },
     render: function (params) {
-      return params[0] === 'vista' ? renderVista() : renderFormulario();
+      return params[0] === 'vista' ? renderVista(params) : renderFormulario();
     },
     alMostrar: function (contenedor, params) {
       if (params[0] === 'vista') {
+        activarNiveles(contenedor);
+        // #/planeacion/vista/niveles/<nivel> lleva directo a las actividades por niveles.
+        if (params[1] === 'niveles') {
+          var seccion = contenedor.querySelector('#niveles-plan');
+          setTimeout(function () { seccion.scrollIntoView({ block: 'start' }); }, 0);
+        }
         contenedor.querySelector('#descargar-word').addEventListener('click', function () {
           Cuaderno.aviso('Descargando la planeación en Word…');
         });

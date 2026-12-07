@@ -151,6 +151,54 @@
       }
     ],
 
+    // Actividades por niveles (P11): la misma práctica de la sesión 2 en tres versiones.
+    // Cambia la ayuda y la profundidad, no la meta: todos arman la lámpara y explican por qué funciona.
+    niveles: {
+      actividad: 'Práctica de la sesión 2: la lámpara que se enciende sola',
+      meta: 'Meta común: armar el circuito con la fotorresistencia y explicar por qué el LED enciende en la oscuridad. Las tres versiones cuentan para el mismo criterio (Prácticas) y se revisan con la misma lista de cotejo.',
+      versiones: [
+        {
+          id: 'apoyo',
+          nombre: 'Apoyo',
+          titulo: 'Versión de apoyo',
+          para: 'Para quien todavía necesita apoyo',
+          pasos: [
+            'Recibe una tarjeta con el diagrama a color, paso a paso, con cada componente dibujado en su lugar de la protoboard.',
+            'Trabaja en pareja con un monitor. Arma el circuito un paso a la vez y marca cada paso con ✓ antes de seguir.',
+            'Mide solo dos valores: la resistencia de la LDR con luz y tapada, en una tabla que ya tiene las dos casillas.',
+            'Completa la frase: “El LED enciende en la oscuridad porque la resistencia de la LDR ____ y el voltaje en la base ____”.'
+          ],
+          producto: 'Circuito funcionando, tabla con 2 mediciones y la frase completa.'
+        },
+        {
+          id: 'esperado',
+          nombre: 'Esperado',
+          titulo: 'Versión esperada',
+          para: 'Para la mayoría del grupo',
+          pasos: [
+            'Arma el circuito a partir del diagrama con símbolos (sin dibujo de la protoboard).',
+            'Mide la resistencia de la LDR y el voltaje en la base, con luz y en oscuridad: 4 valores en su tabla.',
+            'Ajusta el potenciómetro para que la lámpara funcione con la luz del salón.',
+            'Explica con sus palabras, en 3 a 5 renglones, por qué cambia el voltaje en la base.'
+          ],
+          producto: 'Circuito funcionando, tabla con 4 mediciones y explicación escrita.'
+        },
+        {
+          id: 'avanzado',
+          nombre: 'Avanzado',
+          titulo: 'Versión avanzada',
+          para: 'Para quien ya domina el tema',
+          pasos: [
+            'Arma el circuito sin ayuda y mide la resistencia de la LDR y el voltaje en la base con tres niveles de luz: junto a la ventana, con la luz del salón y tapada.',
+            'Con la batería desconectada, mide cuánto quedó el potenciómetro. Con la fórmula del divisor de voltaje calcula el voltaje en la base con luz y lo compara con su medición.',
+            'Explica por qué en la oscuridad el voltaje en la base ya no sube de unos 0.7 V aunque la LDR siga aumentando.',
+            'Propone un lugar de la escuela donde convendría instalar el circuito y apoya como monitor a un compañero.'
+          ],
+          producto: 'Tabla con 3 niveles de luz, cálculo comparado con la medición y propuesta para la escuela.'
+        }
+      ]
+    },
+
     evaluacion: {
       descripcion: 'Evaluación formativa durante las tres sesiones. Las evidencias se suman a los criterios del trimestre: Prácticas (40 %), Proyecto (30 %), Participación (15 %) y Cuaderno (15 %).',
       indicadores: [

@@ -13,7 +13,7 @@ const path = require('path');
 const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, Header, Footer,
   AlignmentType, BorderStyle, WidthType, ShadingType, LevelFormat, PageNumber, TabStopType,
-  VerticalAlign, HeightRule
+  VerticalAlign, HeightRule, Tab
 } = require('docx');
 const P = require('../js/planeacion-ejemplo.js');
 
@@ -186,6 +186,50 @@ function bloqueSesiones() {
   return hijos;
 }
 
+const COLORES_NIVEL = {
+  apoyo: { fuerte: 'B3261E', claro: 'FDF1F0' },
+  esperado: { fuerte: AZUL, claro: 'EEF3F9' },
+  avanzado: { fuerte: '2E7D32', claro: 'EEF6EE' }
+};
+
+function bloqueNiveles() {
+  const N = P.niveles;
+  const hijos = [
+    new Paragraph({ keepNext: true, spacing: { after: 60 }, children: [texto(N.actividad, { bold: true })] }),
+    parrafo(N.meta, { keepNext: true, spacing: { after: 120 } }, { size: 20, color: SUAVE })
+  ];
+  N.versiones.forEach(v => {
+    const c = COLORES_NIVEL[v.id];
+    hijos.push(new Table({
+      width: { size: ANCHO, type: WidthType.DXA },
+      columnWidths: [ANCHO],
+      rows: [new TableRow({
+        cantSplit: true,
+        children: [new TableCell({
+          width: { size: ANCHO, type: WidthType.DXA },
+          shading: sombra(c.claro),
+          borders: { ...sinBordes, left: { style: BorderStyle.SINGLE, size: 24, color: c.fuerte } },
+          margins: { top: 100, bottom: 100, left: 200, right: 200 },
+          children: [
+            new Paragraph({ spacing: { after: 40 }, children: [
+              texto(v.titulo, { bold: true, color: c.fuerte, size: 22 }),
+              texto('  ·  ' + v.para, { color: SUAVE, size: 19 })
+            ] }),
+            ...v.pasos.map((t, i) => new Paragraph({
+              spacing: { after: 40 }, indent: { left: 300, hanging: 300 },
+              children: [texto((i + 1) + '.', { bold: true, color: c.fuerte, size: 20 }), new TextRun({ children: [new Tab()], font: FUENTE }), texto(t, { size: 20 })],
+              tabStops: [{ type: TabStopType.LEFT, position: 300 }]
+            })),
+            new Paragraph({ spacing: { before: 60 }, children: [texto('Producto: ', { bold: true, size: 20 }), texto(v.producto, { size: 20 })] })
+          ]
+        })]
+      })]
+    }));
+    hijos.push(new Paragraph({ spacing: { after: 100 }, children: [] }));
+  });
+  return hijos;
+}
+
 function listaCotejo() {
   const anchos = [ANCHO - 3 * 1290, 1290, 1290, 1290];
   const cab = ['Indicador', 'Logrado', 'En proceso', 'Requiere apoyo'];
@@ -233,7 +277,7 @@ const encabezado = new Header({
     border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: AZUL, space: 4 } },
     children: [
       texto(P.escuela, { bold: true, color: AZUL, size: 18 }),
-      texto('\tPlaneación didáctica · Tecnología 2° B · Segundo trimestre', { color: SUAVE, size: 18 })
+      new TextRun({ children: [new Tab(), 'Planeación didáctica · Tecnología 2° B · Segundo trimestre'], font: FUENTE, color: SUAVE, size: 18 })
     ]
   })]
 });
@@ -244,7 +288,7 @@ const pie = new Footer({
     border: { top: { style: BorderStyle.SINGLE, size: 4, color: BORDE, space: 4 } },
     children: [
       texto(P.pie, { color: SUAVE, size: 16 }),
-      texto('\tPágina ', { color: SUAVE, size: 16 }),
+      new TextRun({ children: [new Tab(), 'Página '], font: FUENTE, color: SUAVE, size: 16 }),
       new TextRun({ children: [PageNumber.CURRENT], font: FUENTE, color: SUAVE, size: 16 }),
       texto(' de ', { color: SUAVE, size: 16 }),
       new TextRun({ children: [PageNumber.TOTAL_PAGES], font: FUENTE, color: SUAVE, size: 16 })
@@ -295,6 +339,8 @@ const documento = new Document({
       cajaSeguridad(),
       titulo1('Secuencia didáctica'),
       ...bloqueSesiones(),
+      titulo1('Actividades por niveles'),
+      ...bloqueNiveles(),
       titulo1('Evaluación'),
       parrafo(P.evaluacion.descripcion),
       new Paragraph({ keepNext: true, spacing: { before: 120, after: 80 }, children: [texto('Lista de cotejo de la práctica', { bold: true, color: AZUL_OSCURO })] }),
