@@ -21,6 +21,19 @@ de otras escuelas y preguntarles si pagarían por la app real.
 - Se publicará con GitHub Pages desde la rama `main`, carpeta raíz. Usa rutas relativas.
 - Datos de ejemplo en `js/datos.js`.
 
+## Habilidades (skills) disponibles
+
+Al empezar la sesión, revisa la lista de habilidades (skills) que tienes disponibles. Si están, **cárgalas con la herramienta Skill antes de trabajar** en lo que corresponda y sigue sus indicaciones:
+
+- `anthropic-skills:frontend-design` — diseño visual cuidado de las pantallas.
+- `anthropic-skills:motion-web` — animaciones de botones, menús y transiciones.
+- `anthropic-skills:docx`, `anthropic-skills:pdf` y `anthropic-skills:xlsx` — archivos de ejemplo en Word, PDF y Excel.
+- `anthropic-skills:systematic-debugging` — cuando algo falle, encontrar la causa antes de corregir.
+- `anthropic-skills:verification-before-completion` — verificar antes de marcar un pendiente como terminado.
+- Si aparece alguna otra habilidad que sirva para este proyecto (por ejemplo, una de Vercel o de otro proveedor para construir escenas 3D, interfaces o animaciones), úsala también.
+- Si una habilidad no está disponible, continúa normalmente; no es un error.
+- Anota en la bitácora qué habilidades usaste.
+
 ## Flujo obligatorio de cada sesión
 
 1. **Fecha límite:** si la fecha y hora actual es posterior al **10 de diciembre de 2026, 13:00 (hora de Ciudad de México)**,
