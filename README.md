@@ -48,6 +48,7 @@ python3 -m http.server 8123
 | `manifest.webmanifest`, `sw.js` | Lo que permite instalarla en el celular y abrirla sin internet. |
 | `iconos/` | Ícono provisional (SVG y PNG). |
 | `herramientas/revisar.js` | Revisión automática: abre cada pantalla a 390 px y en escritorio y busca errores. |
+| `herramientas/validar-datos.js` | Comprueba los datos de ejemplo con varias fechas (`node herramientas/validar-datos.js`). |
 | `PENDIENTES.md`, `BITACORA.md` | Lista de trabajo y registro de cada sesión. |
 
 ### Para agregar una pantalla nueva

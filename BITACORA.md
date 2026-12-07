@@ -13,7 +13,7 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 - Se crearon CLAUDE.md (instrucciones), PENDIENTES.md y esta bitácora.
 - Sigue: P0, estructura base.
 
-### 2026-12-07 00:30 (hora de Ciudad de México) — P0. Estructura base
+### 2026-12-07 00:08 (hora de Ciudad de México) — P0. Estructura base
 
 **Qué se hizo**
 - `index.html` de una sola página con barra superior (título, botón Regresar, etiqueta "Demo"), área de contenido y barra de navegación de 5 secciones: Mi día, Grupos, Evaluar, Planear y Más. En celular va abajo; desde 900 px de ancho se vuelve barra lateral.
@@ -32,3 +32,21 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P1, datos de ejemplo (`js/datos.js`).
 
 **Problemas:** ninguno. Nota para las siguientes sesiones: cada pantalla nueva debe agregarse a `index.html` y a la lista `ARCHIVOS` de `sw.js` (y subir `VERSION`).
+
+### 2026-12-07 00:20 (hora de Ciudad de México) — P1. Datos de ejemplo
+
+**Qué se hizo**
+- `js/datos.js` con `window.Datos`: escuela ficticia (Secundaria Técnica Ejemplo, ciclo 2026-2027, segundo trimestre), docente genérico ("Docente de ejemplo"), asignatura Tecnología (Electrónica).
+- 3 grupos: 1° A (28 alumnos), 2° B (27) y 3° A (26). Nombres inventados combinando nombres y apellidos comunes con un sorteo con semilla (siempre salen iguales, sin repetidos), ordenados como lista oficial.
+- Horario semanal (10 sesiones de lunes a viernes), criterios (prácticas 40 %, proyecto 30 %, participación 15 %, cuaderno 15 %) y escala de 4 niveles (Destacado, Logrado, En proceso, Requiere apoyo) con su equivalencia de 5 a 10.
+- 8 actividades por grupo con temas reales de Electrónica (multímetro, ley de Ohm, Arduino…). La última de cada grupo queda **sin calificar** para la captura rápida. Algunas entregas faltantes (`null` = no entregó).
+- Asistencias de las últimas 8 semanas **calculadas a partir de la fecha de hoy**, respetando fines de semana, suspensiones, Consejo Técnico y vacaciones (calendario aproximado). Así los avisos siempre tienen sentido aunque la demo se abra otro día.
+- Casos fijos de riesgo: 3 alumnos de 2° B y 1 de 1° A con 3 faltas seguidas; 1 alumno de 3° A con buena asistencia pero calificaciones bajas.
+- Funciones de consulta: `clasesDelDia`, `diaDeTrabajo` (si hoy no hay clases, da el siguiente día de clases), `faltasSeguidas`, `alumnosConFaltasSeguidas`, `valorNumerico`, nombres en formato de lista y corto, fechas en español.
+- `herramientas/validar-datos.js`: prueba los datos simulando 5 fechas (día normal, sábado, Navidad, regreso de vacaciones y marzo).
+
+**Verificación:** validador sin fallos en las 5 fechas; en el navegador carga sin errores; revisión de las 9 pantallas a 390 px y escritorio sin problemas.
+
+**Qué sigue:** P2, pantalla de entrada.
+
+**Problemas / notas:** cada alumno tiene un "perfil" interno solo para generar datos creíbles; las pantallas (P9) deben calcular los niveles con asistencia y calificaciones, no mostrar ese campo.
