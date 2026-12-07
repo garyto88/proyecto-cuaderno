@@ -75,3 +75,17 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P4, Mis grupos (incluye la pantalla de un grupo, `#/grupo/<id>`, a la que enlaza "Ver grupo").
 
 **Notas para siguientes pendientes:** P5 debe usar la ruta `lista/<grupoId>` y guardar la lista del día en `Datos.asistencias[grupoId]` con la fecha de hoy, para que Mi día marque "Lista tomada". P7 debe aceptar `captura` sin parámetro y `captura/<grupoId>`.
+
+### 2026-12-07 00:16 (hora de Ciudad de México) — P4. Mis grupos
+
+**Qué se hizo** (`js/pantallas/grupos.js`)
+- **Mis grupos** (`#/grupos`): tarjeta por grupo con horario de la semana, número de alumnos, % de asistencia y alumnos con faltas seguidas (en rojo si hay); botones "Ver alumnos" y "Pasar lista". Al final, tarjeta "¿Tienes tu lista en Excel?" con el botón **Importar alumnos desde Excel**.
+- **Detalle del grupo** (`#/grupo/<id>`, al que enlaza "Ver grupo" de Mi día): cifras, botones Pasar lista y Calificar, buscador (ignora acentos) y lista de alumnos con número, nombre en formato de lista, faltas y marcas "3 faltas seguidas" o "Debe N trabajos".
+- **Importar desde Excel** (`#/importar`, simulado): 3 pasos con indicador de avance: (1) explicación con dibujo de hoja de Excel, (2) vista previa de lo "detectado" (lista inventada) y elección de grupo, (3) confirmación. Aclara que en la demo no se sube ningún archivo.
+- Estilos reutilizables nuevos: tabla, campos de formulario, buscador, pasos de avance y marcas de color.
+
+**Verificación:** 11 rutas a 390 px y escritorio sin errores; probé el buscador (con y sin acentos, y sin resultados) y el flujo completo de importación.
+
+**Qué sigue:** P5, Pase de lista.
+
+**Problemas:** ninguno. A 360 px la tabla de vista previa se desplaza dentro de su caja (la página no se mueve).

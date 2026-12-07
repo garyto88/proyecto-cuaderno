@@ -27,7 +27,6 @@
   // Pantallas planeadas que todavía no existen: mientras no se registren, muestran
   // "Próximamente" (con este título) en lugar de "No encontrada".
   var RUTAS_PLANEADAS = {
-    grupo: 'Grupo',
     lista: 'Pase de lista',
     criterios: 'Mis criterios',
     captura: 'Captura rápida',
@@ -151,7 +150,8 @@
     grupo: icono('<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.5 14.2c2.6.2 4.5 2 4.5 4.8"/>'),
     lista: icono('<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M3.5 6.5l1.2 1.2L7 5.4M3.5 12l1.2 1.2L7 10.9M3.5 17.5l1.2 1.2L7 16.4"/>'),
     alerta: icono('<path d="M12 3.5l9 16H3z"/><path d="M12 10v4.5M12 17.3v.2"/>'),
-    descarga: icono('<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>')
+    descarga: icono('<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>'),
+    subir: icono('<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19.5h14"/>')
   };
 
   window.Cuaderno = App;
