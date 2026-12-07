@@ -187,3 +187,19 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P10b, pantalla de Planeación con IA (formulario, vista previa y botón "Descargar en Word").
 
 **Problemas:** ver pregunta 3 para Edgar (texto oficial del PDA).
+
+### 2026-12-07 03:18 (hora de Ciudad de México) — P10b. Pantalla de Planeación con IA (P10 completo)
+
+**Qué se hizo** (`js/pantallas/planeacion.js`)
+- **Formulario** (`#/planeacion`): asignatura, grado, campo formativo (los 4 de la NEM), contenido, PDA, semana y número de sesiones (botones − / +). Viene lleno con el ejemplo y un aviso claro: "Demostración: aquí siempre verás el mismo ejemplo". Valida que contenido, PDA y semana no estén vacíos.
+- **Generación simulada:** círculo de espera con tres pasos ("Leyendo tu contenido y tu PDA…", "Armando Inicio, Desarrollo y Cierre…", "Agregando evaluación…"), unos 2 segundos.
+- **Vista previa** (`#/planeacion/vista`): hoja tipo documento con título azul, datos generales, elementos curriculares (con la nota del PDA de ejemplo), materiales, caja de seguridad, sesiones plegables con Inicio/Desarrollo/Cierre en verde, azul y ámbar, evaluación y ajustes razonables. Si el docente cambió datos, avisa cuáles y explica que en la versión real se usarían los suyos.
+- Barra fija con **Descargar en Word** (baja `ejemplos/planeacion-tecnologia-2.docx`) y **Editar datos** (conserva lo escrito).
+- El Word queda guardado en el service worker para funcionar sin internet (`sw.js` v9). En celular las etiquetas van arriba del texto y los momentos como barra; desde 640 px, en dos columnas.
+- `herramientas/probar-planeacion.js`: 13 comprobaciones (validación, contador, espera, aviso de cambios, descarga idéntica al archivo del repositorio, regreso).
+
+**Verificación:** 26 rutas × 2 tamaños sin errores; prueba de planeación sin fallas; revisé capturas a 390 px y escritorio.
+
+**Qué sigue:** P11, Actividades por niveles dentro de la planeación (versión de apoyo, esperada y avanzada), en la vista previa y en el Word.
+
+**Problemas:** ninguno.
