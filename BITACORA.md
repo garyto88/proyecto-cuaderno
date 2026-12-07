@@ -322,3 +322,11 @@ Pendientes hechos en esta sesión: P12 (a y b), P13, P14, P15 y P16a. Solo queda
 **Qué sigue:** que Edgar active Pages (pregunta 5, arriba); la siguiente sesión hará P16b. También falta crear el formulario con `ENCUESTA.md` y pegar el enlace en `js/config.js`.
 
 **Problemas:** ninguno nuevo. Mientras Pages no esté activo, las sesiones automáticas no tienen trabajo que hacer en este repositorio.
+
+### 2026-12-07 10:56 (hora de Ciudad de México) — Sesión sin cambios en la app: P16b sigue esperando GitHub Pages
+
+**Qué se hizo:** revisé el único pendiente abierto, P16b. `https://garyto88.github.io/proyecto-cuaderno/` sigue respondiendo **404** (respuesta del servidor de GitHub, no de la red de la sesión), así que GitHub Pages aún no está activado. La API de Pages sigue bloqueada para las sesiones automáticas, así que no se puede activar desde aquí. No cambié la app ni inventé pendientes nuevos.
+
+**Qué sigue:** que Edgar active Pages (pregunta 5: Settings → Pages → Deploy from a branch → main → / (root) → Save); la siguiente sesión hará P16b. También falta crear el formulario con `ENCUESTA.md` y pegar el enlace en `js/config.js`.
+
+**Problemas:** ninguno nuevo. Mientras Pages no esté activo, las sesiones automáticas no tienen trabajo que hacer en este repositorio.
