@@ -33,7 +33,7 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 
 **Problemas:** ninguno. Nota para las siguientes sesiones: cada pantalla nueva debe agregarse a `index.html` y a la lista `ARCHIVOS` de `sw.js` (y subir `VERSION`).
 
-### 2026-12-07 00:20 (hora de Ciudad de México) — P1. Datos de ejemplo
+### 2026-12-07 00:11 (hora de Ciudad de México) — P1. Datos de ejemplo
 
 **Qué se hizo**
 - `js/datos.js` con `window.Datos`: escuela ficticia (Secundaria Técnica Ejemplo, ciclo 2026-2027, segundo trimestre), docente genérico ("Docente de ejemplo"), asignatura Tecnología (Electrónica).
@@ -50,3 +50,13 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P2, pantalla de entrada.
 
 **Problemas / notas:** cada alumno tiene un "perfil" interno solo para generar datos creíbles; las pantallas (P9) deben calcular los niveles con asistencia y calificaciones, no mostrar ese campo.
+
+### 2026-12-07 00:11 (hora de Ciudad de México) — P2. Pantalla de entrada
+
+**Qué se hizo:** `js/pantallas/entrada.js` con logotipo provisional, nombre, lema, tres beneficios en tarjetas (pase de lista, calificaciones automáticas, planeaciones en Word), botón grande "Probar la demostración" (lleva a Mi día, sin contraseña), aclaración de que es maqueta con datos inventados y de que el nombre es provisional. Sin barras de navegación en esta pantalla.
+
+**Verificación:** sin errores a 390 px y en escritorio; en celular el botón queda visible sin desplazar la pantalla.
+
+**Qué sigue:** P3, Mi día.
+
+**Problemas:** ninguno.

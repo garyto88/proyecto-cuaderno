@@ -9,7 +9,7 @@ Se hacen en orden. Marcar con `- [x]` al terminar.
 
 ## Pantallas
 
-- [ ] **P2. Entrada:** logotipo provisional y botón "Probar la demostración" (sin contraseña).
+- [x] **P2. Entrada:** logotipo provisional y botón "Probar la demostración" (sin contraseña).
 - [ ] **P3. Mi día:** grupos que tocan hoy en orden de horario y avisos (por ejemplo, "3 alumnos con 3 faltas seguidas").
 - [ ] **P4. Mis grupos:** lista de grupos y botón "Importar alumnos desde Excel" (simulado: muestra cómo sería).
 - [ ] **P5. Pase de lista:** un toque por alumno para asistencia, falta, retardo o justificada; resumen al final; aviso de que la versión real funcionará sin internet.

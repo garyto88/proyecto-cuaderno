@@ -179,8 +179,20 @@ img, svg { display: block; }
 }
 .entrada-logo { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 6px 20px rgba(31, 78, 121, .25); margin-bottom: 12px; }
 .entrada-nombre { font-size: 1.8rem; color: var(--azul); margin: 0; }
-.entrada-lema { color: var(--texto-suave); max-width: 22em; margin-bottom: 20px; }
-.entrada .nota { margin-top: 12px; }
+.entrada-lema { color: var(--texto-suave); max-width: 24em; margin-bottom: 20px; }
+.entrada .nota { margin-top: 12px; max-width: 26em; }
+.entrada-beneficios {
+  list-style: none; margin: 0 0 24px; padding: 0;
+  display: grid; gap: 10px; width: 100%; max-width: 420px; text-align: left;
+}
+.entrada-beneficios li {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: 12px 14px;
+}
+.entrada-beneficios strong { display: block; font-size: 1rem; }
+.entrada-beneficios small { display: block; color: var(--texto-suave); font-size: .9rem; line-height: 1.35; }
+.entrada-provisional { color: var(--texto-suave); font-size: .8rem; margin: 0; }
 
 /* ---------- Barra de navegación (abajo en celular) ---------- */
 
