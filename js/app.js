@@ -27,7 +27,6 @@
   // Pantallas planeadas que todavía no existen: mientras no se registren, muestran
   // "Próximamente" (con este título) en lugar de "No encontrada".
   var RUTAS_PLANEADAS = {
-    apoyo: 'Alumnos que necesitan apoyo',
     planeacion: 'Planeación con IA',
     examenes: 'Generador de exámenes',
     precios: 'Planes y precios'
@@ -220,6 +219,12 @@
       if (activa) enlaces[i].setAttribute('aria-current', 'page');
       else enlaces[i].removeAttribute('aria-current');
     }
+
+    // Contenedor nuevo en cada cambio de pantalla: así los eventos que una pantalla agrega
+    // con contenedor.addEventListener(...) no se acumulan ni se disparan en la siguiente.
+    var limpio = contenedor.cloneNode(false);
+    contenedor.parentNode.replaceChild(limpio, contenedor);
+    contenedor = limpio;
 
     try {
       contenedor.innerHTML = def.render(ruta.params) || '';

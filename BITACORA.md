@@ -156,3 +156,18 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P9, Alumnos que necesitan apoyo (usar `Calculos.grupo()` y la asistencia).
 
 **Problemas / notas:** la versión gratuita de SheetJS no pone colores ni negritas en el Excel (solo anchos, formato de números, celdas combinadas y filtros); es suficiente para la demo.
+
+### 2026-12-07 03:11 (hora de Ciudad de México) — P9. Alumnos que necesitan apoyo
+
+**Qué se hizo**
+- `js/calculos.js`: se agregó `Calculos.nivel()` y `Calculos.asistencia()` con umbrales en un solo lugar (`Calculos.UMBRALES`). **Necesita apoyo** si cumple al menos uno: promedio menor que 7, asistencia menor que 80 %, 3 faltas seguidas o más, o debe 3 trabajos o más. **Avanzado:** promedio de 9 o más, asistencia de 90 % o más y ningún trabajo pendiente. **Esperado:** los demás. Cada alumno trae sus "motivos" (ej. "Promedio 5.7", "3 faltas seguidas").
+- `js/pantallas/apoyo.js` (`#/apoyo` para todos los grupos y `#/apoyo/<grupo>`; ahí lleva el aviso de Mi día): selector Todos / grupo, tres cifras que llevan a su sección, secciones plegables (apoyo y avanzados abiertas, esperado cerrada) con un consejo práctico para cada nivel, y "¿Cómo se decide el nivel?" con la aclaración de que es una guía, no una etiqueta.
+- En apoyo, botón **Avisar a la familia**: abre un mensaje amable y editable con los motivos (faltas, trabajos, promedio), el grupo y la escuela ficticia, y botón **Copiar mensaje** (dice que en la versión real se enviará por WhatsApp). El foco empieza en "Copiar" para que en el celular no se abra el teclado.
+- **Corrección en el núcleo (`js/app.js`):** cada pantalla ahora recibe un contenedor limpio. Antes, los eventos que una pantalla agregaba al contenedor se acumulaban y se disparaban en la siguiente (se notó al abrir el mensaje después de cambiar de grupo). También afectaba a Pase de lista y Captura sin síntomas visibles. Volví a probar lista, criterios, captura, trimestre y el buscador de grupos.
+- `herramientas/probar-apoyo.js`: 15 comprobaciones (los niveles suman 81, respetan los umbrales en todos los alumnos, los casos fijos salen en apoyo, filtro por grupo, mensaje y portapapeles). `sw.js` v8.
+
+**Verificación:** 24 rutas × 2 tamaños sin errores; pruebas de captura, trimestre y apoyo sin fallas. Con los datos de ejemplo: 18 necesitan apoyo, 44 esperado y 19 avanzados.
+
+**Qué sigue:** P10, Planeación con IA (formulario, vista previa y la planeación de ejemplo en Word con la librería `docx`).
+
+**Problemas:** ninguno pendiente.

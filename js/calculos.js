@@ -102,11 +102,63 @@
     };
   }
 
+  // ---------- Niveles de desempeño (apoyo, esperado, avanzado) ----------
+
+  // Umbrales (se muestran en la pantalla "Alumnos que necesitan apoyo").
+  var UMBRALES = {
+    apoyoPromedio: 7,        // promedio menor que 7
+    apoyoAsistencia: 80,     // asistencia menor que 80 %
+    apoyoFaltasSeguidas: 3,  // 3 faltas seguidas o más
+    apoyoSinEntregar: 3,     // debe 3 trabajos o más
+    avanzadoPromedio: 9,     // promedio de 9 o más…
+    avanzadoAsistencia: 90   // …asistencia de 90 % o más y ningún trabajo pendiente
+  };
+
+  /** % de asistencia (retardos y justificadas cuentan como asistencia). null si no hay clases. */
+  function asistencia(alumnoId) {
+    var lista = Datos.asistenciasDe(alumnoId).filter(function (x) { return x.valor; });
+    if (!lista.length) return null;
+    return Math.round(100 * lista.filter(function (x) { return x.valor !== 'F'; }).length / lista.length);
+  }
+
+  /**
+   * Nivel de un alumno a partir del resultado de alumno(). Devuelve
+   * { nivel: 'apoyo'|'esperado'|'avanzado', motivos: [texto], asistencia, faltasSeguidas }.
+   */
+  function nivel(res) {
+    var U = UMBRALES;
+    var pct = asistencia(res.alumno.id);
+    var seguidas = Datos.faltasSeguidas(res.alumno.id);
+    var motivos = [];
+    if (res.promedio !== null && res.promedio < U.apoyoPromedio) motivos.push('Promedio ' + res.promedio.toFixed(1));
+    if (seguidas >= U.apoyoFaltasSeguidas) motivos.push(seguidas + ' faltas seguidas');
+    if (pct !== null && pct < U.apoyoAsistencia) motivos.push('Asistencia ' + pct + '\u00a0%');
+    if (res.noEntregadas >= U.apoyoSinEntregar) motivos.push('Debe ' + res.noEntregadas + ' trabajos');
+    var n;
+    if (motivos.length) {
+      n = 'apoyo';
+    } else if (res.promedio !== null && res.promedio >= U.avanzadoPromedio &&
+      (pct === null || pct >= U.avanzadoAsistencia) && res.noEntregadas === 0) {
+      n = 'avanzado';
+      motivos.push('Promedio ' + res.promedio.toFixed(1));
+      if (pct !== null) motivos.push('Asistencia ' + pct + '\u00a0%');
+    } else {
+      n = 'esperado';
+      if (res.promedio !== null) motivos.push('Promedio ' + res.promedio.toFixed(1));
+      if (pct !== null) motivos.push('Asistencia ' + pct + '\u00a0%');
+      if (res.noEntregadas) motivos.push('Debe ' + (res.noEntregadas === 1 ? '1 trabajo' : res.noEntregadas + ' trabajos'));
+    }
+    return { nivel: n, motivos: motivos, asistencia: pct, faltasSeguidas: seguidas };
+  }
+
   window.Calculos = {
     VALOR_NO_ENTREGO: VALOR_NO_ENTREGO,
+    UMBRALES: UMBRALES,
     boleta: boleta,
     alumno: alumno,
     grupo: grupo,
-    faltasDe: faltasDe
+    faltasDe: faltasDe,
+    asistencia: asistencia,
+    nivel: nivel
   };
 })();
