@@ -104,3 +104,18 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P6, Mis criterios de evaluación.
 
 **Problemas / notas:** lo capturado vive en memoria y se pierde al recargar (así lo dice "Acerca de"). "Vinieron hoy" cuenta asistencias y retardos; el % de asistencia de Mis grupos cuenta las justificadas como no-falta.
+
+### 2026-12-07 00:20 (hora de Ciudad de México) — P6. Mis criterios de evaluación
+
+**Qué se hizo** (`js/pantallas/criterios.js`, ruta `#/criterios`)
+- Lista editable de criterios: nombre, porcentaje con botones − / + (de 5 en 5) o escrito a mano, y botón para quitar. "+ Agregar criterio" (hasta 8) propone nombres (Examen, Tareas, Exposición…).
+- Barra de colores con el reparto y total en vivo: verde "✓ Total: 100 %. ¡Cuadra!", ámbar "Te falta X %", rojo "Te pasaste por X %".
+- Validación: suma exacta de 100 %, nombres no vacíos ni repetidos (sin importar acentos ni mayúsculas) y cada criterio mayor que 0 %. "Guardar" solo se activa si todo está bien.
+- Cada criterio dice cuántas actividades lo usan; al quitar uno avisa "Sus N actividades ya no contarán". "Restaurar ejemplo" vuelve a 40/30/15/15.
+- Al guardar se actualiza `Datos.criterios` (en memoria, para todos los grupos) y regresa a Evaluar.
+
+**Verificación:** prueba automática de 14 pasos (subir/bajar, agregar, repetidos, vacíos, quitar, restaurar, guardar); a 390 px y escritorio sin errores.
+
+**Qué sigue:** P7, Captura rápida.
+
+**Nota para P8:** las actividades cuyo criterio ya no exista no deben contar; un criterio sin actividades calificadas no debe bajar la calificación (repartir su peso entre los demás o avisarlo).
