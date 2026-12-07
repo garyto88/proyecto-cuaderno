@@ -25,7 +25,7 @@ Se hacen en orden. Marcar con `- [x]` al terminar.
   - [x] **P12a.** Contenido del examen de ejemplo en `js/examen-ejemplo.js` (lo usan la pantalla y el generador), generador `herramientas/generar-examen.js` y `ejemplos/examen-ejemplo.pdf` revisado (examen, hoja de respuestas del alumno y clave para el docente).
   - [x] **P12b.** Pantalla `#/examenes`: temas y opciones, "generación" simulada, vista previa del examen, mostrar respuestas y botón "Descargar PDF".
 - [x] **P13. Planes y precios:** precio de prueba **$99 MXN al mes**, lo que incluye y botón "Me interesa" que abre la encuesta.
-- [ ] **P14. Encuesta:** archivo `ENCUESTA.md` con las 5 preguntas para que Edgar cree un formulario de Google (qué te quita más tiempo, qué función usarías más, qué le falta, ¿pagarías $99 al mes?, tu WhatsApp para avisarte). En `js/config.js`, variable `URL_ENCUESTA` vacía que Edgar llenará; si está vacía, el botón muestra un mensaje amable.
+- [x] **P14. Encuesta:** archivo `ENCUESTA.md` con las 5 preguntas para que Edgar cree un formulario de Google (qué te quita más tiempo, qué función usarías más, qué le falta, ¿pagarías $99 al mes?, tu WhatsApp para avisarte). En `js/config.js`, variable `URL_ENCUESTA` vacía que Edgar llenará; si está vacía, el botón muestra un mensaje amable.
 
 ## Para presentar
 

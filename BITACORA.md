@@ -269,3 +269,16 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P14, `ENCUESTA.md` con las 5 preguntas (el `js/config.js` ya existe).
 
 **Problemas:** ninguno. Ver pregunta 4 para Edgar (IVA, prueba gratis, otros planes).
+
+### 2026-12-07 06:12 (hora de Ciudad de México) — P14. Encuesta
+
+**Qué se hizo**
+- `ENCUESTA.md`: guía para crear el formulario de Google en 10 minutos, con todo listo para copiar: título, descripción (con un aviso de privacidad sencillo para completar con nombre y correo de Edgar), las 5 preguntas con tipo, opciones, si son obligatorias y su validación (pregunta 1: máximo 2 opciones; pregunta 5: exactamente 10 dígitos), configuración recomendada (no pedir correo ni cuenta de Google, no mostrar resultados a otros), mensaje de confirmación, cómo pegar el enlace en `js/config.js` y subir la versión de `sw.js`, y qué mirar primero en los resultados.
+- Las opciones de la pregunta 2 son las 7 funciones de la demostración, con los mismos nombres que en la app.
+- `js/config.js` (`URL_ENCUESTA` vacía y mensaje amable) ya se había hecho y probado en P13. README actualizado.
+
+**Verificación:** markdownlint sin avisos; revisé que las funciones, el precio ($99) y "5 preguntas, unos 2 minutos" coincidan con la pantalla de precios; `probar-precios.js` cubre la variable vacía y con enlace.
+
+**Qué sigue:** P15, guía de presentación (`GUIA_PRESENTACION.md`) y mensaje de WhatsApp.
+
+**Problemas:** ninguno. Edgar debe crear el formulario y pegar el enlace (no se puede hacer desde aquí).
