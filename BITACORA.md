@@ -6,6 +6,7 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 
 1. **Regla de redondeo para la boleta (P8):** la maqueta anota 5 si el promedio es menor que 6 y, de 6 en adelante, redondea al entero más cercano (7.5 → 8). ¿Así lo hacen en tu escuela o prefieres otra regla (por ejemplo, truncar)?
 2. **"No entregó" (P7/P8):** en el cálculo cuenta como 5. ¿Te parece bien o prefieres que no cuente?
+3. **PDA de la planeación de ejemplo (P10):** no encontré en línea el texto oficial del PDA de Tecnología 2° para el contenido "Usos e implicaciones de la energía en los procesos técnicos", así que el Word lo marca como "redactado como ejemplo". Si me pasas el PDA exacto de tu Programa sintético (o el de tu programa analítico), lo cambio en `js/planeacion-ejemplo.js` y se vuelve a generar el Word. También conviene que confirmes el campo formativo (puse "De lo Humano y lo Comunitario") y la metodología (Aprendizaje Servicio).
 
 ## Entradas
 
@@ -171,3 +172,18 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P10, Planeación con IA (formulario, vista previa y la planeación de ejemplo en Word con la librería `docx`).
 
 **Problemas:** ninguno pendiente.
+
+### 2026-12-07 03:15 (hora de Ciudad de México) — P10a. Planeación de ejemplo en Word
+
+**Qué se hizo**
+- P10 se dividió en P10a (contenido y Word) y P10b (pantalla).
+- `js/planeacion-ejemplo.js`: contenido completo de una planeación real para usar en clase: Tecnología 2° B (Electrónica), proyecto "Lámpara automática que ahorra energía", 3 sesiones de 100 min (coinciden con el horario de 2° B), contenido, PDA (marcado como ejemplo), ejes articuladores, propósito, producto, materiales, medidas de seguridad (solo batería de 9 V, nunca 127 V), secuencia Inicio/Desarrollo/Cierre con minutos que suman 100 en cada sesión, evidencias, lista de cotejo de 6 indicadores, instrumentos ligados a los criterios del trimestre, ajustes razonables y firmas. Sirve para la pantalla y para el generador.
+- Revisé los valores del circuito: LED con 470 Ω a 9 V ≈ 14 mA; base con 10 kΩ ≈ 0.8 mA (satura un BC547). **Corregí mi primer diseño**: con 10 kΩ fijos arriba de la LDR, con luz la base quedaba en ≈ 0.8 V y el LED se encendía también de día; ahora va 10 kΩ en serie con un potenciómetro de 100 kΩ que se ajusta a la luz del salón. En el reto invertido la LDR queda en serie con 10 kΩ para no pasar de su potencia. Cálculo de ahorro revisado (9 W × 6 h = 54 Wh/día ≈ 1.6 kWh/mes).
+- `herramientas/generar-planeacion.js` (librería `docx` 9): tamaño carta, Calibri, azul `#1F4E79`, bloque de título, tablas de datos y elementos curriculares, caja de seguridad, tablas de sesión con Inicio (verde), Desarrollo (azul) y Cierre (ámbar), lista de cotejo con encabezado que se repite, firmas, encabezado con escuela y pie con aviso de datos ficticios y "Página X de Y".
+- `ejemplos/planeacion-tecnologia-2.docx` (17 KB, 4 páginas).
+
+**Verificación:** el validador de Word pasa sin errores; lo convertí a PDF con LibreOffice y revisé las 4 páginas; leí el texto con pandoc.
+
+**Qué sigue:** P10b, pantalla de Planeación con IA (formulario, vista previa y botón "Descargar en Word").
+
+**Problemas:** ver pregunta 3 para Edgar (texto oficial del PDA).
