@@ -27,7 +27,6 @@
   // Pantallas planeadas que todavía no existen: mientras no se registren, muestran
   // "Próximamente" (con este título) en lugar de "No encontrada".
   var RUTAS_PLANEADAS = {
-    lista: 'Pase de lista',
     criterios: 'Mis criterios',
     captura: 'Captura rápida',
     trimestre: 'Calificación del trimestre',

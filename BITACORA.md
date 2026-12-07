@@ -89,3 +89,18 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P5, Pase de lista.
 
 **Problemas:** ninguno. A 360 px la tabla de vista previa se desplaza dentro de su caja (la página no se mueve).
+
+### 2026-12-07 00:18 (hora de Ciudad de México) — P5. Pase de lista
+
+**Qué se hizo** (`js/pantallas/lista.js`, ruta `#/lista/<grupo>`)
+- Todos los alumnos empiezan en **A**; un toque elige **A** asistencia, **F** falta, **R** retardo o **J** justificada (botones de opción reales, accesibles con teclado y lector de pantalla). La fila se pinta del color de la opción.
+- Contadores en vivo arriba, marca "Trae N faltas seguidas" en quien ya venía faltando, aviso "Funciona sin internet" (la versión real guardará en el celular y enviará al volver la señal), y barra fija abajo con "Todos con A" y "Guardar lista".
+- Al guardar: la lista se registra en `Datos.asistencias` con la fecha del día de trabajo y se abre el **resumen** (`#/lista/<grupo>/resumen`): "25 de 28 alumnos vinieron hoy (89 %)", contadores, alerta de faltas seguidas actualizada, quién faltó, llegó tarde o justificó, y botones "Volver a Mi día" y "Corregir lista".
+- Mi día ya muestra "✓ Lista tomada"; al volver a abrir la lista se edita la guardada. Los avisos de faltas seguidas se actualizan con la nueva lista (y muestran "(4 faltas)" cuando son más de 3).
+- En celular: nombre arriba y 4 botones grandes con letra y palabra; desde 640 px, todo en una línea.
+
+**Verificación:** flujo probado con toques simulados en celular (marcar F/R/J, contadores, guardar, resumen, Mi día, editar, "Todos con A"); rutas de lista y resumen a 390 px y escritorio sin errores; grupo inexistente muestra mensaje.
+
+**Qué sigue:** P6, Mis criterios de evaluación.
+
+**Problemas / notas:** lo capturado vive en memoria y se pierde al recargar (así lo dice "Acerca de"). "Vinieron hoy" cuenta asistencias y retardos; el % de asistencia de Mis grupos cuenta las justificadas como no-falta.

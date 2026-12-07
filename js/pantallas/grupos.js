@@ -51,7 +51,7 @@
           '  </div>' +
           '  <dl class="grupo-cifras">' +
           '    <div><dt>Alumnos</dt><dd>' + alumnos.length + '</dd></div>' +
-          '    <div><dt>Asistencia</dt><dd>' + (asistencia === null ? '—' : asistencia + ' %') + '</dd></div>' +
+          '    <div><dt>Asistencia</dt><dd>' + (asistencia === null ? '—' : asistencia + '\u00a0%') + '</dd></div>' +
           '    <div><dt>Faltas seguidas</dt><dd class="' + (seguidas ? 'cifra-alerta' : '') + '">' + seguidas + '</dd></div>' +
           '  </dl>' +
           '  <div class="clase-acciones">' +
@@ -112,7 +112,7 @@
         '<section class="tarjeta">' +
         '  <dl class="grupo-cifras">' +
         '    <div><dt>Alumnos</dt><dd>' + alumnos.length + '</dd></div>' +
-        '    <div><dt>Asistencia</dt><dd>' + (asistencia === null ? '—' : asistencia + ' %') + '</dd></div>' +
+        '    <div><dt>Asistencia</dt><dd>' + (asistencia === null ? '—' : asistencia + '\u00a0%') + '</dd></div>' +
         '    <div><dt>Clases</dt><dd>' + clases + '</dd></div>' +
         '  </dl>' +
         '  <div class="clase-acciones">' +

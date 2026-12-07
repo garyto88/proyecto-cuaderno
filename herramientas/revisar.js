@@ -16,7 +16,7 @@ const path = require('path');
 const BASE = process.env.BASE || 'http://localhost:8123/';
 const salida = process.argv[2] || 'capturas';
 let rutas = process.argv.slice(3);
-if (!rutas.length) rutas = ['entrada', 'hoy', 'grupos', 'grupo/2B', 'importar', 'evaluar', 'planear', 'mas', 'instalar', 'acerca', 'no-existe'];
+if (!rutas.length) rutas = ['entrada', 'hoy', 'grupos', 'grupo/2B', 'importar', 'lista/2B', 'lista/2B/resumen', 'evaluar', 'planear', 'mas', 'instalar', 'acerca', 'no-existe'];
 
 const tamanos = [
   { nombre: 'cel', ancho: 390, alto: 844, movil: true },

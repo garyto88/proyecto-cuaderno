@@ -47,7 +47,10 @@
       avisos.push({
         tipo: 'urgente',
         titulo: plural(lista.length, 'alumno', 'alumnos') + ' de ' + g.nombre + ' con 3 faltas seguidas',
-        detalle: lista.map(function (a) { return Datos.nombreCorto(a); }),
+        detalle: lista.map(function (a) {
+          var n = Datos.faltasSeguidas(a.id);
+          return Datos.nombreCorto(a) + (n > 3 ? ' (' + n + ' faltas)' : '');
+        }),
         sugerencia: 'Conviene avisar a la familia o a orientación.',
         accion: { texto: 'Ver grupo', ruta: 'grupo/' + g.id }
       });
