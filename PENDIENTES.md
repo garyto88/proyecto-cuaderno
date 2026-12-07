@@ -22,6 +22,8 @@ Se hacen en orden. Marcar con `- [x]` al terminar.
   - [x] **P10b.** Pantalla `#/planeacion`: formulario, "generación" simulada, vista previa y botón "Descargar en Word".
 - [x] **P11. Actividades por niveles:** dentro de la planeación, la misma actividad en versión de apoyo, esperada y avanzada.
 - [ ] **P12. Generador de exámenes:** el maestro escribe los temas y ve un examen de ejemplo listo para imprimir; descargar `ejemplos/examen-ejemplo.pdf` con hoja de respuestas.
+  - [x] **P12a.** Contenido del examen de ejemplo en `js/examen-ejemplo.js` (lo usan la pantalla y el generador), generador `herramientas/generar-examen.js` y `ejemplos/examen-ejemplo.pdf` revisado (examen, hoja de respuestas del alumno y clave para el docente).
+  - [ ] **P12b.** Pantalla `#/examenes`: temas y opciones, "generación" simulada, vista previa del examen, mostrar respuestas y botón "Descargar PDF".
 - [ ] **P13. Planes y precios:** precio de prueba **$99 MXN al mes**, lo que incluye y botón "Me interesa" que abre la encuesta.
 - [ ] **P14. Encuesta:** archivo `ENCUESTA.md` con las 5 preguntas para que Edgar cree un formulario de Google (qué te quita más tiempo, qué función usarías más, qué le falta, ¿pagarías $99 al mes?, tu WhatsApp para avisarte). En `js/config.js`, variable `URL_ENCUESTA` vacía que Edgar llenará; si está vacía, el botón muestra un mensaje amable.
 

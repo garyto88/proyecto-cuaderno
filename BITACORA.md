@@ -221,3 +221,18 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P12, Generador de exámenes (`ejemplos/examen-ejemplo.pdf` con hoja de respuestas).
 
 **Problemas:** ninguno.
+
+### 2026-12-07 06:00 (hora de Ciudad de México) — P12a. Examen de ejemplo en PDF
+
+**Qué se hizo**
+- P12 se dividió en P12a (contenido y PDF) y P12b (pantalla), igual que P10.
+- `js/examen-ejemplo.js`: examen real de Tecnología 2° B (Electrónica), segundo trimestre, con los temas de las prácticas de 2° B: uso del multímetro y seguridad, código de colores, ley de Ohm, divisor de voltaje, transistor y fotorresistencia. 20 puntos: I. Opción múltiple (10 preguntas, respuestas repartidas entre a, b, c y d), II. Relaciona columnas (5 conceptos y una descripción de más) y III. Resuelve (resistencia para un LED y un divisor de voltaje con 3 incisos, el último ligado a la lámpara automática de la planeación). Cada reactivo trae su respuesta, su explicación y su tema. Dibujos hechos con código (SVG): resistencia con bandas (con los nombres de los colores escritos, para impresión en blanco y negro) y diagrama del divisor. Lo usarán la pantalla y el generador.
+- `herramientas/generar-examen.js`: arma el HTML y lo imprime a PDF con Chromium (Playwright). Tamaño carta, letra Calibri/Carlito, azul `#1F4E79`, pie con aviso de datos ficticios y "Página X de Y".
+- `ejemplos/examen-ejemplo.pdf` (5 hojas, 168 KB): examen (3 hojas, con renglones para las operaciones), **hoja de respuestas del alumno** (círculos a–d con ejemplo de cómo rellenar, casillas para la sección II y recuadro de puntos para el docente) y **clave para el docente** en una hoja (respuestas con el porqué, rúbrica de los problemas, temas por reactivo y la regla: calificación = puntos ÷ 2).
+- `herramientas/validar-examen.js`: 17 comprobaciones (puntos, claves, numeración, temas y los cálculos de la clave).
+
+**Verificación:** validador sin fallas; revisé las 5 hojas convertidas a imagen (corregí una etiqueta encimada en el diagrama y compacté la clave para que quepa en una hoja); las fuentes van incrustadas. Cálculos: 7 V ÷ 0.02 A = 350 Ω → 390 Ω (≈ 18 mA); divisor 9 V con 10 kΩ y 20 kΩ → 0.3 mA y 6 V.
+
+**Qué sigue:** P12b, pantalla `#/examenes` (temas, generación simulada, vista previa, mostrar respuestas y descarga del PDF).
+
+**Problemas:** ninguno.
