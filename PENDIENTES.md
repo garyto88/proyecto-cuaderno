@@ -14,7 +14,7 @@ Se hacen en orden. Marcar con `- [x]` al terminar.
 - [x] **P4. Mis grupos:** lista de grupos y botón "Importar alumnos desde Excel" (simulado: muestra cómo sería).
 - [x] **P5. Pase de lista:** un toque por alumno para asistencia, falta, retardo o justificada; resumen al final; aviso de que la versión real funcionará sin internet.
 - [x] **P6. Mis criterios de evaluación:** el maestro define criterios y porcentajes (ejemplo: prácticas 40 %, proyecto 30 %, participación 15 %, cuaderno 15 %); validar que sumen 100 %.
-- [ ] **P7. Captura rápida:** elegir una actividad y calificar con un toque por alumno (escala de 4 niveles o de 5 a 10).
+- [x] **P7. Captura rápida:** elegir una actividad y calificar con un toque por alumno (escala de 4 niveles o de 5 a 10).
 - [ ] **P8. Calificación del trimestre:** cálculo automático de la calificación final (5 a 10) por alumno y botón "Descargar en Excel" que genere un .xlsx de ejemplo (se puede usar SheetJS desde CDN).
 - [ ] **P9. Alumnos que necesitan apoyo:** lista por niveles (apoyo, esperado, avanzado) según asistencia y calificaciones.
 - [ ] **P10. Planeación con IA:** formulario (asignatura, grado, campo formativo, contenido, PDA, semana, número de sesiones) y vista previa. El botón "Descargar en Word" baja una **planeación de ejemplo real** en `ejemplos/planeacion-tecnologia-2.docx`: Tecnología 2° (énfasis Electrónica), escuela ficticia, estilo institucional (azul `#1F4E79`, letra Calibri, momentos Inicio/Desarrollo/Cierre con colores, encabezado y pie de página). Generarla con la librería `docx` de npm y guardarla en el repositorio.

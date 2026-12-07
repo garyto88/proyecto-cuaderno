@@ -27,7 +27,6 @@
   // Pantallas planeadas que todavía no existen: mientras no se registren, muestran
   // "Próximamente" (con este título) en lugar de "No encontrada".
   var RUTAS_PLANEADAS = {
-    captura: 'Captura rápida',
     trimestre: 'Calificación del trimestre',
     apoyo: 'Alumnos que necesitan apoyo',
     planeacion: 'Planeación con IA',
@@ -198,15 +197,16 @@
 
     document.body.classList.toggle('sin-navegacion', !!def.sinNavegacion);
 
-    if (def.regresar) {
+    var destinoRegresar = typeof def.regresar === 'function' ? def.regresar(ruta.params) : def.regresar;
+    if (destinoRegresar) {
       regresar.hidden = false;
       regresar.onclick = function () {
         // 'atras' = pantalla anterior (si se llegó desde la app); si no, Mi día.
-        if (def.regresar === 'atras') {
+        if (destinoRegresar === 'atras') {
           if (cambiosInternos > 0) history.back();
           else App.ir('hoy');
         } else {
-          App.ir(def.regresar);
+          App.ir(destinoRegresar);
         }
       };
     } else {

@@ -9,7 +9,7 @@
  * ARCHIVOS y cambia VERSION para que quede disponible sin conexión desde el inicio.
  * (Aunque no lo agregues, se guarda la primera vez que se abre con internet.)
  */
-var VERSION = 'cuaderno-v5';
+var VERSION = 'cuaderno-v6';
 
 var ARCHIVOS = [
   './',
@@ -24,6 +24,7 @@ var ARCHIVOS = [
   './js/pantallas/lista.js',
   './js/pantallas/evaluar.js',
   './js/pantallas/criterios.js',
+  './js/pantallas/captura.js',
   './js/pantallas/planear.js',
   './js/pantallas/mas.js',
   './iconos/icono.svg',

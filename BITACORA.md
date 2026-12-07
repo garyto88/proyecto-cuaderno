@@ -119,3 +119,23 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P7, Captura rápida.
 
 **Nota para P8:** las actividades cuyo criterio ya no exista no deben contar; un criterio sin actividades calificadas no debe bajar la calificación (repartir su peso entre los demás o avisarlo).
+
+### 2026-12-07 03:01 (hora de Ciudad de México) — P7. Captura rápida
+
+**Qué se hizo** (`js/pantallas/captura.js`)
+- **Inicio** (`#/captura`, al que lleva "Calificar ahora" de Mi día): actividades sin calificar de los 3 grupos y acceso a todas las actividades de cada grupo.
+- **Actividades del grupo** (`#/captura/<grupo>`, al que llevan los botones "Calificar"): selector de grupo, botón **+ Nueva actividad**, lista "Sin calificar" y "Ya calificadas" (con promedio; se tocan para corregir). Cada actividad dice criterio, fecha, escala y estado.
+- **Nueva actividad** (`#/captura/<grupo>/nueva`): nombre (no vacío ni repetido en el grupo), criterio (de Mis criterios) y escala (5 a 10 o 4 niveles).
+- **Calificar** (`#/captura/<grupo>/<actividad>`): un toque por alumno. Escala de 5 a 10 (6 botones) o de 4 niveles (R requiere apoyo, P en proceso, L logrado, D destacado), y botón **No entregó** junto al nombre. Barra de avance con promedio en vivo; la fila se pinta según la calificación (rojo bajo, azul medio, verde alto, gris no entregó); marca "Faltó hoy" si ya se pasó lista. La escala se puede cambiar mientras no se haya calificado a nadie. Barra fija con "Faltan N ↓" (lleva al siguiente sin calificar) y "Guardar".
+- Si faltan alumnos al guardar, un cuadro pregunta: ponerles "No entregó" y guardar, guardar avance para terminar después, o seguir calificando. La actividad queda **calificada** solo cuando todos tienen calificación o "No entregó"; si no, sigue en pendientes con "N de M calificados".
+- Lo marcado sin guardar se conserva como borrador al cambiar de pantalla (aviso "Cambios sin guardar" y botón "Descartar cambios").
+- **Resultados** (`.../resumen`): promedio (de quienes entregaron), entregaron / no entregaron, reparto en barras, lista de quién no entregó y de quién sacó 5 o requiere apoyo, y botones para seguir.
+- Núcleo: `regresar` ahora acepta una función de los parámetros (Regresar sube un nivel: resultados → actividades del grupo → inicio → Evaluar). Se quitó `captura` de las rutas "Próximamente".
+- Estilos nuevos de captura. Las filas de lista y captura ahora son `position: relative` para que los botones ocultos de opción no hagan saltar la página al enfocarlos con teclado.
+- `herramientas/probar-captura.js`: prueba automática de 34 pasos (contador y promedio en vivo, borrador, "Faltan", diálogo, guardado completo y parcial, actividad nueva con niveles, cambio de escala, rutas inválidas). `revisar.js` incluye 6 rutas nuevas. `sw.js` versión v6.
+
+**Verificación:** 20 rutas × 2 tamaños sin errores ni desbordamiento; botones de calificación de 44 px o más a 390 px; prueba de flujo sin fallas; revisé capturas en celular y escritorio.
+
+**Qué sigue:** P8, Calificación del trimestre.
+
+**Notas para P8:** las calificaciones en escala de niveles se convierten con `Datos.valorNumerico` (Destacado 10, Logrado 8.5, En proceso 7, Requiere apoyo 5.5). "No entregó" es `null`; un alumno sin dato en una actividad parcialmente calificada no tiene la clave (no es lo mismo que `null`). Conviene decidir y explicar en pantalla si "No entregó" cuenta como 5 (sugerido, es lo común) y no contar actividades sin terminar de calificar.
