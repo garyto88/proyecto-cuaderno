@@ -27,7 +27,6 @@
   // Pantallas planeadas que todavía no existen: mientras no se registren, muestran
   // "Próximamente" (con este título) en lugar de "No encontrada".
   var RUTAS_PLANEADAS = {
-    trimestre: 'Calificación del trimestre',
     apoyo: 'Alumnos que necesitan apoyo',
     planeacion: 'Planeación con IA',
     examenes: 'Generador de exámenes',

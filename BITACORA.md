@@ -4,7 +4,8 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 
 ## Preguntas para Edgar
 
-(Ninguna por ahora.)
+1. **Regla de redondeo para la boleta (P8):** la maqueta anota 5 si el promedio es menor que 6 y, de 6 en adelante, redondea al entero más cercano (7.5 → 8). ¿Así lo hacen en tu escuela o prefieres otra regla (por ejemplo, truncar)?
+2. **"No entregó" (P7/P8):** en el cálculo cuenta como 5. ¿Te parece bien o prefieres que no cuente?
 
 ## Entradas
 
@@ -139,3 +140,19 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 **Qué sigue:** P8, Calificación del trimestre.
 
 **Notas para P8:** las calificaciones en escala de niveles se convierten con `Datos.valorNumerico` (Destacado 10, Logrado 8.5, En proceso 7, Requiere apoyo 5.5). "No entregó" es `null`; un alumno sin dato en una actividad parcialmente calificada no tiene la clave (no es lo mismo que `null`). Conviene decidir y explicar en pantalla si "No entregó" cuenta como 5 (sugerido, es lo común) y no contar actividades sin terminar de calificar.
+
+### 2026-12-07 03:06 (hora de Ciudad de México) — P8. Calificación del trimestre
+
+**Qué se hizo**
+- `js/calculos.js` (nuevo, compartido con P9): calificación por alumno y por grupo. Solo cuentan actividades calificadas por completo y de criterios que siguen existiendo; "No entregó" vale 5; los niveles se convierten con su equivalencia; si un criterio no tiene actividades, su porcentaje se reparte entre los demás. Promedio con 1 decimal y calificación de boleta entera (menos de 6 → 5; de 6 en adelante se redondea). Ver "Preguntas para Edgar".
+- `js/pantallas/trimestre.js` (`#/trimestre` y `#/trimestre/<grupo>`): selector de grupo, promedio del grupo, aprobados y con 5, avisos de lo que todavía no cuenta (actividad sin terminar, criterio sin actividades, criterio quitado), orden "No. de lista" o "Menor a mayor", y "¿Cómo se calcula?".
+  - En celular (y hasta 1023 px): lista de alumnos con la calificación de boleta grande y el promedio abajo; al tocar se abre el desglose por criterio, faltas y trabajos sin entregar.
+  - Desde 1024 px: tabla con criterios, promedio, boleta y faltas (cabe sin desplazarse).
+- **Descargar en Excel:** carga SheetJS 0.18.5 desde cdn.jsdelivr.net solo al tocar el botón y genera `calificaciones-trimestre-2-ejemplo.xlsx`: una hoja por grupo (encabezado de la escuela ficticia, aviso de datos inventados, columnas por criterio, promedio con 1 decimal, boleta, faltas, trabajos sin entregar, filtros y resumen del grupo) y la hoja "Cómo se calculó". Si no hay internet, muestra un aviso amable y el botón se puede volver a usar.
+- `herramientas/probar-trimestre.js`: compara el cálculo con uno independiente en los 81 alumnos, prueba orden, desglose, descarga, error sin internet y criterios cambiados. `sw.js` v7.
+
+**Verificación:** 22 rutas × 2 tamaños sin errores; pruebas de captura y trimestre sin fallas; abrí el .xlsx con openpyxl (los 81 promedios y boletas coinciden con la pantalla, formato 0.0) y lo vi convertido con LibreOffice. La URL de SheetJS en la CDN responde 200.
+
+**Qué sigue:** P9, Alumnos que necesitan apoyo (usar `Calculos.grupo()` y la asistencia).
+
+**Problemas / notas:** la versión gratuita de SheetJS no pone colores ni negritas en el Excel (solo anchos, formato de números, celdas combinadas y filtros); es suficiente para la demo.
