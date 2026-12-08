@@ -452,7 +452,7 @@ Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
 - `js/almacen.js`: observaciones por alumno y ajustes (docente y escuela); se borran con el alumno, el grupo o al reemplazar la lista, y viajan en el respaldo.
 - Accesos: "Reportes para papás" en el grupo real, en el historial del alumno, en Evaluar (demostración) y en el detalle de los grupos de la demostración.
 - `sw.js` v17. `herramientas/probar-reporte.js` (nuevo; revisa el texto de los PDF con pdftotext).
-- Habilidades usadas: `verification-before-completion` y `pdf` (revisión de los PDF con pdftotext/pdfinfo y vista como imagen).
+- Habilidades usadas: `verification-before-completion`. (Los PDF se revisaron con pdftotext, pdfinfo y pdftoppm.)
 
 **Verificación:** `probar-reporte.js`: 43 comprobaciones sin fallas (mensaje exacto, copiar al portapapeles, enlace de WhatsApp, observación guardada al recargar, PDF de un alumno con acentos y de grupo con 3 hojas, PDF sin internet con aviso, demostración con parcial y trabajos iguales al cálculo del trimestre). Vi el PDF convertido a imagen. `revisar.js`: 41 pantallas × 2 tamaños sin errores. Todas las pruebas anteriores sin fallas.
 
