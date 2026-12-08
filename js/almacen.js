@@ -10,6 +10,7 @@
  *   asistencias → { [grupoId]: { 'AAAA-MM-DD': { [alumnoId]: 'A'|'F'|'R'|'J' } } }   (P18)
  *   observaciones → { [alumnoId]: 'texto para la familia' }                          (P20)
  *   ajustes → { docente: 'Nombre para firmar', escuela: 'Nombre de la escuela' }       (P20)
+ *   diario → { [grupoId]: { 'AAAA-MM-DD': { tema, incidencias, pendientes, hecho, editado } } }   (P21)
  *   (Versiones posteriores pueden agregar más colecciones dentro del mismo objeto.)
  *
  * Reglas:
@@ -48,7 +49,9 @@
     }
   }
 
-  function vacio() { return { version: VERSION_DATOS, grupos: [], alumnos: [], asistencias: {}, observaciones: {}, ajustes: { docente: '', escuela: '' } }; }
+  function vacio() { return { version: VERSION_DATOS, grupos: [], alumnos: [], asistencias: {}, observaciones: {}, ajustes: { docente: '', escuela: '' }, diario: {} }; }
+  var LIMITE_NOTA = 1000;
+  var CAMPOS_NOTA = ['tema', 'incidencias', 'pendientes'];
   var LIMITE_OBSERVACION = 500;
 
   var TIPOS = { A: 1, F: 1, R: 1, J: 1 };
@@ -107,12 +110,35 @@
     Object.keys(obs).forEach(function (aid) {
       if (deGrupo[aid] && typeof obs[aid] === 'string' && obs[aid].trim()) r.observaciones[aid] = obs[aid].trim().slice(0, LIMITE_OBSERVACION);
     });
+    var dia = d.diario && typeof d.diario === 'object' ? d.diario : {};
+    Object.keys(dia).forEach(function (gid) {
+      if (!ids[gid] || !dia[gid] || typeof dia[gid] !== 'object') return;
+      Object.keys(dia[gid]).forEach(function (fecha) {
+        var n = limpiarNota(dia[gid][fecha]);
+        if (FECHA.test(fecha) && n) { r.diario[gid] = r.diario[gid] || {}; r.diario[gid][fecha] = n; }
+      });
+    });
     var aj = d.ajustes && typeof d.ajustes === 'object' ? d.ajustes : {};
     r.ajustes = { docente: limpiar(aj.docente).slice(0, 60), escuela: limpiar(aj.escuela).slice(0, 80) };
     // Conserva colecciones que agreguen versiones posteriores, sin tocarlas.
     Object.keys(d).forEach(function (k) {
       if (!(k in r)) r[k] = d[k];
     });
+    return r;
+  }
+
+  /** Nota del diario con forma correcta, o null si está vacía. */
+  function limpiarNota(n) {
+    if (!n || typeof n !== 'object') return null;
+    var r = {}, hay = false;
+    CAMPOS_NOTA.forEach(function (k) {
+      var t = typeof n[k] === 'string' ? n[k].replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, LIMITE_NOTA) : '';
+      r[k] = t;
+      if (t) hay = true;
+    });
+    if (!hay) return null;
+    r.hecho = !!n.hecho && !!r.pendientes;
+    r.editado = typeof n.editado === 'string' ? n.editado : '';
     return r;
   }
 
@@ -283,6 +309,7 @@
       d.alumnos.forEach(function (a) { if (a.grupoId === id) delete d.observaciones[a.id]; });
       d.alumnos = d.alumnos.filter(function (a) { return a.grupoId !== id; });
       delete d.asistencias[id];
+      delete d.diario[id];
       return resultado({});
     },
 
@@ -482,6 +509,57 @@
       return resultado({ ajustes: copia(a) });
     },
 
+    // ---------- Diario de clase (P21) ----------
+
+    LIMITE_NOTA: LIMITE_NOTA,
+    nota: function (grupoId, fecha) {
+      var g = leer().diario[grupoId];
+      return g && g[fecha] ? copia(g[fecha]) : null;
+    },
+
+    /** Guarda la nota de un grupo y día. Si todos los campos quedan vacíos, la borra. */
+    guardarNota: function (grupoId, fecha, campos) {
+      if (!buscarGrupo(grupoId)) return fallo('No encontramos ese grupo.');
+      if (!Almacen.esFecha(fecha)) return fallo('La fecha no es válida.');
+      var largo = CAMPOS_NOTA.filter(function (k) { return campos && typeof campos[k] === 'string' && campos[k].trim().length > LIMITE_NOTA; })[0];
+      if (largo) return fallo('Un texto es muy largo (máximo ' + LIMITE_NOTA + ' letras por apartado).');
+      var d = leer();
+      var n = limpiarNota(Object.assign({}, campos, { editado: new Date().toISOString() }));
+      if (!n) {
+        if (d.diario[grupoId]) { delete d.diario[grupoId][fecha]; if (!Object.keys(d.diario[grupoId]).length) delete d.diario[grupoId]; }
+        return resultado({ nota: null });
+      }
+      d.diario[grupoId] = d.diario[grupoId] || {};
+      d.diario[grupoId][fecha] = n;
+      return resultado({ nota: copia(n) });
+    },
+
+    borrarNota: function (grupoId, fecha) {
+      var g = leer().diario[grupoId];
+      if (!g || !g[fecha]) return fallo('No hay nota de ese día.');
+      delete g[fecha];
+      if (!Object.keys(g).length) delete leer().diario[grupoId];
+      return resultado({});
+    },
+
+    /** Marca el pendiente de una nota como hecho (o no). */
+    marcarPendiente: function (grupoId, fecha, hecho) {
+      var g = leer().diario[grupoId];
+      if (!g || !g[fecha] || !g[fecha].pendientes) return fallo('Esa nota no tiene pendientes.');
+      g[fecha].hecho = !!hecho;
+      return resultado({});
+    },
+
+    /** Todas las notas (de un grupo o de todos), de la más reciente a la más antigua: [{ grupoId, fecha, tema, … }]. */
+    notas: function (grupoId) {
+      var d = leer().diario, r = [];
+      Object.keys(d).forEach(function (gid) {
+        if (grupoId && gid !== grupoId) return;
+        Object.keys(d[gid]).forEach(function (f) { r.push(Object.assign({ grupoId: gid, fecha: f }, copia(d[gid][f]))); });
+      });
+      return r.sort(function (a, b) { return a.fecha < b.fecha ? 1 : (a.fecha > b.fecha ? -1 : comparar(a.grupoId, b.grupoId)); });
+    },
+
     // ---------- Respaldo (P19) ----------
 
     /** Resumen de lo que hay: { grupos, alumnos, listas }. Acepta otros datos (por ejemplo, un respaldo ya normalizado). */
@@ -489,7 +567,9 @@
       d = d || leer();
       var listas = 0;
       Object.keys(d.asistencias || {}).forEach(function (g) { listas += Object.keys(d.asistencias[g]).length; });
-      return { grupos: d.grupos.length, alumnos: d.alumnos.length, listas: listas };
+      var notas = 0;
+      Object.keys(d.diario || {}).forEach(function (g) { notas += Object.keys(d.diario[g]).length; });
+      return { grupos: d.grupos.length, alumnos: d.alumnos.length, listas: listas, notas: notas };
     },
 
     /** Objeto listo para guardar como archivo .json. */

@@ -459,3 +459,20 @@ Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
 **Qué sigue:** P21, diario de clase.
 
 **Problemas / notas:** con grupos reales el reporte lleva solo asistencia y observación (ver pregunta 7). Abrir WhatsApp necesita internet y la app instalada; el mensaje también se puede copiar.
+
+### 2026-12-07 22:47 (hora de Ciudad de México) — P21. Diario de clase
+
+**Qué se hizo**
+- `js/almacen.js`: diario por grupo y día (qué se vio, incidencias, pendientes y si el pendiente ya se hizo). Limpia espacios y renglones de más, máximo 1000 letras por apartado; una nota vacía no se guarda; se borra con el grupo y viaja en el respaldo (P19 ahora también cuenta las notas).
+- `js/pantallas/mi-diario.js` (nuevo):
+  - `#/mi-diario[/<grupo>]`: botones "Nota de hoy" por grupo (✓ si ya existe), filtro por grupo, **buscador sin acentos ni mayúsculas que resalta lo encontrado**, casilla "Solo pendientes sin hacer" y tarjetas por nota (los pendientes se marcan como hechos desde ahí y se ven tachados).
+  - `#/mi-nota/<grupo>[/<fecha>]`: tres apartados que **se guardan solos** al escribir, cambio de día (no deja días futuros), aviso con el **pendiente de la clase anterior** y botón "Ya lo hice", "Listo" y borrar con confirmación.
+- Accesos: "Diario de clase" en Planear y en el grupo real; el resumen del pase de lista ofrece "Escribir nota de la clase".
+- `sw.js` v18. `herramientas/probar-diario.js` (nuevo).
+- Habilidades usadas: `verification-before-completion`.
+
+**Verificación:** `probar-diario.js`: 31 comprobaciones sin fallas. `revisar.js`: 43 pantallas × 2 tamaños sin errores. Todas las pruebas anteriores sin fallas (diario 31, reporte 43, mis grupos 85, importar 52, pase de lista 55, respaldo 28, captura 33, trimestre 10, apoyo 15, planeación 19, exámenes 32, precios 16).
+
+**Qué sigue:** P22, calendario escolar de ejemplo.
+
+**Problemas / notas:** una nota por grupo y por día (igual que la lista).

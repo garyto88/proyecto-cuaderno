@@ -320,6 +320,8 @@
         '    <a class="boton boton-chico' + (Cuaderno.existe('mi-lista') && alumnos.length ? ' boton-secundario' : '') + '" href="#/mi-agregar/' + esc(g.id) + '">' + ICONO_MAS + 'Agregar alumnos</a>' +
         (Cuaderno.existe('mi-historial') && alumnos.length && Almacen.fechasDeLista(g.id).length
           ? '    <a class="boton boton-secundario boton-chico" href="#/mi-historial/' + esc(g.id) + '">' + I.tabla + 'Asistencia</a>' : '') +
+        (Cuaderno.existe('mi-diario')
+          ? '    <a class="boton boton-secundario boton-chico" href="#/mi-diario/' + esc(g.id) + '">' + I.libreta + 'Diario de clase</a>' : '') +
         (Cuaderno.existe('mi-reportes') && alumnos.length
           ? '    <a class="boton boton-secundario boton-chico" href="#/mi-reportes/' + esc(g.id) + '">' + I.libreta + 'Reportes para papás</a>' : '') +
         '    <a class="boton boton-secundario boton-chico" href="#/mi-grupo-editar/' + esc(g.id) + '">' + ICONO_LAPIZ + 'Editar grupo</a>' +

@@ -275,6 +275,7 @@
         '<div class="clase-acciones acciones-resumen">' +
         '  <a class="boton" href="#/mi-historial/' + esc(g.id) + '">Ver asistencia del grupo</a>' +
         '  <a class="boton boton-secundario" href="#/mi-lista/' + esc(g.id) + '/' + fecha + '">Corregir esta lista</a>' +
+        (Cuaderno.existe('mi-nota') ? '  <a class="boton boton-secundario" href="#/mi-nota/' + esc(g.id) + '/' + fecha + '">' + (Almacen.nota(g.id, fecha) ? 'Ver nota de la clase' : 'Escribir nota de la clase') + '</a>' : '') +
         '</div>' +
         '<section class="tarjeta zona-borrar">' +
         '  <h2>Borrar esta lista</h2>' +

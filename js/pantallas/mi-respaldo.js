@@ -132,7 +132,7 @@
       '<p class="intro">Tus datos viven solo en este dispositivo. Un respaldo te permite pasarlos a otro teléfono o recuperarlos si se borran.</p>' +
       '<section class="tarjeta">' +
       '  <h2>Descargar respaldo</h2>' +
-      '  <p>Un archivo con tus <strong>' + plural(c.grupos, 'grupo', 'grupos') + '</strong>, ' + plural(c.alumnos, 'alumno', 'alumnos') + ' y ' + plural(c.listas, 'lista', 'listas') + ' de asistencia.</p>' +
+      '  <p>Un archivo con tus <strong>' + plural(c.grupos, 'grupo', 'grupos') + '</strong>, ' + plural(c.alumnos, 'alumno', 'alumnos') + ', ' + plural(c.listas, 'lista', 'listas') + ' de asistencia' + (c.notas ? ' y ' + plural(c.notas, 'nota', 'notas') + ' del diario' : '') + '.</p>' +
       estadoRespaldo +
       '  <div class="dialogo-acciones">' +
       '    <button type="button" class="boton" id="descargar-respaldo"' + (c.grupos ? '' : ' disabled') + '>' + I.descarga + 'Descargar respaldo</button>' +
