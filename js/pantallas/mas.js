@@ -6,6 +6,7 @@ Cuaderno.registrar('mas', {
     var I = Cuaderno.iconos;
     var opciones = [
       { ruta: 'precios', icono: I.etiqueta, titulo: 'Planes y precios', detalle: 'Cuánto costaría y qué incluye' },
+      { ruta: 'calendario', icono: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg>', titulo: 'Calendario escolar', detalle: 'Periodos, Consejo Técnico, vacaciones y cuántos días faltan' },
       { ruta: 'mi-respaldo', icono: I.descarga, titulo: 'Respaldo de mis datos', detalle: 'Pasa tus grupos reales a otro teléfono o descarga la asistencia en Excel' }
     ];
     if (!Cuaderno.estaInstalada()) {

@@ -1171,6 +1171,42 @@ details#nivel-avanzado .nivel-cuenta { background: var(--verde-claro); color: va
 .nota-pendiente.hecho .nota-texto { text-decoration: line-through; color: var(--texto-suave); }
 mark { background: #FFE58A; color: inherit; border-radius: 3px; padding: 0 1px; }
 .pendiente-anterior .texto-pendiente { white-space: pre-line; margin: 0 0 10px; }
+/* Calendario escolar (P22) */
+.aviso-calendario { display: flex; align-items: center; gap: 12px; margin: 14px 0 4px; padding: 12px 14px; border-radius: var(--radio); background: var(--azul-claro); color: var(--texto); text-decoration: none; border: 1px solid var(--azul-medio); }
+.aviso-calendario > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.aviso-calendario small { color: var(--texto-suave); font-size: .88rem; }
+.aviso-calendario .aviso-icono svg, .aviso-calendario .opcion-flecha { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.aviso-calendario .opcion-flecha { flex: none; stroke: var(--texto-suave); }
+.aviso-calendario-urgente { background: var(--ambar-claro); border-color: #F0D9A8; }
+.aviso-calendario-urgente .aviso-icono { background: #fff; color: var(--ambar); }
+.tarjeta-periodo h2 { font-size: 1.35rem; margin-bottom: 4px; }
+.cuenta-regresiva { font-size: 1.1rem; margin-bottom: 4px; }
+.cuenta-regresiva strong { font-size: 2.2rem; color: var(--azul); }
+.barra-periodo { height: 12px; border-radius: 999px; background: var(--fondo); overflow: hidden; margin: 10px 0 4px; border: 1px solid var(--borde); }
+.barra-periodo span { display: block; height: 100%; background: var(--azul); border-radius: 999px; }
+.barra-periodo-texto { display: flex; justify-content: space-between; font-size: .82rem; margin: 0; }
+.lista-eventos { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.evento { display: flex; flex-direction: column; padding: 10px 14px; border-radius: 12px; background: var(--superficie); border: 1px solid var(--borde); border-left: 6px solid var(--azul); color: var(--texto); text-decoration: none; min-height: 56px; }
+.evento:hover { background: #FBFCFE; }
+.evento strong { font-size: 1rem; }
+.evento-tipo { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--texto-suave); }
+.evento-fecha { font-size: .9rem; color: var(--texto-suave); }
+.evento-periodo { border-left-color: var(--azul); }
+.evento-entrega { border-left-color: #6A1B9A; }
+.evento-cte { border-left-color: #00695C; }
+.evento-vacaciones { border-left-color: var(--verde); }
+.evento-suspension { border-left-color: var(--rojo); }
+.evento-otro { border-left-color: #37474F; }
+.evento-pasado { opacity: .6; }
+.evento-actual { box-shadow: 0 0 0 2px var(--azul-medio); }
+.acciones-calendario { margin: 0 0 8px; }
+.mes-calendario { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); margin: 0 0 10px; padding: 0 12px; }
+.mes-calendario summary { min-height: 52px; display: flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; }
+.mes-calendario summary small { font-weight: 400; color: var(--texto-suave); }
+.mes-calendario[open] { padding-bottom: 4px; }
+.campos-fechas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.campos-fechas .campo, .campos-fechas input { min-width: 0; }
+@media (max-width: 480px) { .campos-fechas { grid-template-columns: 1fr; gap: 0; } }
 .nota-lista-hoy { color: var(--verde); font-weight: 600; margin: 12px 0 0; }
 .lista-hoy-real { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 10px; }
 .fila-hoy-real { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 12px 16px; }

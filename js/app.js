@@ -193,7 +193,7 @@
     document.title = (textoTitulo ? textoTitulo + ' · ' : '') + 'Proyecto Cuaderno';
 
     document.body.classList.toggle('sin-navegacion', !!def.sinNavegacion);
-    actualizarModo(!!def.datosReales);
+    actualizarModo(!!(typeof def.datosReales === 'function' ? def.datosReales(ruta.params) : def.datosReales));
 
     var destinoRegresar = typeof def.regresar === 'function' ? def.regresar(ruta.params) : def.regresar;
     if (destinoRegresar) {

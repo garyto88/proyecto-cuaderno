@@ -47,7 +47,7 @@ Los datos se guardan solo en el navegador del maestro (IndexedDB o localStorage,
   - [x] **P20a.** Reporte con los grupos reales: asistencia y observación del maestro (se guarda), firma opcional (nombre del docente y escuela), texto para WhatsApp (copiar o abrir WhatsApp) y PDF por alumno y de todo el grupo (para la junta de padres).
   - [x] **P20b.** El mismo reporte en la demostración, con calificación parcial y trabajos sin entregar (de la captura de ejemplo).
 - [x] **P21. Diario de clase:** nota rápida de cada sesión por grupo (qué se vio, incidencias, pendientes) con buscador.
-- [ ] **P22. Calendario escolar de ejemplo:** periodos de evaluación, días de Consejo Técnico y vacaciones (ficticios y editables), con avisos de "faltan X días para cerrar el trimestre".
+- [x] **P22. Calendario escolar de ejemplo:** periodos de evaluación, días de Consejo Técnico y vacaciones (ficticios y editables), con avisos de "faltan X días para cerrar el trimestre".
 - [ ] **P23. Recorrido de bienvenida:** 4 o 5 pasos cortos que explican la app la primera vez que se abre (se puede saltar y volver a ver).
 - [ ] **P24. Página de presentación:** pantalla inicial para maestros que llegan por el link: qué problema resuelve, 3 beneficios, capturas de las pantallas, precio de prueba y botón "Probar la demostración".
 - [ ] **P25. Revisión final de la fase 2:** recorrido completo en el link en vivo a 390 px y en escritorio, sin errores en consola, probando que los datos se conservan al cerrar y volver a abrir.

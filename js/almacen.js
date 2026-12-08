@@ -11,6 +11,7 @@
  *   observaciones → { [alumnoId]: 'texto para la familia' }                          (P20)
  *   ajustes → { docente: 'Nombre para firmar', escuela: 'Nombre de la escuela' }       (P20)
  *   diario → { [grupoId]: { 'AAAA-MM-DD': { tema, incidencias, pendientes, hecho, editado } } }   (P21)
+ *   calendario → null (se usa el de ejemplo) o [{ id, tipo, nombre, inicio, fin }] si el maestro lo cambió   (P22)
  *   (Versiones posteriores pueden agregar más colecciones dentro del mismo objeto.)
  *
  * Reglas:
@@ -49,7 +50,8 @@
     }
   }
 
-  function vacio() { return { version: VERSION_DATOS, grupos: [], alumnos: [], asistencias: {}, observaciones: {}, ajustes: { docente: '', escuela: '' }, diario: {} }; }
+  function vacio() { return { version: VERSION_DATOS, grupos: [], alumnos: [], asistencias: {}, observaciones: {}, ajustes: { docente: '', escuela: '' }, diario: {}, calendario: null }; }
+  var TIPOS_EVENTO = { periodo: 1, cte: 1, vacaciones: 1, suspension: 1, entrega: 1, otro: 1 };
   var LIMITE_NOTA = 1000;
   var CAMPOS_NOTA = ['tema', 'incidencias', 'pendientes'];
   var LIMITE_OBSERVACION = 500;
@@ -118,6 +120,9 @@
         if (FECHA.test(fecha) && n) { r.diario[gid] = r.diario[gid] || {}; r.diario[gid][fecha] = n; }
       });
     });
+    if (Array.isArray(d.calendario)) {
+      r.calendario = d.calendario.map(limpiarEvento).filter(Boolean);
+    }
     var aj = d.ajustes && typeof d.ajustes === 'object' ? d.ajustes : {};
     r.ajustes = { docente: limpiar(aj.docente).slice(0, 60), escuela: limpiar(aj.escuela).slice(0, 80) };
     // Conserva colecciones que agreguen versiones posteriores, sin tocarlas.
@@ -125,6 +130,15 @@
       if (!(k in r)) r[k] = d[k];
     });
     return r;
+  }
+
+  /** Evento del calendario con forma correcta, o null. */
+  function limpiarEvento(e) {
+    if (!e || typeof e !== 'object' || !TIPOS_EVENTO[e.tipo] || !FECHA.test(e.inicio)) return null;
+    var fin = FECHA.test(e.fin) && e.fin >= e.inicio ? e.fin : e.inicio;
+    var nombre = limpiar(e.nombre).slice(0, 60);
+    if (!nombre) return null;
+    return { id: typeof e.id === 'string' && e.id ? e.id : nuevoId('e'), tipo: e.tipo, nombre: nombre, inicio: e.inicio, fin: fin };
   }
 
   /** Nota del diario con forma correcta, o null si está vacía. */
@@ -558,6 +572,30 @@
         Object.keys(d[gid]).forEach(function (f) { r.push(Object.assign({ grupoId: gid, fecha: f }, copia(d[gid][f]))); });
       });
       return r.sort(function (a, b) { return a.fecha < b.fecha ? 1 : (a.fecha > b.fecha ? -1 : comparar(a.grupoId, b.grupoId)); });
+    },
+
+    // ---------- Calendario escolar (P22) ----------
+
+    TIPOS_EVENTO: Object.keys(TIPOS_EVENTO),
+    /** Eventos guardados por el maestro, o null si usa el calendario de ejemplo. */
+    calendario: function () { var c = leer().calendario; return c ? copia(c) : null; },
+    /** Guarda la lista completa de eventos (valida cada uno). */
+    guardarCalendario: function (eventos) {
+      if (!Array.isArray(eventos)) return fallo('Calendario no válido.');
+      var limpios = eventos.map(limpiarEvento);
+      if (limpios.some(function (e) { return !e; })) return fallo('Revisa el tipo, el nombre y las fechas.');
+      leer().calendario = limpios;
+      return resultado({});
+    },
+    /** Vuelve al calendario de ejemplo. */
+    restablecerCalendario: function () { leer().calendario = null; return resultado({}); },
+    validarEvento: function (e) {
+      if (!e || !TIPOS_EVENTO[e.tipo]) return 'Elige el tipo de fecha.';
+      if (!limpiar(e.nombre)) return 'Escribe un nombre.';
+      if (!Almacen.esFecha(e.inicio)) return 'Elige la fecha de inicio.';
+      if (e.fin && !Almacen.esFecha(e.fin)) return 'La fecha de fin no es válida.';
+      if (e.fin && e.fin < e.inicio) return 'La fecha de fin no puede ser antes del inicio.';
+      return '';
     },
 
     // ---------- Respaldo (P19) ----------

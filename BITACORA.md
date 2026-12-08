@@ -10,6 +10,7 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 4. **Precio (P13):** la pantalla muestra "$99 MXN al mes, precio de prueba" y no dice si incluye IVA. En México el precio al público debe mostrarse con impuestos incluidos; para la app real conviene decidir si $99 ya trae IVA. También quedan por decidir (no los puse para no prometer nada): ¿habrá prueba gratis o un plan gratuito limitado (por ejemplo, solo pase de lista)? ¿pago anual con descuento? ¿precio para escuelas completas?
 6. **Porcentaje de asistencia (P18):** en "Mis grupos reales" el porcentaje cuenta asistencias, retardos y faltas justificadas (la justificada no lo baja), y solo cuenta los días en que el alumno ya estaba en la lista. ¿Así lo manejan en tu escuela? ¿Cuentan "3 retardos = 1 falta" o algún mínimo (por ejemplo, 80 %) para tener derecho a evaluación? Si me dices la regla, la agrego.
 7. **Calificaciones con grupos reales (P19):** la fase 2 guarda grupos, alumnos y asistencia reales, pero los criterios, la captura de calificaciones y el trimestre siguen funcionando solo con la demostración. Por eso el Excel de P19 exporta la asistencia real (las calificaciones de la demostración ya se descargan en "Calificación del trimestre"). ¿Quieres que agregue un pendiente para capturar calificaciones con los grupos reales? Ayudaría también al reporte para papás (P20), que pide calificación parcial y trabajos sin entregar.
+8. **Calendario escolar (P22):** el calendario de ejemplo (ciclo 2026-2027) es ficticio y aproximado: trimestres del 31 ago al 27 nov, del 30 nov al 12 mar y del 15 mar al 15 jul; CTE el último viernes de cada mes; vacaciones del 21 dic al 6 ene y del 22 mar al 2 abr. Cuando salga el calendario oficial, ¿quieres que lo ponga como ejemplo? (Cada maestro también puede cambiarlo en la app.)
 5. ~~**Activar GitHub Pages**~~ — **Resuelta:** ya está activo. Enlace final: <https://garyto88.github.io/proyecto-cuaderno/> (revisado en vivo en P16b, 7 de diciembre de 2026).
 
 ## Entradas
@@ -476,3 +477,21 @@ Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
 **Qué sigue:** P22, calendario escolar de ejemplo.
 
 **Problemas / notas:** una nota por grupo y por día (igual que la lista).
+
+### 2026-12-07 22:54 (hora de Ciudad de México) — P22. Calendario escolar de ejemplo
+
+**Qué se hizo**
+- `js/pantallas/calendario.js` (nuevo):
+  - Calendario **de ejemplo** del ciclo 2026-2027 (ficticio y aproximado, con aviso claro): 3 trimestres, registro de calificaciones, Consejo Técnico Escolar, vacaciones de invierno y primavera, suspensiones y fin de cursos. Coincide con los días sin clases que ya usaba la demostración.
+  - `#/calendario`: periodo en curso con **cuenta regresiva de días de clase** (sin fines de semana, vacaciones, CTE ni suspensiones), días naturales, barra de avance, próximas 5 fechas y todo el ciclo por mes (el mes actual abierto). Colores por tipo.
+  - `#/calendario-evento/nuevo|<id>`: agregar, cambiar o quitar fechas (tipo, nombre, inicio y fin; valida que el fin no sea antes del inicio). Al primer cambio, el ejemplo se vuelve "tu calendario" (se guarda en el dispositivo, etiqueta "Mis datos") y se puede **restablecer el ejemplo**.
+  - **Mi día** muestra arriba "Faltan N días de clase para cerrar el segundo trimestre" (en color de alerta cuando faltan 15 o menos) y avisa si hoy, mañana o en los próximos días no hay clases (por ejemplo, "Mañana no hay clases: Consejo Técnico Escolar").
+- `js/almacen.js`: calendario propio (validado) que viaja en el respaldo. `js/app.js`: `datosReales` también puede ser una función.
+- Acceso desde Más → "Calendario escolar". `sw.js` v19. `herramientas/probar-calendario.js` (nuevo, con el reloj fijo en 4 fechas).
+- Habilidades usadas: `verification-before-completion`.
+
+**Verificación:** `probar-calendario.js`: 28 comprobaciones sin fallas (la cuenta de días de clase se compara con un conteo independiente: 53 días del 8 dic al 12 mar). `revisar.js`: 46 pantallas × 2 tamaños sin errores (encontró y corregí un desbordamiento de las fechas a 390 px). Todas las pruebas anteriores sin fallas.
+
+**Qué sigue:** P23, recorrido de bienvenida.
+
+**Problemas / notas:** ver pregunta 8 sobre el calendario oficial. La demostración (Mi día) sigue usando sus propios días sin clases aunque el maestro cambie el calendario.

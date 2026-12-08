@@ -127,6 +127,17 @@
       '</li>';
   }
 
+  /** Cuenta regresiva del periodo y próximo día sin clases (calendario escolar, P22). */
+  function avisoCalendario() {
+    if (!Cuaderno.calendario) return '';
+    var a = Cuaderno.calendario.avisoHoy();
+    if (!a) return '';
+    return '<a class="aviso-calendario' + (a.urgente ? ' aviso-calendario-urgente' : '') + '" href="#/calendario">' +
+      '<span class="aviso-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>' +
+      '<span><strong>' + esc(a.titulo) + '</strong>' + (a.detalle ? '<small>' + esc(a.detalle) + '</small>' : '') + (a.extra ? '<small>' + esc(a.extra) + '</small>' : '') + '</span>' +
+      '<svg class="opcion-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>';
+  }
+
   /** En modo "Mis grupos reales": acceso rápido al pase de lista de tus grupos. */
   function misGruposHoy() {
     if (!window.Almacen || Almacen.modo() !== 'real' || !Cuaderno.existe('mi-lista')) return '';
@@ -194,7 +205,7 @@
         avisos.map(htmlAviso).join('') +
         '</section>' : '';
 
-      return encabezado + misGruposHoy() + htmlClases + htmlAvisos;
+      return encabezado + avisoCalendario() + misGruposHoy() + htmlClases + htmlAvisos;
     }
   });
 })();
