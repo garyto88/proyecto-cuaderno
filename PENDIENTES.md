@@ -33,3 +33,18 @@ Se hacen en orden. Marcar con `- [x]` al terminar.
 - [x] **P16. Revisión final:** recorrer todas las pantallas a 390 px y en escritorio, cero errores en consola, textos revisados, que se pueda instalar en el celular. Anotar en la bitácora el link final de GitHub Pages.
   - [x] **P16a.** Revisión completa en el servidor local y simulando la subcarpeta de GitHub Pages: pantallas, consola, textos, instalación y uso sin internet.
   - [x] **P16b.** Cuando Edgar active GitHub Pages: abrir el enlace en vivo, repetir la revisión ahí y anotar el link final en la bitácora.
+
+## Fase 2: funciones que sí guardan datos (en el celular del maestro, sin servidor)
+
+Los datos se guardan solo en el navegador del maestro (IndexedDB o localStorage, siempre dentro de try/catch) y **nunca salen del teléfono**. Mostrar un aviso claro: "Tus datos se guardan solo en este dispositivo". La demostración con datos inventados debe seguir funcionando igual.
+
+- [ ] **P17. Modo "Mis grupos reales":** crear grupos propios, capturar alumnos a mano o **importar una lista real desde Excel/CSV** (con SheetJS); editar y borrar; botón para volver a la demostración.
+- [ ] **P18. Pase de lista real sin internet:** usa los grupos propios, guarda por fecha, funciona sin conexión (service worker) e historial por alumno (faltas, retardos y porcentaje de asistencia).
+- [ ] **P19. Respaldo y exportación:** descargar un respaldo (archivo .json) y restaurarlo en otro teléfono; exportar asistencia y calificaciones a Excel.
+- [ ] **P20. Reporte para papás:** resumen por alumno (asistencia, trabajos sin entregar, calificación parcial y una observación del maestro) en PDF para imprimir y en texto listo para copiar a WhatsApp, con lenguaje respetuoso.
+- [ ] **P21. Diario de clase:** nota rápida de cada sesión por grupo (qué se vio, incidencias, pendientes) con buscador.
+- [ ] **P22. Calendario escolar de ejemplo:** periodos de evaluación, días de Consejo Técnico y vacaciones (ficticios y editables), con avisos de "faltan X días para cerrar el trimestre".
+- [ ] **P23. Recorrido de bienvenida:** 4 o 5 pasos cortos que explican la app la primera vez que se abre (se puede saltar y volver a ver).
+- [ ] **P24. Página de presentación:** pantalla inicial para maestros que llegan por el link: qué problema resuelve, 3 beneficios, capturas de las pantallas, precio de prueba y botón "Probar la demostración".
+- [ ] **P25. Revisión final de la fase 2:** recorrido completo en el link en vivo a 390 px y en escritorio, sin errores en consola, probando que los datos se conservan al cerrar y volver a abrir.
+
