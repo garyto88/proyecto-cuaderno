@@ -505,7 +505,7 @@ Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
 - `sw.js` v20. `herramientas/probar-bienvenida.js` (nuevo).
 - Habilidades usadas: `verification-before-completion` y `motion-web` (animaciones cortas con CSS, solo para mostrar el cambio de paso).
 
-**Verificación:** `probar-bienvenida.js`: 21 comprobaciones sin fallas (celular y escritorio). `revisar.js`: 46 pantallas × 2 tamaños sin errores. Todas las pruebas anteriores sin fallas.
+**Verificación:** `probar-bienvenida.js`: 20 comprobaciones sin fallas (celular y escritorio). `revisar.js`: 46 pantallas × 2 tamaños sin errores. Todas las pruebas anteriores sin fallas.
 
 **Qué sigue:** P24, página de presentación para maestros que llegan por el enlace.
 
