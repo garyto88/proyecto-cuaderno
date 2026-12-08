@@ -38,9 +38,9 @@ Se hacen en orden. Marcar con `- [x]` al terminar.
 
 Los datos se guardan solo en el navegador del maestro (IndexedDB o localStorage, siempre dentro de try/catch) y **nunca salen del teléfono**. Mostrar un aviso claro: "Tus datos se guardan solo en este dispositivo". La demostración con datos inventados debe seguir funcionando igual.
 
-- [ ] **P17. Modo "Mis grupos reales":** crear grupos propios, capturar alumnos a mano o **importar una lista real desde Excel/CSV** (con SheetJS); editar y borrar; botón para volver a la demostración.
+- [x] **P17. Modo "Mis grupos reales":** crear grupos propios, capturar alumnos a mano o **importar una lista real desde Excel/CSV** (con SheetJS); editar y borrar; botón para volver a la demostración.
   - [x] **P17a.** Guardado en el dispositivo (`js/almacen.js`, con aviso si el navegador no deja guardar), cambio entre demostración y "Mis grupos reales", crear/editar/borrar grupos, agregar alumnos a mano o pegando una lista (uno por renglón, también columnas copiadas de Excel), editar, borrar y renumerar alumnos.
-  - [ ] **P17b.** Importar una lista real desde Excel (.xlsx/.xls) o CSV: detectar columnas (número, apellidos, nombre), permitir ajustarlas, vista previa, agregar a un grupo nuevo o existente, plantilla de Excel descargable y prueba con archivos reales de distintos formatos.
+  - [x] **P17b.** Importar una lista real desde Excel (.xlsx/.xls) o CSV: detectar columnas (número, apellidos, nombre), permitir ajustarlas, vista previa, agregar a un grupo nuevo o existente, plantilla de Excel descargable y prueba con archivos reales de distintos formatos.
 - [ ] **P18. Pase de lista real sin internet:** usa los grupos propios, guarda por fecha, funciona sin conexión (service worker) e historial por alumno (faltas, retardos y porcentaje de asistencia).
 - [ ] **P19. Respaldo y exportación:** descargar un respaldo (archivo .json) y restaurarlo en otro teléfono; exportar asistencia y calificaciones a Excel.
 - [ ] **P20. Reporte para papás:** resumen por alumno (asistencia, trabajos sin entregar, calificación parcial y una observación del maestro) en PDF para imprimir y en texto listo para copiar a WhatsApp, con lenguaje respetuoso.

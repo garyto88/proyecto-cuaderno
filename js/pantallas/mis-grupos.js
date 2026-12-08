@@ -408,6 +408,7 @@
       var n = Almacen.cuantosAlumnos(g.id);
       return '' +
         '<p class="intro">Grupo <strong>' + esc(g.nombre) + '</strong>' + (n ? ' · ya tiene ' + plural(n, 'alumno', 'alumnos') + '; los nuevos se agregan al final.' : '') + '</p>' +
+        (Cuaderno.existe('mi-importar') ? '<p class="nota">¿La tienes en un archivo de Excel o CSV? <a href="#/mi-importar/' + esc(g.id) + '">Importar el archivo</a>.</p>' : '') +
         '<form class="tarjeta" id="form-agregar" novalidate>' +
         '  <label class="campo"><span>Nombres de tus alumnos, uno por renglón</span>' +
         '    <textarea id="texto-alumnos" rows="8" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="García López Ana Sofía&#10;Hernández Ruiz Diego&#10;…"></textarea>' +

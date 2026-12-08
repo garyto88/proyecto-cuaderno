@@ -227,6 +227,7 @@
         '  <p>Así de rápido quedarían tus 30 alumnos en <strong>' + esc(destino) + '</strong>. ' +
         '  En la versión real se guardan en tu celular y puedes pasar lista de inmediato.</p>' +
         '  <p class="nota">(Demostración: la lista de ejemplo no se agregó de verdad.)</p>' +
+        '  <p class="nota">¿Quieres probar con tu lista real? <a href="#/mi-importar">Importa tu archivo</a>: se guarda solo en este dispositivo.</p>' +
         '  <a class="boton" href="#/grupos">Volver a Mis grupos</a>' +
         '</section>';
     }

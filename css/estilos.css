@@ -1066,6 +1066,30 @@ details#nivel-avanzado .nivel-cuenta { background: var(--verde-claro); color: va
 .campos-numero-nombre { display: grid; grid-template-columns: 6.5em 1fr; gap: 10px; }
 @media (max-width: 380px) { .campos-numero-nombre { grid-template-columns: 1fr; } }
 
+/* Importar lista real */
+.pasos-progreso.pasos-dos { grid-template-columns: repeat(2, 1fr); }
+.boton-archivo { position: relative; overflow: hidden; }
+.boton-archivo input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.boton-archivo:focus-within { outline: 3px solid #F2A900; outline-offset: 2px; }
+.cargando { margin: 12px 0 0; font-weight: 600; color: var(--azul); }
+.cargando[hidden] { display: none; }
+.error-campo#error-archivo { margin: 12px 0 0; }
+.nota-candado { margin-top: 14px; }
+.tarjeta-plantilla { border: 2px dashed var(--azul-medio); box-shadow: none; background: #FAFCFF; }
+.tarjeta-plantilla h2 { font-size: 1.05rem; }
+.tabla-previa td:first-child, .tabla-previa th:first-child { width: 3.2em; text-align: center; color: var(--texto-suave); }
+.tabla-previa td:last-child { white-space: normal; overflow-wrap: anywhere; }
+.ignorados { margin: 0 0 14px; font-size: .92rem; color: var(--texto-suave); }
+.ignorados summary { cursor: pointer; min-height: 32px; }
+.ignorados ul { margin: 6px 0 0; padding-left: 1.2em; }
+.ignorados li { overflow-wrap: anywhere; }
+.ajustar-columnas { margin: 4px 0 0; border-top: 1px solid var(--borde); padding-top: 12px; }
+.ajustar-columnas summary { font-weight: 700; color: var(--azul); cursor: pointer; min-height: 40px; display: flex; align-items: center; }
+.ajustar-columnas[open] summary { margin-bottom: 8px; }
+.opciones-reemplazo { border: 0; padding: 0; min-width: 0; }
+.opciones-reemplazo legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
+.opciones-reemplazo .interruptor-linea { margin: 0 0 10px; }
+
 /* ---------- Pantallas muy angostas ---------- */
 
 @media (max-width: 359px) {

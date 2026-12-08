@@ -48,6 +48,10 @@ python3 -m http.server 8123
 | `js/app.js` | Núcleo: cambia de pantalla según la dirección (`#/hoy`, `#/grupos`…), avisos, menús e íconos. |
 | `js/pantallas/` | Un archivo por pantalla. Cada uno se registra con `Cuaderno.registrar('nombre', {...})`. |
 | `js/datos.js` | Datos de ejemplo (alumnos, grupos, horario…). |
+| `js/almacen.js` | **Fase 2:** datos reales del maestro (grupos y alumnos), guardados **solo en el navegador** de ese dispositivo. |
+| `js/listas.js` | Lee listas de alumnos escritas, pegadas, en CSV o en hojas de Excel, y adivina las columnas. |
+| `ejemplos/plantilla-lista-alumnos.xlsx` | Plantilla para escribir una lista e importarla (se crea con `python3 herramientas/generar-plantilla-lista.py`). |
+| `herramientas/listas-prueba/` | Listas inventadas en varios formatos para probar la importación (`python3 herramientas/generar-listas-prueba.py`). |
 | `manifest.webmanifest`, `sw.js` | Lo que permite instalarla en el celular y abrirla sin internet. |
 | `iconos/` | Ícono provisional (SVG y PNG). |
 | `herramientas/revisar.js` | Revisión automática: abre cada pantalla a 390 px y en escritorio y busca errores. |
@@ -55,7 +59,7 @@ python3 -m http.server 8123
 | `js/planeacion-ejemplo.js`, `js/examen-ejemplo.js` | Contenido de la planeación y del examen de ejemplo. Lo usan las pantallas y los generadores. |
 | `ejemplos/` | Archivos que se descargan desde la app: `planeacion-tecnologia-2.docx` y `examen-ejemplo.pdf`. |
 | `herramientas/generar-*.js` | Vuelven a crear el Word y el PDF de `ejemplos/` cuando cambias su contenido. |
-| `herramientas/probar-*.js` | Pruebas de cada pantalla (captura, trimestre, apoyo, planeación, exámenes). |
+| `herramientas/probar-*.js` | Pruebas de cada pantalla (captura, trimestre, apoyo, planeación, exámenes, mis grupos, importar). |
 | `js/config.js`, `ENCUESTA.md` | Enlace de la encuesta (`URL_ENCUESTA`) y las 5 preguntas listas para crear el formulario de Google. |
 | `GUIA_PRESENTACION.md` | Cómo enseñar la maqueta a otros maestros, qué preguntarles y mensaje de WhatsApp para mandar el enlace. |
 | `PENDIENTES.md`, `BITACORA.md` | Lista de trabajo y registro de cada sesión. |

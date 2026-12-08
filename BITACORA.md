@@ -379,3 +379,25 @@ Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
 **Qué sigue:** P17b, importar la lista desde Excel/CSV.
 
 **Problemas / notas:** Mi día, pase de lista y calificaciones siguen usando los grupos de la demostración; el pase de lista con grupos reales es P18. Para probar la descarga de Excel del trimestre hace falta la copia local de SheetJS (como dice la prueba); Chromium de las pruebas no usa el proxy de la sesión por sí solo.
+
+### 2026-12-07 22:19 (hora de Ciudad de México) — P17b. Importar la lista real desde Excel o CSV (P17 terminado)
+
+**Qué se hizo**
+- `js/pantallas/mi-importar.js` (nuevo): `#/mi-importar` y `#/mi-importar/<grupo>`. Dos pasos: elegir archivo y revisar/guardar.
+  - Lee **.xlsx, .xls, .ods y .csv**. El archivo se lee en el dispositivo y **no se sube**. Solo se guardan número y nombre (CURP, sexo, teléfono y correos se ignoran).
+  - CSV sin internet (lector propio): UTF-8 o el CSV de Excel en Windows (Windows-1252), con coma, punto y coma o tabulador, comillas y comas dentro de comillas. Excel/ODS con SheetJS 0.18.5 (el mismo cargador del trimestre); también los ".xls" que en realidad son tablas HTML, como los que exportan algunos sistemas escolares.
+  - Adivina las columnas: busca encabezados (N.°, apellido paterno/materno, nombre(s), nombre completo, "Nombre del alumno"…) entre títulos y logotipos; sin encabezados, junta tres columnas seguidas de apellidos y nombre. Salta totales, firmas y encabezados repetidos, y elige la hoja que sí tiene alumnos (salta portadas).
+  - Revisión: vista previa, renglones saltados (se pueden ver), MAYÚSCULAS → nombre propio, y "Ajustar columnas" (cada columna con un ejemplo de su contenido y el renglón donde empiezan los alumnos).
+  - Destino: grupo nuevo (propone el nombre leído del archivo, p. ej. "lista_3A.csv" → "3° A") o uno existente (si ya existe ese grupo, lo propone), con "Agregar al final" o "Reemplazar la lista". Respeta el límite de 80 alumnos.
+  - Mensajes amables para: formato no válido, archivo vacío, dañado, con contraseña, de más de 5 MB, y Excel sin internet la primera vez (sugiere CSV o copiar y pegar).
+- Plantilla `ejemplos/plantilla-lista-alumnos.xlsx` (hoja "Lista" + hoja "Instrucciones" con ejemplo), creada con `herramientas/generar-plantilla-lista.py`.
+- Enlaces: Mis grupos (vacío y con grupos), grupo vacío, "Agregar alumnos" y la importación simulada de la demostración.
+- `herramientas/generar-listas-prueba.py` crea 11 archivos inventados (formato de control escolar en .xlsx/.xls/.ods, CSV de Windows, CSV UTF-8, sin encabezados, HTML disfrazado de .xls, plantilla llena, 100 alumnos, vacío, dañado y PDF). `herramientas/probar-importar.js` los prueba todos.
+- `sw.js` v14 (incluye la pantalla y la plantilla). README actualizado.
+- Habilidades usadas: `verification-before-completion` y `xlsx` (plantilla con openpyxl).
+
+**Verificación:** `probar-importar.js`: 52 comprobaciones sin fallas (todos los formatos, ajustes de columnas, reemplazar/agregar, límite, errores, sin internet, datos al recargar, escritorio). `probar-mis-grupos.js`: 85 sin fallas. `revisar.js`: 34 pantallas × 2 tamaños sin errores. Pruebas anteriores (captura, trimestre, apoyo, planeación, exámenes, precios y validar-datos) sin fallas. Revisé las capturas a 390 px y en escritorio.
+
+**Qué sigue:** P18, pase de lista real sin internet con los grupos propios.
+
+**Problemas / notas:** Al reemplazar una lista se borran los alumnos anteriores; cuando exista la asistencia real (P18) habrá que avisar que también se pierde su historial o conservarlo.
