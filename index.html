@@ -23,7 +23,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
     <h1 class="titulo-pantalla" id="titulo-pantalla" tabindex="-1">Proyecto Cuaderno</h1>
-    <span class="etiqueta-demo" title="Maqueta con datos inventados">Demo</span>
+    <span class="etiqueta-demo" id="etiqueta-modo" title="Maqueta con datos inventados">Demo</span>
   </header>
 
   <main id="contenido" class="contenido" tabindex="-1">
@@ -62,10 +62,14 @@
   <script src="js/datos.js" defer></script>
   <script src="js/app.js" defer></script>
   <script src="js/calculos.js" defer></script>
+  <!-- Fase 2: datos reales guardados solo en este dispositivo. -->
+  <script src="js/almacen.js" defer></script>
+  <script src="js/listas.js" defer></script>
   <!-- Pantallas: un archivo por pantalla. Cada uno llama a Cuaderno.registrar(...). -->
   <script src="js/pantallas/entrada.js" defer></script>
   <script src="js/pantallas/hoy.js" defer></script>
   <script src="js/pantallas/grupos.js" defer></script>
+  <script src="js/pantallas/mis-grupos.js" defer></script>
   <script src="js/pantallas/lista.js" defer></script>
   <script src="js/pantallas/evaluar.js" defer></script>
   <script src="js/pantallas/criterios.js" defer></script>

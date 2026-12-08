@@ -11,6 +11,8 @@
  *       seccion: 'hoy',            // botón de la barra inferior que se marca
  *       regresar: 'evaluar',       // (opcional) ruta del botón "Regresar"; 'atras' = pantalla anterior
  *       sinNavegacion: false,      // (opcional) true oculta barras (pantalla de entrada)
+ *       datosReales: false,        // (opcional) true = usa los datos del maestro (js/almacen.js):
+ *                                  //   la etiqueta de arriba dice "Mis datos" en lugar de "Demo"
  *       render(params) { return '<p>HTML</p>'; },        // devuelve el HTML
  *       alMostrar(contenedor, params) { ... }            // (opcional) eventos y ajustes
  *     });
@@ -191,6 +193,7 @@
     document.title = (textoTitulo ? textoTitulo + ' · ' : '') + 'Proyecto Cuaderno';
 
     document.body.classList.toggle('sin-navegacion', !!def.sinNavegacion);
+    actualizarModo(!!def.datosReales);
 
     var destinoRegresar = typeof def.regresar === 'function' ? def.regresar(ruta.params) : def.regresar;
     if (destinoRegresar) {
@@ -241,6 +244,24 @@
     }
     mostrar.yaMostro = true;
   }
+
+  /**
+   * Etiqueta de arriba ("Demo" o "Mis datos") y destino de la pestaña Grupos:
+   * en modo real abre "Mis grupos reales"; en la demostración, los grupos inventados.
+   */
+  function actualizarModo(datosReales) {
+    var etiqueta = document.getElementById('etiqueta-modo');
+    if (etiqueta) {
+      etiqueta.textContent = datosReales ? 'Mis datos' : 'Demo';
+      etiqueta.title = datosReales ? 'Tus datos, guardados solo en este dispositivo' : 'Maqueta con datos inventados';
+      etiqueta.classList.toggle('etiqueta-real', datosReales);
+    }
+    var enlaceGrupos = document.querySelector('#navegacion a[data-seccion="grupos"]');
+    if (enlaceGrupos && window.Almacen) {
+      enlaceGrupos.setAttribute('href', window.Almacen.modo() === 'real' ? '#/mis-grupos' : '#/grupos');
+    }
+  }
+  document.addEventListener('cuaderno:modo', function () { actualizarModo(document.getElementById('etiqueta-modo').classList.contains('etiqueta-real')); });
 
   var cambiosInternos = 0;
   window.addEventListener('hashchange', function () { cambiosInternos++; mostrar(); });

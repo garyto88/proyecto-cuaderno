@@ -1,0 +1,363 @@
+/*
+ * Proyecto Cuaderno — datos REALES del maestro (fase 2).
+ *
+ * Todo se guarda SOLO en este navegador (localStorage). Nada sale del teléfono:
+ * no hay servidor ni cuentas. Los datos de la demostración (js/datos.js) no se tocan.
+ *
+ * Qué guarda (window.Almacen):
+ *   grupos  → [{ id:'g-…', nombre:'1° A', asignatura:'Tecnología', color:'#1F4E79', creado:'AAAA-MM-DD' }]
+ *   alumnos → [{ id:'a-…', grupoId:'g-…', numero:1, nombre:'García López Ana Sofía' }]
+ *   (P18 en adelante agregará más colecciones dentro del mismo objeto.)
+ *
+ * Reglas:
+ * - Toda lectura y escritura de localStorage va dentro de try/catch.
+ * - Si el navegador no deja guardar (modo privado, almacenamiento lleno o bloqueado),
+ *   la app sigue funcionando con los datos en memoria y avisa con Almacen.disponible() === false
+ *   o con { ok:true, guardado:false } en cada cambio.
+ * - Si lo guardado está dañado, NO se sobrescribe a ciegas: se copia primero a
+ *   CLAVE + '.danado' para poder rescatarlo.
+ * - Cada función que cambia algo devuelve { ok, error, guardado, ... }.
+ */
+(function () {
+  'use strict';
+
+  var CLAVE = 'cuaderno.mis-datos.v1';
+  var CLAVE_MODO = 'cuaderno.modo';
+  var VERSION_DATOS = 1;
+  var LIMITE_NOMBRE_GRUPO = 30;
+  var LIMITE_NOMBRE_ALUMNO = 80;
+  var LIMITE_ALUMNOS = 80;
+
+  var COLORES = ['#1F4E79', '#2E7D32', '#8A5300', '#6A1B9A', '#00695C', '#B3261E', '#37474F', '#AD1457'];
+
+  var memoria = null;
+  var disponible = probarAlmacenamiento();
+  var persistenciaPedida = false;
+
+  function probarAlmacenamiento() {
+    try {
+      var k = 'cuaderno.prueba';
+      window.localStorage.setItem(k, '1');
+      window.localStorage.removeItem(k);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function vacio() { return { version: VERSION_DATOS, grupos: [], alumnos: [] }; }
+
+  function texto(v) { return typeof v === 'string' ? v : (v == null ? '' : String(v)); }
+
+  /** Quita espacios de más (incluidos los "duros" que vienen de Excel). */
+  function limpiar(v) {
+    return texto(v).replace(/[   \t]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  /** Acepta solo lo que tiene forma correcta; descarta lo demás sin romper la app. */
+  function normalizar(d) {
+    var r = vacio();
+    if (!d || typeof d !== 'object') return r;
+    var ids = {};
+    (Array.isArray(d.grupos) ? d.grupos : []).forEach(function (g) {
+      if (!g || typeof g.id !== 'string' || !limpiar(g.nombre)) return;
+      ids[g.id] = true;
+      r.grupos.push({
+        id: g.id,
+        nombre: limpiar(g.nombre).slice(0, LIMITE_NOMBRE_GRUPO),
+        asignatura: limpiar(g.asignatura).slice(0, 40),
+        color: COLORES.indexOf(g.color) !== -1 ? g.color : COLORES[0],
+        creado: texto(g.creado)
+      });
+    });
+    (Array.isArray(d.alumnos) ? d.alumnos : []).forEach(function (a) {
+      if (!a || typeof a.id !== 'string' || !ids[a.grupoId] || !limpiar(a.nombre)) return;
+      var n = Number(a.numero);
+      r.alumnos.push({
+        id: a.id,
+        grupoId: a.grupoId,
+        numero: isFinite(n) && n > 0 ? Math.floor(n) : 0,
+        nombre: limpiar(a.nombre).slice(0, LIMITE_NOMBRE_ALUMNO)
+      });
+    });
+    // Conserva colecciones que agreguen versiones posteriores (P18+), sin tocarlas.
+    Object.keys(d).forEach(function (k) {
+      if (!(k in r)) r[k] = d[k];
+    });
+    return r;
+  }
+
+  function leer() {
+    if (memoria) return memoria;
+    var crudo = null;
+    if (disponible) {
+      try { crudo = window.localStorage.getItem(CLAVE); } catch (e) { crudo = null; }
+    }
+    if (!crudo) { memoria = vacio(); return memoria; }
+    try {
+      memoria = normalizar(JSON.parse(crudo));
+    } catch (e) {
+      // Datos dañados: se apartan antes de empezar de cero.
+      try { window.localStorage.setItem(CLAVE + '.danado', crudo); } catch (e2) { /* sin espacio */ }
+      console.warn('Los datos guardados estaban dañados; se apartaron en "' + CLAVE + '.danado".');
+      memoria = vacio();
+    }
+    return memoria;
+  }
+
+  /** Pide al navegador que no borre estos datos por falta de espacio (si lo permite). */
+  function pedirPersistencia() {
+    if (persistenciaPedida) return;
+    persistenciaPedida = true;
+    try {
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(function () { /* no pasa nada */ });
+      }
+    } catch (e) { /* no pasa nada */ }
+  }
+
+  function guardar() {
+    if (!disponible) return false;
+    try {
+      window.localStorage.setItem(CLAVE, JSON.stringify(memoria));
+      pedirPersistencia();
+      return true;
+    } catch (e) {
+      console.warn('No se pudo guardar en este dispositivo:', e && e.name);
+      return false;
+    }
+  }
+
+  function nuevoId(prefijo) {
+    return prefijo + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  function hoyISO() {
+    var h = new Date();
+    return h.getFullYear() + '-' + (h.getMonth() < 9 ? '0' : '') + (h.getMonth() + 1) + '-' + (h.getDate() < 10 ? '0' : '') + h.getDate();
+  }
+
+  function comparar(a, b) {
+    return a.localeCompare(b, 'es', { numeric: true, sensitivity: 'base' });
+  }
+
+  function copia(o) { return o ? JSON.parse(JSON.stringify(o)) : null; }
+
+  function resultado(extra) {
+    var r = { ok: true, guardado: guardar() };
+    for (var k in extra) r[k] = extra[k];
+    return r;
+  }
+
+  function fallo(error) { return { ok: false, error: error, guardado: false }; }
+
+  function buscarGrupo(id) {
+    var d = leer();
+    for (var i = 0; i < d.grupos.length; i++) if (d.grupos[i].id === id) return d.grupos[i];
+    return null;
+  }
+
+  function buscarAlumno(id) {
+    var d = leer();
+    for (var i = 0; i < d.alumnos.length; i++) if (d.alumnos[i].id === id) return d.alumnos[i];
+    return null;
+  }
+
+  function alumnosInternos(grupoId) {
+    return leer().alumnos.filter(function (a) { return a.grupoId === grupoId; })
+      .sort(function (a, b) { return (a.numero || 9999) - (b.numero || 9999) || comparar(a.nombre, b.nombre); });
+  }
+
+  function validarNombreGrupo(nombre, idPropio) {
+    var n = limpiar(nombre);
+    if (!n) return { error: 'Escribe el nombre del grupo, por ejemplo "1° A".' };
+    if (n.length > LIMITE_NOMBRE_GRUPO) return { error: 'El nombre es muy largo (máximo ' + LIMITE_NOMBRE_GRUPO + ' letras).' };
+    var repetido = leer().grupos.some(function (g) { return g.id !== idPropio && comparar(g.nombre, n) === 0; });
+    if (repetido) return { error: 'Ya tienes un grupo llamado "' + n + '". Usa otro nombre.' };
+    return { nombre: n };
+  }
+
+  function validarNombreAlumno(nombre) {
+    var n = limpiar(nombre);
+    if (!n) return { error: 'Escribe el nombre del alumno.' };
+    if (n.length > LIMITE_NOMBRE_ALUMNO) return { error: 'El nombre es muy largo (máximo ' + LIMITE_NOMBRE_ALUMNO + ' letras).' };
+    if (!/\p{L}/u.test(n)) return { error: 'El nombre debe tener letras.' };
+    return { nombre: n };
+  }
+
+  var Almacen = {
+    COLORES: COLORES,
+    LIMITE_ALUMNOS: LIMITE_ALUMNOS,
+    LIMITE_NOMBRE_ALUMNO: LIMITE_NOMBRE_ALUMNO,
+    LIMITE_NOMBRE_GRUPO: LIMITE_NOMBRE_GRUPO,
+    limpiar: limpiar,
+    comparar: comparar,
+
+    /** false si el navegador no deja guardar (lo capturado se pierde al cerrar). */
+    disponible: function () { return disponible; },
+
+    // ---------- Modo: 'demo' (datos inventados) o 'real' (Mis grupos reales) ----------
+
+    modo: function () {
+      try { return window.localStorage.getItem(CLAVE_MODO) === 'real' ? 'real' : 'demo'; } catch (e) { return Almacen._modoMemoria || 'demo'; }
+    },
+    ponerModo: function (modo) {
+      var m = modo === 'real' ? 'real' : 'demo';
+      Almacen._modoMemoria = m;
+      try { window.localStorage.setItem(CLAVE_MODO, m); } catch (e) { /* queda en memoria */ }
+      document.dispatchEvent(new CustomEvent('cuaderno:modo', { detail: m }));
+    },
+
+    // ---------- Grupos ----------
+
+    grupos: function () {
+      return leer().grupos.slice().sort(function (a, b) { return comparar(a.nombre, b.nombre); }).map(copia);
+    },
+    grupo: function (id) { return copia(buscarGrupo(id)); },
+    cuantosAlumnos: function (grupoId) { return alumnosInternos(grupoId).length; },
+
+    crearGrupo: function (datos) {
+      datos = datos || {};
+      var v = validarNombreGrupo(datos.nombre, null);
+      if (v.error) return fallo(v.error);
+      var d = leer();
+      var g = {
+        id: nuevoId('g'),
+        nombre: v.nombre,
+        asignatura: limpiar(datos.asignatura).slice(0, 40),
+        color: COLORES.indexOf(datos.color) !== -1 ? datos.color : COLORES[d.grupos.length % COLORES.length],
+        creado: hoyISO()
+      };
+      d.grupos.push(g);
+      return resultado({ grupo: copia(g) });
+    },
+
+    editarGrupo: function (id, cambios) {
+      var g = buscarGrupo(id);
+      if (!g) return fallo('No encontramos ese grupo.');
+      cambios = cambios || {};
+      if ('nombre' in cambios) {
+        var v = validarNombreGrupo(cambios.nombre, id);
+        if (v.error) return fallo(v.error);
+        g.nombre = v.nombre;
+      }
+      if ('asignatura' in cambios) g.asignatura = limpiar(cambios.asignatura).slice(0, 40);
+      if ('color' in cambios && COLORES.indexOf(cambios.color) !== -1) g.color = cambios.color;
+      return resultado({ grupo: copia(g) });
+    },
+
+    /** Borra el grupo y TODOS sus alumnos. */
+    borrarGrupo: function (id) {
+      var d = leer();
+      if (!buscarGrupo(id)) return fallo('No encontramos ese grupo.');
+      d.grupos = d.grupos.filter(function (g) { return g.id !== id; });
+      d.alumnos = d.alumnos.filter(function (a) { return a.grupoId !== id; });
+      return resultado({});
+    },
+
+    // ---------- Alumnos ----------
+
+    alumnosDe: function (grupoId) { return alumnosInternos(grupoId).map(copia); },
+    alumno: function (id) { return copia(buscarAlumno(id)); },
+
+    /**
+     * Agrega alumnos al final de la lista.
+     * entradas: [{ nombre, numero? }] (o textos). Si un número ya está ocupado o falta,
+     * se le da el siguiente libre.
+     */
+    agregarAlumnos: function (grupoId, entradas) {
+      if (!buscarGrupo(grupoId)) return fallo('No encontramos ese grupo.');
+      var actuales = alumnosInternos(grupoId);
+      var lista = (entradas || []).map(function (e) { return typeof e === 'string' ? { nombre: e } : (e || {}); });
+      var validos = [];
+      for (var i = 0; i < lista.length; i++) {
+        var v = validarNombreAlumno(lista[i].nombre);
+        if (v.error) continue;
+        validos.push({ nombre: v.nombre, numero: Number(lista[i].numero) });
+      }
+      if (!validos.length) return fallo('No hay nombres para agregar.');
+      if (actuales.length + validos.length > LIMITE_ALUMNOS) {
+        return fallo('Un grupo puede tener hasta ' + LIMITE_ALUMNOS + ' alumnos. Este ya tiene ' + actuales.length + '.');
+      }
+      var usados = {};
+      var mayor = 0;
+      actuales.forEach(function (a) { usados[a.numero] = true; if (a.numero > mayor) mayor = a.numero; });
+      var d = leer();
+      var nuevos = validos.map(function (v) {
+        var n = v.numero;
+        if (!(isFinite(n) && n > 0 && n === Math.floor(n) && n <= 999 && !usados[n])) n = mayor + 1;
+        usados[n] = true;
+        if (n > mayor) mayor = n;
+        var a = { id: nuevoId('a'), grupoId: grupoId, numero: n, nombre: v.nombre };
+        d.alumnos.push(a);
+        return copia(a);
+      });
+      return resultado({ agregados: nuevos.length, alumnos: nuevos });
+    },
+
+    /** Quita todos los alumnos del grupo y pone la lista nueva (se usa al importar). */
+    reemplazarAlumnos: function (grupoId, entradas) {
+      if (!buscarGrupo(grupoId)) return fallo('No encontramos ese grupo.');
+      var d = leer();
+      var respaldo = d.alumnos.slice();
+      d.alumnos = d.alumnos.filter(function (a) { return a.grupoId !== grupoId; });
+      var r = Almacen.agregarAlumnos(grupoId, entradas);
+      if (!r.ok) { d.alumnos = respaldo; return r; }
+      return r;
+    },
+
+    editarAlumno: function (id, cambios) {
+      var a = buscarAlumno(id);
+      if (!a) return fallo('No encontramos a ese alumno.');
+      cambios = cambios || {};
+      var nombre = a.nombre, numero = a.numero;
+      if ('nombre' in cambios) {
+        var v = validarNombreAlumno(cambios.nombre);
+        if (v.error) return fallo(v.error);
+        nombre = v.nombre;
+      }
+      if ('numero' in cambios) {
+        var n = Number(cambios.numero);
+        if (!(isFinite(n) && n >= 1 && n <= 999 && n === Math.floor(n))) return fallo('El número de lista debe ser un número entero de 1 a 999.');
+        var ocupado = alumnosInternos(a.grupoId).filter(function (x) { return x.id !== id && x.numero === n; })[0];
+        if (ocupado) return fallo('El número ' + n + ' ya lo tiene ' + ocupado.nombre + '.');
+        numero = n;
+      }
+      a.nombre = nombre;
+      a.numero = numero;
+      return resultado({ alumno: copia(a) });
+    },
+
+    borrarAlumno: function (id) {
+      var d = leer();
+      if (!buscarAlumno(id)) return fallo('No encontramos a ese alumno.');
+      d.alumnos = d.alumnos.filter(function (a) { return a.id !== id; });
+      return resultado({});
+    },
+
+    /** Ordena por nombre (como viene: apellidos primero) y renumera 1, 2, 3… */
+    ordenarYRenumerar: function (grupoId) {
+      if (!buscarGrupo(grupoId)) return fallo('No encontramos ese grupo.');
+      var lista = alumnosInternos(grupoId).slice().sort(function (a, b) { return comparar(a.nombre, b.nombre); });
+      lista.forEach(function (a, i) { a.numero = i + 1; });
+      return resultado({});
+    },
+
+    /** Renumera 1, 2, 3… respetando el orden actual (sirve para cerrar huecos tras una baja). */
+    renumerar: function (grupoId) {
+      if (!buscarGrupo(grupoId)) return fallo('No encontramos ese grupo.');
+      alumnosInternos(grupoId).forEach(function (a, i) { a.numero = i + 1; });
+      return resultado({});
+    },
+
+    /** Solo para pruebas y para "Borrar todos mis datos". */
+    _reiniciarMemoria: function () { memoria = null; }
+  };
+
+  // Si se cambia en otra pestaña, se vuelve a leer.
+  window.addEventListener('storage', function (e) {
+    if (e.key === CLAVE) memoria = null;
+  });
+
+  window.Almacen = Almacen;
+})();

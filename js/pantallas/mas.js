@@ -64,8 +64,9 @@ Cuaderno.registrar('acerca', {
       '  <ul class="lista-simple">' +
       '    <li>Todos los alumnos, grupos y calificaciones son <strong>inventados</strong>.</li>' +
       '    <li>La escuela "Secundaria Técnica Ejemplo" no existe.</li>' +
-      '    <li>No guarda tus datos ni pide cuenta.</li>' +
-      '    <li>Lo que cambies aquí se borra al recargar la página.</li>' +
+      '    <li>No pide cuenta ni contraseña.</li>' +
+      '    <li>Lo que cambies en la demostración se borra al recargar la página.</li>' +
+      '    <li>Si usas <strong>Mis grupos reales</strong>, esos datos se guardan solo en este dispositivo: no se envían a internet.</li>' +
       '  </ul>' +
       '</section>' +
       '<section class="tarjeta">' +

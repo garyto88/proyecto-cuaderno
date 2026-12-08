@@ -30,6 +30,20 @@
     }).length;
   }
 
+  /** Invitación a usar los grupos reales (fase 2). */
+  function tarjetaMisGrupos() {
+    if (!window.Almacen) return '';
+    var n = Almacen.grupos().length;
+    return '' +
+      '<section class="tarjeta tarjeta-mis-grupos">' +
+      '  <h2>' + (n ? 'Tus grupos reales' : '¿Quieres probar con tus grupos?') + '</h2>' +
+      '  <p>' + (n
+        ? 'Tienes ' + plural(n, 'grupo guardado', 'grupos guardados') + ' en este dispositivo.'
+        : 'Crea tus grupos y agrega a tus alumnos reales. <strong>Se guardan solo en este dispositivo</strong>: no se envían a internet.') + '</p>' +
+      '  <a class="boton boton-bloque" href="#/mis-grupos">' + I.grupo + (n ? 'Ir a mis grupos reales' : 'Usar mis grupos reales') + '</a>' +
+      '</section>';
+  }
+
   // ---------- Lista de grupos ----------
 
   Cuaderno.registrar('grupos', {
@@ -64,6 +78,7 @@
       return '' +
         '<p class="intro">' + esc(Datos.escuela.nombre) + ' · <span class="sin-corte">Ciclo ' + esc(Datos.ciclo) + '</span></p>' +
         '<ul class="lista-grupos">' + tarjetas + '</ul>' +
+        tarjetaMisGrupos() +
         '<section class="tarjeta tarjeta-importar">' +
         '  <h2>¿Tienes tu lista en Excel?</h2>' +
         '  <p>Sube la lista que te da control escolar y tus alumnos quedan listos en segundos. Sin capturar nombre por nombre.</p>' +

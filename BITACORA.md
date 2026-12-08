@@ -361,3 +361,21 @@ Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
 **Qué sigue:** depende de Edgar: crear el formulario con `ENCUESTA.md`, pegar el enlace en `js/config.js` (y subir `VERSION` en `sw.js`), contestar las preguntas 1 a 4 o agregar pendientes nuevos. Mientras tanto, conviene pausar la tarea programada de este repositorio.
 
 **Problemas:** ninguno.
+
+### 2026-12-07 22:08 (hora de Ciudad de México) — P17a. Mis grupos reales: guardado en el dispositivo y captura a mano
+
+**Qué se hizo**
+- P17 se dividió en P17a (esta entrada) y P17b (importar desde Excel/CSV).
+- `js/almacen.js` (nuevo): guarda grupos y alumnos reales **solo en este navegador** (localStorage, todo dentro de try/catch). Valida nombres (sin vacíos, sin repetir grupo, máximo 30/80 letras, hasta 80 alumnos por grupo), números de lista sin repetir, ordena con reglas del español (Á junto a A). Si lo guardado está dañado, lo aparta en `cuaderno.mis-datos.v1.danado` en lugar de borrarlo. Si el navegador no deja guardar (modo incógnito), la app sigue en memoria y lo avisa. Pide al navegador que no borre los datos por falta de espacio (`navigator.storage.persist`).
+- `js/listas.js` (nuevo): entiende listas escritas o pegadas: un alumno por renglón, con o sin número ("1.", "2)", "3 -"), y **columnas copiadas de Excel** (respeta el número de lista y junta apellidos y nombre). Salta encabezados y renglones sin nombre, y **no toma CURP, matrículas ni teléfonos** aunque vengan en las columnas pegadas. Ofrece pasar MAYÚSCULAS a nombre propio ("PÉREZ DE LA CRUZ JOSÉ" → "Pérez de la Cruz José").
+- `js/pantallas/mis-grupos.js` (nuevo): `#/mis-grupos`, crear grupo (con atajos 1°/2°/3° y A–F, asignatura y color), editar y borrar grupo, ver alumnos (buscador sin acentos), agregar alumnos (vista previa, aviso de nombres repetidos), editar nombre y número, dar de baja (los demás conservan su número), ordenar por apellido y renumerar. Los borrados piden confirmación dentro de la página.
+- Aviso **"Tus datos se guardan solo en este dispositivo"** con detalles: nadie más los ve, se pierden si se borran los datos del navegador, en iPhone Safari y la app instalada guardan por separado, usar teléfono con bloqueo.
+- Cambio de modo: la demostración (`#/grupos`) invita a "Usar mis grupos reales"; al entrar, la etiqueta de arriba dice **"Mis datos"** y la pestaña Grupos abre los grupos reales (se recuerda al cerrar). Botón "Volver a la demostración". La demostración sigue igual. "Acerca de" explica la diferencia.
+- `sw.js` v13 con los archivos nuevos. `herramientas/probar-mis-grupos.js` (nuevo) y rutas nuevas en `revisar.js`.
+- Habilidades usadas: `verification-before-completion`.
+
+**Verificación:** `probar-mis-grupos.js`: 85 comprobaciones sin fallas (lectura de listas, validaciones, datos dañados, flujo completo en pantalla a 390 px, datos que se conservan al recargar y al cerrar y abrir, navegador sin almacenamiento, escritorio). `revisar.js`: 33 pantallas × 2 tamaños sin errores. Pruebas anteriores (captura, trimestre, apoyo, planeación, exámenes, precios) sin fallas. Revisé las capturas.
+
+**Qué sigue:** P17b, importar la lista desde Excel/CSV.
+
+**Problemas / notas:** Mi día, pase de lista y calificaciones siguen usando los grupos de la demostración; el pase de lista con grupos reales es P18. Para probar la descarga de Excel del trimestre hace falta la copia local de SheetJS (como dice la prueba); Chromium de las pruebas no usa el proxy de la sesión por sí solo.
