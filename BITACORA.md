@@ -572,3 +572,10 @@ Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
 - **Qué sigue:** depende de Edgar: crear el formulario con `ENCUESTA.md` y pegar el enlace en `js/config.js` (subiendo la versión de `sw.js`), contestar las preguntas 1, 2, 3, 4, 6, 7 y 8, o agregar pendientes a `PENDIENTES.md`. Mientras no haya pendientes, las sesiones automáticas no tienen trabajo; Edgar puede pausar la tarea programada si quiere.
 - Habilidades usadas: ninguna (no hubo trabajo que verificar).
 - **Problemas:** ninguno.
+
+### 2026-12-08 08:55 (hora de Ciudad de México) — Sesión sin pendientes
+
+- Revisé `PENDIENTES.md`: P0 a P25 siguen terminados; no hay pendientes nuevos. No hay respuestas de Edgar en "Preguntas para Edgar", ni commits suyos desde la sesión anterior, y `URL_ENCUESTA` sigue vacía. No se cambió la app.
+- **Qué sigue:** depende de Edgar (formulario con `ENCUESTA.md` y enlace en `js/config.js` subiendo la versión de `sw.js`; preguntas 1, 2, 3, 4, 6, 7 y 8; o pendientes nuevos en `PENDIENTES.md`).
+- Habilidades usadas: ninguna (no hubo trabajo que verificar).
+- **Problemas:** ninguno.
