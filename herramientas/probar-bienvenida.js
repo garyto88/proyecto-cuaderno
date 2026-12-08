@@ -66,6 +66,13 @@ const B = (process.env.BASE || 'http://localhost:8123/') + 'index.html';
   ok(await abierto(p) && (await p.textContent('.bienvenida-contador')) === 'Paso 1 de 5', 'Más → "Ver recorrido" lo abre desde el paso 1');
   await p.keyboard.press('Escape'); await espera(p, 300);
   ok(!(await abierto(p)), 'Esc lo cierra');
+
+  // Cambiar de pantalla (botón Atrás) cierra el recorrido
+  await p.goto(B + '#/hoy'); await espera(p, 300);
+  await p.goto(B + '#/mas'); await espera(p, 300);
+  await p.locator('#ver-recorrido').tap(); await espera(p);
+  await p.goBack(); await espera(p, 300);
+  ok(!(await abierto(p)), 'el botón Atrás cierra el recorrido');
   await c.close();
 
   // Saltar en el primer paso

@@ -144,5 +144,8 @@
     setTimeout(mostrar, 350);
   }
 
+  // Si se cambia de pantalla (por ejemplo, con el botón Atrás del celular), el recorrido se cierra.
+  window.addEventListener('hashchange', function () { if (dialogo && dialogo.open) cerrar(); });
+
   Cuaderno.bienvenida = { mostrar: mostrar, cerrar: cerrar, alEntrar: alEntrar, visto: visto, PASOS: PASOS };
 })();

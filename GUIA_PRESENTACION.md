@@ -17,7 +17,7 @@ Dale tu celular o que abra el enlace en el suyo. Tú guías con una frase y **te
 
 | Paso | Pantalla | Qué decir |
 |---|---|---|
-| 1 | Entrada → **Mi día** | "Así arrancas el día: tus grupos en orden y los avisos importantes." |
+| 1 | Presentación (deja que la lea 30 segundos) → **Probar la demostración** → recorrido de 5 pasos → **Mi día** | "Así arrancas el día: tus grupos en orden, los avisos importantes y cuántos días faltan para cerrar el trimestre." |
 | 2 | **Pase de lista** | "Pasa lista a este grupo." Deja que lo haga solo. |
 | 3 | Evaluar → **Captura rápida** | "Califica esta práctica con un toque por alumno." |
 | 4 | **Calificación del trimestre** | "Aquí ya están los promedios. Descarga el Excel." |

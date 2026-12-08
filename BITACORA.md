@@ -510,3 +510,24 @@ Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
 **Qué sigue:** P24, página de presentación para maestros que llegan por el enlace.
 
 **Problemas:** ninguno.
+
+### 2026-12-07 23:06 (hora de Ciudad de México) — P24. Página de presentación
+
+**Qué se hizo**
+- `js/pantallas/entrada.js` (la pantalla inicial `#/entrada`, a donde llega el enlace) se convirtió en una **página de presentación** para maestros:
+  - Titular "Pasa lista, saca promedios y planea tu clase desde el celular", subtítulo, botón **"Probar la demostración"** (cabe en la primera pantalla a 360 px) y nota "Gratis, sin cuenta ni contraseña; alumnos inventados".
+  - "¿Te suena?": 3 problemas concretos (lista en papel que se vuelve a capturar, promedios con calculadora, enterarse tarde de faltas).
+  - **3 beneficios con capturas reales** de la demostración dentro de un marco de teléfono: pase de lista, promedio del trimestre en Excel y aviso a las familias (reporte para papás).
+  - Privacidad ("tus alumnos se quedan en tu celular"), **precio de prueba 9 MXN al mes** aclarando que hoy no se cobra nada y que es una maqueta para saber si sería útil, enlace a Planes y precios, y cierre con un segundo botón.
+  - En escritorio el inicio va en dos columnas y los beneficios alternan texto e imagen.
+- Capturas en `imagenes/pantallas/*.webp` (unos 35 KB cada una), hechas con `herramientas/generar-capturas-presentacion.js` (reloj fijo en un martes a las 8:05; solo datos inventados, sin fotos de personas). Quedan guardadas para usarse sin internet (`sw.js` v21).
+- Corrección encontrada al probar: el recorrido de bienvenida ahora **se cierra si se cambia de pantalla** (por ejemplo, con el botón Atrás del celular); antes se quedaba encima.
+- `GUIA_PRESENTACION.md`: el paso 1 del recorrido ahora empieza en la presentación.
+- `herramientas/probar-presentacion.js` (nuevo) y una comprobación nueva en `probar-bienvenida.js`.
+- Habilidades usadas: `copywriting` (textos claros y comprobables, sin frases de relleno; nada inventado: no hay testimonios ni cifras de uso), `verification-before-completion`.
+
+**Verificación:** `probar-presentacion.js`: 26 comprobaciones sin fallas a 360 px, 390 px y escritorio (capturas cargadas con texto alternativo, sin desbordamiento, botones de 44 px o más, botón final abre Mi día con el recorrido). `revisar.js`: 46 pantallas × 2 tamaños sin errores. Todas las demás pruebas sin fallas. Revisé las capturas de la página completa en celular y escritorio.
+
+**Qué sigue:** P25, revisión final de la fase 2 en el enlace en vivo.
+
+**Problemas / notas:** la página no tiene testimonios porque todavía no hay maestros que la hayan usado; cuando Edgar junte opiniones reales (con permiso), se pueden agregar.

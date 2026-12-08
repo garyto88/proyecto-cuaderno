@@ -49,6 +49,6 @@ Los datos se guardan solo en el navegador del maestro (IndexedDB o localStorage,
 - [x] **P21. Diario de clase:** nota rápida de cada sesión por grupo (qué se vio, incidencias, pendientes) con buscador.
 - [x] **P22. Calendario escolar de ejemplo:** periodos de evaluación, días de Consejo Técnico y vacaciones (ficticios y editables), con avisos de "faltan X días para cerrar el trimestre".
 - [x] **P23. Recorrido de bienvenida:** 4 o 5 pasos cortos que explican la app la primera vez que se abre (se puede saltar y volver a ver).
-- [ ] **P24. Página de presentación:** pantalla inicial para maestros que llegan por el link: qué problema resuelve, 3 beneficios, capturas de las pantallas, precio de prueba y botón "Probar la demostración".
+- [x] **P24. Página de presentación:** pantalla inicial para maestros que llegan por el link: qué problema resuelve, 3 beneficios, capturas de las pantallas, precio de prueba y botón "Probar la demostración".
 - [ ] **P25. Revisión final de la fase 2:** recorrido completo en el link en vivo a 390 px y en escritorio, sin errores en consola, probando que los datos se conservan al cerrar y volver a abrir.
 
