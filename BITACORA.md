@@ -440,3 +440,22 @@ Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
 **Qué sigue:** P20, reporte para papás. Ver pregunta 7: con grupos reales todavía no hay calificaciones ni trabajos sin entregar.
 
 **Problemas / notas:** las calificaciones reales no existen todavía (pregunta 7). Restaurar reemplaza todo; no mezcla dos teléfonos.
+
+### 2026-12-07 22:41 (hora de Ciudad de México) — P20. Reporte para papás (P20a y P20b)
+
+**Qué se hizo**
+- P20 se dividió en P20a (grupos reales) y P20b (demostración); quedaron hechos los dos.
+- `js/reporte.js` (nuevo): arma el **mensaje para WhatsApp** y el **PDF** a partir de una "ficha" del alumno. Mensaje de usted, respetuoso, sin etiquetas negativas: saludo (con tu nombre y escuela si los escribiste), asistencia (porcentaje, faltas, retardos y justificadas), trabajos sin entregar y calificación parcial (cuando existen), tu observación y un cierre; si la asistencia es menor de 80 % o debe 2 trabajos o más, invita con amabilidad a platicar. PDF tamaño carta con jsPDF 2.5.1 (CDN, se carga al tocar el botón): encabezado azul, datos del alumno, cajas de asistencia, calificación, trabajos y observación (con renglones si está vacía), firmas del docente y de madre, padre o tutor, y la marca "DEMOSTRACIÓN" cuando son datos inventados.
+- `js/pantallas/reporte.js` (nuevo), con las mismas pantallas para los dos casos:
+  - Reportes del grupo (`#/mi-reportes/<grupo>` y `#/reportes/<grupo>`): lista de alumnos con su asistencia (y en la demostración su parcial y trabajos que debe), marca "✓ Con observación" y **PDF de todo el grupo** (una hoja por alumno, para la junta de padres). En grupos reales, "Firma de tus reportes" (tu nombre y escuela, opcionales, se guardan).
+  - Reporte del alumno (`#/mi-reporte/…` y `#/reporte/…`): resumen, observación (se guarda sola en grupos reales; máximo 500 letras) con 6 frases para empezar, mensaje para WhatsApp con "Copiar mensaje" y "Abrir WhatsApp", PDF del alumno, y botones Anterior/Siguiente para recorrer el grupo.
+- `js/almacen.js`: observaciones por alumno y ajustes (docente y escuela); se borran con el alumno, el grupo o al reemplazar la lista, y viajan en el respaldo.
+- Accesos: "Reportes para papás" en el grupo real, en el historial del alumno, en Evaluar (demostración) y en el detalle de los grupos de la demostración.
+- `sw.js` v17. `herramientas/probar-reporte.js` (nuevo; revisa el texto de los PDF con pdftotext).
+- Habilidades usadas: `verification-before-completion` y `pdf` (revisión de los PDF con pdftotext/pdfinfo y vista como imagen).
+
+**Verificación:** `probar-reporte.js`: 43 comprobaciones sin fallas (mensaje exacto, copiar al portapapeles, enlace de WhatsApp, observación guardada al recargar, PDF de un alumno con acentos y de grupo con 3 hojas, PDF sin internet con aviso, demostración con parcial y trabajos iguales al cálculo del trimestre). Vi el PDF convertido a imagen. `revisar.js`: 41 pantallas × 2 tamaños sin errores. Todas las pruebas anteriores sin fallas.
+
+**Qué sigue:** P21, diario de clase.
+
+**Problemas / notas:** con grupos reales el reporte lleva solo asistencia y observación (ver pregunta 7). Abrir WhatsApp necesita internet y la app instalada; el mensaje también se puede copiar.

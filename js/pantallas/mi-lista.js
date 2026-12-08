@@ -433,7 +433,7 @@
             (h.faltasSeguidas >= 3 ? '<p class="aviso-chico aviso-chico-rojo">Lleva <strong>' + h.faltasSeguidas + ' faltas seguidas</strong>. Conviene avisar a la familia o a orientación.</p>' : '')
           : '  <p class="nota">Todavía no hay listas con este alumno.</p>') +
         '</section>';
-      if (!h.clases) return cabecera;
+      if (!h.clases) return cabecera + (Cuaderno.existe('mi-reporte') ? '<a class="boton boton-secundario boton-bloque" href="#/mi-reporte/' + esc(g.id) + '/' + esc(a.id) + '">' + I.libreta + 'Reporte para la familia</a>' : '');
       return cabecera +
         '<h2 class="titulo-seccion">Día por día</h2>' +
         '<ul class="lista-dias">' + h.registros.map(function (r) {
@@ -441,7 +441,8 @@
             '<span class="fila-dia-fecha">' + esc(mayuscula(fechaCorta(r.fecha))) + '</span>' +
             '<span class="marca-asistencia marca-' + r.valor + '">' + NOMBRES[r.valor] + '</span></a></li>';
         }).join('') + '</ul>' +
-        '<p class="nota">Toca un día para corregir esa lista.</p>';
+        '<p class="nota">Toca un día para corregir esa lista.</p>' +
+        (Cuaderno.existe('mi-reporte') ? '<a class="boton boton-secundario boton-bloque" href="#/mi-reporte/' + esc(g.id) + '/' + esc(a.id) + '">' + I.libreta + 'Reporte para la familia</a>' : '');
     }
   });
 

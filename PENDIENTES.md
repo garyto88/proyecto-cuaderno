@@ -43,7 +43,9 @@ Los datos se guardan solo en el navegador del maestro (IndexedDB o localStorage,
   - [x] **P17b.** Importar una lista real desde Excel (.xlsx/.xls) o CSV: detectar columnas (número, apellidos, nombre), permitir ajustarlas, vista previa, agregar a un grupo nuevo o existente, plantilla de Excel descargable y prueba con archivos reales de distintos formatos.
 - [x] **P18. Pase de lista real sin internet:** usa los grupos propios, guarda por fecha, funciona sin conexión (service worker) e historial por alumno (faltas, retardos y porcentaje de asistencia).
 - [x] **P19. Respaldo y exportación:** descargar un respaldo (archivo .json) y restaurarlo en otro teléfono; exportar asistencia y calificaciones a Excel.
-- [ ] **P20. Reporte para papás:** resumen por alumno (asistencia, trabajos sin entregar, calificación parcial y una observación del maestro) en PDF para imprimir y en texto listo para copiar a WhatsApp, con lenguaje respetuoso.
+- [x] **P20. Reporte para papás:** resumen por alumno (asistencia, trabajos sin entregar, calificación parcial y una observación del maestro) en PDF para imprimir y en texto listo para copiar a WhatsApp, con lenguaje respetuoso.
+  - [x] **P20a.** Reporte con los grupos reales: asistencia y observación del maestro (se guarda), firma opcional (nombre del docente y escuela), texto para WhatsApp (copiar o abrir WhatsApp) y PDF por alumno y de todo el grupo (para la junta de padres).
+  - [x] **P20b.** El mismo reporte en la demostración, con calificación parcial y trabajos sin entregar (de la captura de ejemplo).
 - [ ] **P21. Diario de clase:** nota rápida de cada sesión por grupo (qué se vio, incidencias, pendientes) con buscador.
 - [ ] **P22. Calendario escolar de ejemplo:** periodos de evaluación, días de Consejo Técnico y vacaciones (ficticios y editables), con avisos de "faltan X días para cerrar el trimestre".
 - [ ] **P23. Recorrido de bienvenida:** 4 o 5 pasos cortos que explican la app la primera vez que se abre (se puede saltar y volver a ver).

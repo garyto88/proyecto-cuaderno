@@ -133,6 +133,7 @@
         '  <div class="clase-acciones">' +
         '    <a class="boton boton-chico" href="#/lista/' + esc(g.id) + '">' + I.lista + 'Pasar lista</a>' +
         '    <a class="boton boton-secundario boton-chico" href="#/captura/' + esc(g.id) + '">Calificar</a>' +
+        (Cuaderno.existe('reportes') ? '    <a class="boton boton-secundario boton-chico" href="#/reportes/' + esc(g.id) + '">' + I.libreta + 'Reportes para papás</a>' : '') +
         '  </div>' +
         '</section>' +
         '<label class="buscador">' +

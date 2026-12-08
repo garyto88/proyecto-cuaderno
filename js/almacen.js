@@ -8,6 +8,8 @@
  *   grupos  → [{ id:'g-…', nombre:'1° A', asignatura:'Tecnología', color:'#1F4E79', creado:'AAAA-MM-DD' }]
  *   alumnos → [{ id:'a-…', grupoId:'g-…', numero:1, nombre:'García López Ana Sofía' }]
  *   asistencias → { [grupoId]: { 'AAAA-MM-DD': { [alumnoId]: 'A'|'F'|'R'|'J' } } }   (P18)
+ *   observaciones → { [alumnoId]: 'texto para la familia' }                          (P20)
+ *   ajustes → { docente: 'Nombre para firmar', escuela: 'Nombre de la escuela' }       (P20)
  *   (Versiones posteriores pueden agregar más colecciones dentro del mismo objeto.)
  *
  * Reglas:
@@ -46,7 +48,8 @@
     }
   }
 
-  function vacio() { return { version: VERSION_DATOS, grupos: [], alumnos: [], asistencias: {} }; }
+  function vacio() { return { version: VERSION_DATOS, grupos: [], alumnos: [], asistencias: {}, observaciones: {}, ajustes: { docente: '', escuela: '' } }; }
+  var LIMITE_OBSERVACION = 500;
 
   var TIPOS = { A: 1, F: 1, R: 1, J: 1 };
   var FECHA = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
@@ -100,6 +103,12 @@
         if (hay) { r.asistencias[gid] = r.asistencias[gid] || {}; r.asistencias[gid][fecha] = limpias; }
       });
     });
+    var obs = d.observaciones && typeof d.observaciones === 'object' ? d.observaciones : {};
+    Object.keys(obs).forEach(function (aid) {
+      if (deGrupo[aid] && typeof obs[aid] === 'string' && obs[aid].trim()) r.observaciones[aid] = obs[aid].trim().slice(0, LIMITE_OBSERVACION);
+    });
+    var aj = d.ajustes && typeof d.ajustes === 'object' ? d.ajustes : {};
+    r.ajustes = { docente: limpiar(aj.docente).slice(0, 60), escuela: limpiar(aj.escuela).slice(0, 80) };
     // Conserva colecciones que agreguen versiones posteriores, sin tocarlas.
     Object.keys(d).forEach(function (k) {
       if (!(k in r)) r[k] = d[k];
@@ -271,6 +280,7 @@
       var d = leer();
       if (!buscarGrupo(id)) return fallo('No encontramos ese grupo.');
       d.grupos = d.grupos.filter(function (g) { return g.id !== id; });
+      d.alumnos.forEach(function (a) { if (a.grupoId === id) delete d.observaciones[a.id]; });
       d.alumnos = d.alumnos.filter(function (a) { return a.grupoId !== id; });
       delete d.asistencias[id];
       return resultado({});
@@ -326,6 +336,8 @@
       delete d.asistencias[grupoId]; // la lista nueva tiene alumnos nuevos: su historial empieza de cero
       var r = Almacen.agregarAlumnos(grupoId, entradas);
       if (!r.ok) { d.alumnos = respaldo; if (respaldoAsis) d.asistencias[grupoId] = respaldoAsis; return r; }
+      respaldo.forEach(function (a) { if (a.grupoId === grupoId) delete d.observaciones[a.id]; });
+      guardar();
       return r;
     },
 
@@ -356,6 +368,7 @@
       if (!buscarAlumno(id)) return fallo('No encontramos a ese alumno.');
       var gid = buscarAlumno(id).grupoId;
       d.alumnos = d.alumnos.filter(function (a) { return a.id !== id; });
+      delete d.observaciones[id];
       var asis = d.asistencias[gid] || {};
       Object.keys(asis).forEach(function (f) {
         delete asis[f][id];
@@ -447,6 +460,26 @@
       r.registros.reverse();
       if (r.clases) r.porcentaje = Math.round(100 * (r.clases - r.F) / r.clases);
       return r;
+    },
+
+    // ---------- Reporte para la familia (P20) ----------
+
+    LIMITE_OBSERVACION: LIMITE_OBSERVACION,
+    observacion: function (alumnoId) { return leer().observaciones[alumnoId] || ''; },
+    ponerObservacion: function (alumnoId, texto) {
+      if (!buscarAlumno(alumnoId)) return fallo('No encontramos a ese alumno.');
+      var t = texto == null ? '' : String(texto).replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+      if (t.length > LIMITE_OBSERVACION) return fallo('La observación es muy larga (máximo ' + LIMITE_OBSERVACION + ' letras).');
+      var d = leer();
+      if (t) d.observaciones[alumnoId] = t; else delete d.observaciones[alumnoId];
+      return resultado({ texto: t });
+    },
+    ajustes: function () { return copia(leer().ajustes); },
+    ponerAjustes: function (cambios) {
+      var a = leer().ajustes;
+      if (cambios && 'docente' in cambios) a.docente = limpiar(cambios.docente).slice(0, 60);
+      if (cambios && 'escuela' in cambios) a.escuela = limpiar(cambios.escuela).slice(0, 80);
+      return resultado({ ajustes: copia(a) });
     },
 
     // ---------- Respaldo (P19) ----------
