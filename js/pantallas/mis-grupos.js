@@ -97,7 +97,8 @@
           '<li><a class="tarjeta tarjeta-mi-grupo" href="#/mi-grupo/' + esc(g.id) + '">' +
           '  <span class="grupo-insignia" style="--color-grupo:' + esc(g.color) + '">' + esc(iniciales(g.nombre)) + '</span>' +
           '  <span class="mi-grupo-texto"><strong>' + esc(g.nombre) + '</strong>' +
-          '    <small>' + (g.asignatura ? esc(g.asignatura) + ' · ' : '') + plural(n, 'alumno', 'alumnos') + '</small></span>' +
+          '    <small>' + (g.asignatura ? esc(g.asignatura) + ' · ' : '') + plural(n, 'alumno', 'alumnos') + '</small>' +
+          (Almacen.lista(g.id, Almacen.hoy()) ? '<span class="marcas"><span class="marca marca-verde">✓ Lista de hoy</span></span>' : '') + '</span>' +
           '  <svg class="opcion-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>' +
           '</a></li>';
       }).join('');
@@ -239,7 +240,7 @@
       return formularioGrupo(g) +
         '<section class="tarjeta zona-borrar">' +
         '  <h2>Borrar grupo</h2>' +
-        '  <p>Se borran el grupo y ' + (n ? 'sus ' + plural(n, 'alumno', 'alumnos') : 'su lista') + ' de este dispositivo. No se puede deshacer.</p>' +
+        '  <p>Se borran el grupo, ' + (n ? 'sus ' + plural(n, 'alumno', 'alumnos') : 'su lista') + ' y su asistencia de este dispositivo. No se puede deshacer.</p>' +
         '  <button type="button" class="boton boton-peligro-borde boton-bloque" id="borrar-grupo">' + ICONO_BOTE + 'Borrar grupo ' + esc(g.nombre) + '</button>' +
         '</section>';
     },
@@ -299,8 +300,11 @@
         (Cuaderno.existe('mi-lista') && alumnos.length
           ? '    <a class="boton boton-chico" href="#/mi-lista/' + esc(g.id) + '">' + I.lista + 'Pasar lista</a>' : '') +
         '    <a class="boton boton-chico' + (Cuaderno.existe('mi-lista') && alumnos.length ? ' boton-secundario' : '') + '" href="#/mi-agregar/' + esc(g.id) + '">' + ICONO_MAS + 'Agregar alumnos</a>' +
+        (Cuaderno.existe('mi-historial') && alumnos.length && Almacen.fechasDeLista(g.id).length
+          ? '    <a class="boton boton-secundario boton-chico" href="#/mi-historial/' + esc(g.id) + '">' + I.tabla + 'Asistencia</a>' : '') +
         '    <a class="boton boton-secundario boton-chico" href="#/mi-grupo-editar/' + esc(g.id) + '">' + ICONO_LAPIZ + 'Editar grupo</a>' +
         '  </div>' +
+        (Almacen.lista(g.id, Almacen.hoy()) ? '  <p class="nota nota-lista-hoy">✓ Ya pasaste lista hoy.</p>' : '') +
         '</section>';
 
       if (!alumnos.length) {
@@ -509,7 +513,7 @@
         '</form>' +
         '<section class="tarjeta zona-borrar">' +
         '  <h2>Dar de baja</h2>' +
-        '  <p>Se quita de la lista de este grupo. Los demás conservan su número.</p>' +
+        '  <p>Se quita de la lista de este grupo, con su historial de asistencia. Los demás conservan su número.</p>' +
         '  <button type="button" class="boton boton-peligro-borde boton-bloque" id="borrar-alumno">' + ICONO_BOTE + 'Quitar de la lista</button>' +
         '</section>';
     },

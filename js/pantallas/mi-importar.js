@@ -233,7 +233,7 @@
       bloqueDestino += '' +
         '<fieldset class="campo opciones-reemplazo"><legend>' + esc(destino.nombre) + ' ya tiene ' + plural(actuales, 'alumno', 'alumnos') + '</legend>' +
         '<label class="interruptor-linea"><input type="radio" name="imp-modo" value="agregar"' + (estado.modoLista === 'agregar' ? ' checked' : '') + '><span>Agregar al final de la lista</span></label>' +
-        '<label class="interruptor-linea"><input type="radio" name="imp-modo" value="reemplazar"' + (estado.modoLista === 'reemplazar' ? ' checked' : '') + '><span>Reemplazar la lista <small>(se quitan los ' + plural(actuales, 'alumno actual', 'alumnos actuales') + ')</small></span></label>' +
+        '<label class="interruptor-linea"><input type="radio" name="imp-modo" value="reemplazar"' + (estado.modoLista === 'reemplazar' ? ' checked' : '') + '><span>Reemplazar la lista <small>(se quitan los ' + plural(actuales, 'alumno actual', 'alumnos actuales') + (Almacen.fechasDeLista(destino.id).length ? ' y su asistencia' : '') + ')</small></span></label>' +
         '</fieldset>';
     }
 

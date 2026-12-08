@@ -1090,6 +1090,55 @@ details#nivel-avanzado .nivel-cuenta { background: var(--verde-claro); color: va
 .opciones-reemplazo legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
 .opciones-reemplazo .interruptor-linea { margin: 0 0 10px; }
 
+/* Pase de lista real e historial (P18) */
+.fecha-lista { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 6px; }
+.fecha-lista .saludo-fecha { margin: 0; }
+.cambiar-fecha { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--texto-suave); }
+.cambiar-fecha input, .campo-otro-dia input { font: inherit; min-height: 44px; padding: 4px 8px; border: 2px solid var(--borde); border-radius: 10px; background: var(--superficie); color: var(--texto); }
+.cambiar-fecha input { font-size: .95rem; }
+.estado-guardado { font-size: .9rem; color: var(--texto-suave); margin: 0 0 10px; }
+.estado-guardado.estado-ok { color: var(--verde); font-weight: 600; }
+.estado-guardado.estado-error { color: var(--rojo); font-weight: 700; }
+.porcentaje-asistencia { flex: none; min-width: 4.2em; text-align: center; font-weight: 800; border-radius: 10px; padding: 6px 8px; font-size: .95rem; }
+.encabezado-historial { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 24px 0 12px; }
+.encabezado-historial .titulo-seccion { margin: 0; }
+.selector-orden { display: flex; gap: 6px; }
+.selector-orden .chip { font-size: .85rem; min-height: 44px; }
+.chip-activo { background: var(--azul); border-color: var(--azul); color: #fff; }
+.chip-activo:hover { color: #fff; }
+.lista-dias { list-style: none; margin: 0 0 12px; padding: 0; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; }
+.lista-dias li { border-bottom: 1px solid var(--borde); }
+.lista-dias li:last-child { border-bottom: 0; }
+.fila-dia { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 8px 14px; color: var(--texto); text-decoration: none; }
+.fila-dia:hover { background: #FBFCFE; }
+.fila-dia-fecha { font-weight: 600; }
+.fila-dia-fecha small { font-weight: 400; color: var(--texto-suave); }
+.fila-dia-cuentas { font-size: .88rem; color: var(--texto-suave); text-align: right; }
+.mas-dias summary { cursor: pointer; font-weight: 700; color: var(--azul); min-height: 44px; display: flex; align-items: center; }
+.campo-otro-dia { margin-top: 16px; }
+.campo-otro-dia input { width: 100%; min-height: 52px; }
+.marca-asistencia { font-size: .85rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.marca-A { background: var(--verde-claro); color: var(--verde); }
+.marca-F { background: var(--rojo-claro); color: var(--rojo); }
+.marca-R { background: var(--ambar-claro); color: var(--ambar); }
+.marca-J { background: var(--azul-claro); color: var(--azul); }
+.nombre-historial { font-size: 1.25rem; overflow-wrap: anywhere; }
+.porcentaje-grande { font-size: 1.05rem; }
+.porcentaje-grande strong { font-size: 1.6rem; }
+.aviso-chico-rojo { color: var(--rojo); background: var(--rojo-claro); border-radius: 10px; padding: 8px 12px; margin-top: 10px; }
+.asis-caja-alto { background: var(--verde-claro); color: var(--verde); }
+.asis-caja-medio { background: var(--ambar-claro); color: var(--ambar); }
+.asis-caja-bajo { background: var(--rojo-claro); color: var(--rojo); }
+.asis-caja-ne { background: var(--fondo); color: var(--texto-suave); }
+.asis-texto-alto strong { color: var(--verde); }
+.asis-texto-medio strong { color: var(--ambar); }
+.asis-texto-bajo strong { color: var(--rojo); }
+.nota-lista-hoy { color: var(--verde); font-weight: 600; margin: 12px 0 0; }
+.lista-hoy-real { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 10px; }
+.fila-hoy-real { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 12px 16px; }
+.fila-hoy-real .clase-grupo { font-size: 1.15rem; overflow-wrap: anywhere; min-width: 0; }
+.fila-hoy-real .boton { flex: none; }
+
 /* ---------- Pantallas muy angostas ---------- */
 
 @media (max-width: 359px) {

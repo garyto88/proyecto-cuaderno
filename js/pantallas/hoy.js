@@ -127,6 +127,32 @@
       '</li>';
   }
 
+  /** En modo "Mis grupos reales": acceso rápido al pase de lista de tus grupos. */
+  function misGruposHoy() {
+    if (!window.Almacen || Almacen.modo() !== 'real' || !Cuaderno.existe('mi-lista')) return '';
+    var grupos = Almacen.grupos().filter(function (g) { return Almacen.cuantosAlumnos(g.id); });
+    if (!grupos.length) {
+      return '<section class="tarjeta tarjeta-mis-grupos"><h2>Tus grupos reales</h2>' +
+        '<p>Agrega a tus alumnos para pasar lista de verdad.</p>' +
+        '<a class="boton boton-chico" href="#/mis-grupos">Ir a mis grupos</a></section>';
+    }
+    var hoy = Almacen.hoy();
+    return '' +
+      '<section aria-labelledby="titulo-mis-grupos-hoy">' +
+      '  <h2 class="titulo-seccion" id="titulo-mis-grupos-hoy">Tus grupos: pase de lista de hoy</h2>' +
+      '  <ul class="lista-hoy-real">' + grupos.map(function (g) {
+        var tomada = !!Almacen.lista(g.id, hoy);
+        return '<li class="tarjeta fila-hoy-real">' +
+          '<span class="clase-grupo" style="--color-grupo:' + esc(g.color) + '">' + esc(g.nombre) + '</span>' +
+          (tomada
+            ? '<a class="boton boton-secundario boton-chico" href="#/mi-lista-resumen/' + esc(g.id) + '/' + hoy + '">✓ Lista tomada</a>'
+            : '<a class="boton boton-chico" href="#/mi-lista/' + esc(g.id) + '">' + Cuaderno.iconos.lista + 'Pasar lista</a>') +
+          '</li>';
+      }).join('') + '</ul>' +
+      '  <p class="nota">Abajo siguen las clases de la demostración, con alumnos inventados.</p>' +
+      '</section>';
+  }
+
   Cuaderno.registrar('hoy', {
     titulo: 'Mi día',
     seccion: 'hoy',
@@ -168,7 +194,7 @@
         avisos.map(htmlAviso).join('') +
         '</section>' : '';
 
-      return encabezado + htmlClases + htmlAvisos;
+      return encabezado + misGruposHoy() + htmlClases + htmlAvisos;
     }
   });
 })();

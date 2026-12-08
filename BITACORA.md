@@ -8,6 +8,7 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 2. **"No entregó" (P7/P8):** en el cálculo cuenta como 5. ¿Te parece bien o prefieres que no cuente?
 3. **PDA de la planeación de ejemplo (P10):** no encontré en línea el texto oficial del PDA de Tecnología 2° para el contenido "Usos e implicaciones de la energía en los procesos técnicos", así que el Word lo marca como "redactado como ejemplo". Si me pasas el PDA exacto de tu Programa sintético (o el de tu programa analítico), lo cambio en `js/planeacion-ejemplo.js` y se vuelve a generar el Word. También conviene que confirmes el campo formativo (puse "De lo Humano y lo Comunitario") y la metodología (Aprendizaje Servicio).
 4. **Precio (P13):** la pantalla muestra "$99 MXN al mes, precio de prueba" y no dice si incluye IVA. En México el precio al público debe mostrarse con impuestos incluidos; para la app real conviene decidir si $99 ya trae IVA. También quedan por decidir (no los puse para no prometer nada): ¿habrá prueba gratis o un plan gratuito limitado (por ejemplo, solo pase de lista)? ¿pago anual con descuento? ¿precio para escuelas completas?
+6. **Porcentaje de asistencia (P18):** en "Mis grupos reales" el porcentaje cuenta asistencias, retardos y faltas justificadas (la justificada no lo baja), y solo cuenta los días en que el alumno ya estaba en la lista. ¿Así lo manejan en tu escuela? ¿Cuentan "3 retardos = 1 falta" o algún mínimo (por ejemplo, 80 %) para tener derecho a evaluación? Si me dices la regla, la agrego.
 5. ~~**Activar GitHub Pages**~~ — **Resuelta:** ya está activo. Enlace final: <https://garyto88.github.io/proyecto-cuaderno/> (revisado en vivo en P16b, 7 de diciembre de 2026).
 
 ## Entradas
@@ -401,3 +402,22 @@ Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
 **Qué sigue:** P18, pase de lista real sin internet con los grupos propios.
 
 **Problemas / notas:** Al reemplazar una lista se borran los alumnos anteriores; cuando exista la asistencia real (P18) habrá que avisar que también se pierde su historial o conservarlo.
+
+### 2026-12-07 22:29 (hora de Ciudad de México) — P18. Pase de lista real sin internet
+
+**Qué se hizo**
+- `js/almacen.js`: asistencia por grupo y fecha (`asistencias[grupo][AAAA-MM-DD][alumno] = A/F/R/J`). Valida fechas reales, solo guarda alumnos del grupo y valores válidos, limpia datos raros al leer. Historial por alumno: clases, A, F, R, J, porcentaje y faltas seguidas. Dar de baja a un alumno, borrar un grupo o reemplazar la lista también borran su asistencia (los avisos de confirmación ya lo dicen).
+- `js/pantallas/mi-lista.js` (nuevo):
+  - `#/mi-lista/<grupo>[/<fecha>]`: mismo pase de lista de un toque que la demostración, con **guardado automático en cada toque** (si el celular se apaga o se recarga a media lista, no se pierde) y botón "Guardar lista". Se puede cambiar el día para ponerse al corriente o corregir (no deja días futuros ni fechas inválidas). Marca a quien trae 3 faltas seguidas y a quien se agregó después de guardar la lista.
+  - `#/mi-lista-resumen/<grupo>/<fecha>`: cuántos vinieron, quién faltó, llegó tarde o justificó, aviso de 3 faltas seguidas y "Borrar esta lista" (con confirmación).
+  - `#/mi-historial/<grupo>`: número de listas, asistencia promedio, alumnos con faltas seguidas, aviso de quienes tienen menos de 80 %, lista por alumno (faltas, retardos, justificadas y porcentaje con color; orden por número o por menor asistencia), lista por día y "pasar o corregir la lista de otro día".
+  - `#/mi-historial-alumno/<grupo>/<alumno>`: porcentaje, contadores, aviso de faltas seguidas y día por día (tocar un día abre esa lista para corregirla).
+- Accesos: botones "Pasar lista" y "Asistencia" en el grupo, marca "✓ Lista de hoy" en Mis grupos, y en **Mi día** (solo en modo real) una sección "Tus grupos: pase de lista de hoy" arriba de las clases de la demostración.
+- `sw.js` v15. `herramientas/probar-mi-lista.js` (nuevo).
+- Habilidades usadas: `verification-before-completion`.
+
+**Verificación:** `probar-mi-lista.js`: 55 comprobaciones sin fallas, incluida una prueba **sin internet con el service worker activo** (abre la app, pasa lista, guarda, se cierra y se vuelve a abrir sin red y la falta sigue ahí). `revisar.js`: 36 pantallas × 2 tamaños sin errores. Todas las pruebas anteriores sin fallas (mis grupos 85, importar 52, captura, trimestre, apoyo, planeación, exámenes y precios). Revisé capturas a 390 px y en escritorio.
+
+**Qué sigue:** P19, respaldo (.json) y exportar asistencia y calificaciones a Excel.
+
+**Problemas / notas:** una sola lista por grupo y por día (si un grupo tiene dos clases el mismo día, se usa la misma lista). La regla del porcentaje queda como pregunta 6 para Edgar. Mi día sigue mostrando también las clases de la demostración.

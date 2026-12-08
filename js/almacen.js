@@ -7,7 +7,8 @@
  * Qué guarda (window.Almacen):
  *   grupos  → [{ id:'g-…', nombre:'1° A', asignatura:'Tecnología', color:'#1F4E79', creado:'AAAA-MM-DD' }]
  *   alumnos → [{ id:'a-…', grupoId:'g-…', numero:1, nombre:'García López Ana Sofía' }]
- *   (P18 en adelante agregará más colecciones dentro del mismo objeto.)
+ *   asistencias → { [grupoId]: { 'AAAA-MM-DD': { [alumnoId]: 'A'|'F'|'R'|'J' } } }   (P18)
+ *   (Versiones posteriores pueden agregar más colecciones dentro del mismo objeto.)
  *
  * Reglas:
  * - Toda lectura y escritura de localStorage va dentro de try/catch.
@@ -45,7 +46,10 @@
     }
   }
 
-  function vacio() { return { version: VERSION_DATOS, grupos: [], alumnos: [] }; }
+  function vacio() { return { version: VERSION_DATOS, grupos: [], alumnos: [], asistencias: {} }; }
+
+  var TIPOS = { A: 1, F: 1, R: 1, J: 1 };
+  var FECHA = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 
   function texto(v) { return typeof v === 'string' ? v : (v == null ? '' : String(v)); }
 
@@ -80,7 +84,23 @@
         nombre: limpiar(a.nombre).slice(0, LIMITE_NOMBRE_ALUMNO)
       });
     });
-    // Conserva colecciones que agreguen versiones posteriores (P18+), sin tocarlas.
+    // Asistencia: solo de grupos y alumnos que existen, fechas y valores válidos.
+    var deGrupo = {};
+    r.alumnos.forEach(function (a) { deGrupo[a.id] = a.grupoId; });
+    var asis = d.asistencias && typeof d.asistencias === 'object' ? d.asistencias : {};
+    Object.keys(asis).forEach(function (gid) {
+      if (!ids[gid] || !asis[gid] || typeof asis[gid] !== 'object') return;
+      Object.keys(asis[gid]).forEach(function (fecha) {
+        var marcas = asis[gid][fecha];
+        if (!FECHA.test(fecha) || !marcas || typeof marcas !== 'object') return;
+        var limpias = {}, hay = false;
+        Object.keys(marcas).forEach(function (aid) {
+          if (deGrupo[aid] === gid && TIPOS[marcas[aid]]) { limpias[aid] = marcas[aid]; hay = true; }
+        });
+        if (hay) { r.asistencias[gid] = r.asistencias[gid] || {}; r.asistencias[gid][fecha] = limpias; }
+      });
+    });
+    // Conserva colecciones que agreguen versiones posteriores, sin tocarlas.
     Object.keys(d).forEach(function (k) {
       if (!(k in r)) r[k] = d[k];
     });
@@ -252,6 +272,7 @@
       if (!buscarGrupo(id)) return fallo('No encontramos ese grupo.');
       d.grupos = d.grupos.filter(function (g) { return g.id !== id; });
       d.alumnos = d.alumnos.filter(function (a) { return a.grupoId !== id; });
+      delete d.asistencias[id];
       return resultado({});
     },
 
@@ -301,8 +322,10 @@
       var d = leer();
       var respaldo = d.alumnos.slice();
       d.alumnos = d.alumnos.filter(function (a) { return a.grupoId !== grupoId; });
+      var respaldoAsis = d.asistencias[grupoId];
+      delete d.asistencias[grupoId]; // la lista nueva tiene alumnos nuevos: su historial empieza de cero
       var r = Almacen.agregarAlumnos(grupoId, entradas);
-      if (!r.ok) { d.alumnos = respaldo; return r; }
+      if (!r.ok) { d.alumnos = respaldo; if (respaldoAsis) d.asistencias[grupoId] = respaldoAsis; return r; }
       return r;
     },
 
@@ -331,7 +354,13 @@
     borrarAlumno: function (id) {
       var d = leer();
       if (!buscarAlumno(id)) return fallo('No encontramos a ese alumno.');
+      var gid = buscarAlumno(id).grupoId;
       d.alumnos = d.alumnos.filter(function (a) { return a.id !== id; });
+      var asis = d.asistencias[gid] || {};
+      Object.keys(asis).forEach(function (f) {
+        delete asis[f][id];
+        if (!Object.keys(asis[f]).length) delete asis[f];
+      });
       return resultado({});
     },
 
@@ -348,6 +377,76 @@
       if (!buscarGrupo(grupoId)) return fallo('No encontramos ese grupo.');
       alumnosInternos(grupoId).forEach(function (a, i) { a.numero = i + 1; });
       return resultado({});
+    },
+
+    // ---------- Asistencia (P18) ----------
+
+    hoy: hoyISO,
+    /** ¿Es una fecha real 'AAAA-MM-DD'? (rechaza 2026-02-30) */
+    esFecha: function (f) {
+      if (!FECHA.test(String(f))) return false;
+      var p = f.split('-').map(Number);
+      var d = new Date(p[0], p[1] - 1, p[2]);
+      return d.getFullYear() === p[0] && d.getMonth() === p[1] - 1 && d.getDate() === p[2];
+    },
+
+    /** Marcas de un día: { alumnoId: 'A'|'F'|'R'|'J' } o null si no se ha pasado lista. */
+    lista: function (grupoId, fecha) {
+      var asis = leer().asistencias[grupoId];
+      return asis && asis[fecha] ? copia(asis[fecha]) : null;
+    },
+
+    /** Fechas con lista, de la más reciente a la más antigua. */
+    fechasDeLista: function (grupoId) {
+      return Object.keys(leer().asistencias[grupoId] || {}).sort().reverse();
+    },
+
+    /** Guarda (o corrige) la lista de un día. Solo se guardan alumnos del grupo y valores A, F, R, J. */
+    guardarLista: function (grupoId, fecha, marcas) {
+      if (!buscarGrupo(grupoId)) return fallo('No encontramos ese grupo.');
+      if (!Almacen.esFecha(fecha)) return fallo('La fecha no es válida.');
+      var delGrupo = {};
+      alumnosInternos(grupoId).forEach(function (a) { delGrupo[a.id] = true; });
+      var limpias = {}, n = 0;
+      Object.keys(marcas || {}).forEach(function (aid) {
+        if (delGrupo[aid] && TIPOS[marcas[aid]]) { limpias[aid] = marcas[aid]; n++; }
+      });
+      if (!n) return fallo('No hay alumnos en la lista.');
+      var d = leer();
+      d.asistencias[grupoId] = d.asistencias[grupoId] || {};
+      d.asistencias[grupoId][fecha] = limpias;
+      return resultado({ fecha: fecha });
+    },
+
+    borrarLista: function (grupoId, fecha) {
+      var asis = leer().asistencias[grupoId];
+      if (!asis || !asis[fecha]) return fallo('No hay lista de ese día.');
+      delete asis[fecha];
+      return resultado({});
+    },
+
+    /**
+     * Historial de un alumno.
+     * { clases, A, F, R, J, porcentaje (0-100 o null), faltasSeguidas, registros:[{ fecha, valor }] (más reciente primero) }
+     * Porcentaje de asistencia = (A + R + J) / clases: una falta justificada no lo baja.
+     * Solo cuentan los días en que el alumno estaba en la lista.
+     */
+    historialAlumno: function (alumnoId) {
+      var a = buscarAlumno(alumnoId);
+      var r = { clases: 0, A: 0, F: 0, R: 0, J: 0, porcentaje: null, faltasSeguidas: 0, registros: [] };
+      if (!a) return r;
+      var asis = leer().asistencias[a.grupoId] || {};
+      Object.keys(asis).sort().forEach(function (f) {
+        var v = asis[f][alumnoId];
+        if (!v) return;
+        r.clases++;
+        r[v]++;
+        r.registros.push({ fecha: f, valor: v });
+      });
+      for (var i = r.registros.length - 1; i >= 0 && r.registros[i].valor === 'F'; i--) r.faltasSeguidas++;
+      r.registros.reverse();
+      if (r.clases) r.porcentaje = Math.round(100 * (r.clases - r.F) / r.clases);
+      return r;
     },
 
     /** Solo para pruebas y para "Borrar todos mis datos". */
