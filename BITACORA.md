@@ -518,7 +518,7 @@ Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
   - Titular "Pasa lista, saca promedios y planea tu clase desde el celular", subtítulo, botón **"Probar la demostración"** (cabe en la primera pantalla a 360 px) y nota "Gratis, sin cuenta ni contraseña; alumnos inventados".
   - "¿Te suena?": 3 problemas concretos (lista en papel que se vuelve a capturar, promedios con calculadora, enterarse tarde de faltas).
   - **3 beneficios con capturas reales** de la demostración dentro de un marco de teléfono: pase de lista, promedio del trimestre en Excel y aviso a las familias (reporte para papás).
-  - Privacidad ("tus alumnos se quedan en tu celular"), **precio de prueba 9 MXN al mes** aclarando que hoy no se cobra nada y que es una maqueta para saber si sería útil, enlace a Planes y precios, y cierre con un segundo botón.
+  - Privacidad ("tus alumnos se quedan en tu celular"), **precio de prueba $99 MXN al mes** aclarando que hoy no se cobra nada y que es una maqueta para saber si sería útil, enlace a Planes y precios, y cierre con un segundo botón.
   - En escritorio el inicio va en dos columnas y los beneficios alternan texto e imagen.
 - Capturas en `imagenes/pantallas/*.webp` (unos 35 KB cada una), hechas con `herramientas/generar-capturas-presentacion.js` (reloj fijo en un martes a las 8:05; solo datos inventados, sin fotos de personas). Quedan guardadas para usarse sin internet (`sw.js` v21).
 - Corrección encontrada al probar: el recorrido de bienvenida ahora **se cierra si se cambia de pantalla** (por ejemplo, con el botón Atrás del celular); antes se quedaba encima.
@@ -531,3 +531,28 @@ Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
 **Qué sigue:** P25, revisión final de la fase 2 en el enlace en vivo.
 
 **Problemas / notas:** la página no tiene testimonios porque todavía no hay maestros que la hayan usado; cuando Edgar junte opiniones reales (con permiso), se pueden agregar.
+
+### 2026-12-08 03:08 (hora de Ciudad de México) — P25. Revisión final de la fase 2 en el enlace en vivo
+
+**Enlace revisado:** <https://garyto88.github.io/proyecto-cuaderno/> (el `index.html`, `sw.js` y `entrada.js` publicados son idénticos a `main`; `sw.js` v21).
+
+**Qué se hizo**
+- El candado de la sesión de las 23:06 tenía casi 4 horas (esa sesión se cortó después de P24); lo reemplacé.
+- **Pantallas y consola en vivo:** `revisar.js` contra el enlace: **46 pantallas × 2 tamaños** (390 px y 1280 px) sin errores de consola ni de red, sin desbordamiento y sin botones de menos de 44 px.
+- **Todas las pruebas en vivo, sin fallas (494 comprobaciones):** mis grupos 85, importar 52, pase de lista 55, respaldo 28, reportes 43, diario 31, calendario 28, bienvenida 21, presentación 26, captura 33, trimestre 10, apoyo 15, planeación 19, exámenes 32 y precios 16.
+- **Prueba nueva `herramientas/probar-persistencia.js` (80 comprobaciones, celular y escritorio):** usa un perfil de navegador guardado en disco con el service worker activo, como un teléfono real:
+  1. La primera vez se llena todo **desde la pantalla**: recorrido de bienvenida (saltado), grupo "1° A" con color, 4 alumnos pegados (con acentos y ñ), pase de lista de hoy, nota del diario, firma y observación del reporte para papás y una fecha propia en el calendario.
+  2. Se **cierra el navegador por completo** y se vuelve a abrir con internet: lo guardado es idéntico, el recorrido ya no sale, Mi día muestra "1° A ✓ Lista tomada", y cada pantalla (grupo, lista, historial, diario con buscador, reporte con firma y observación, mensaje de WhatsApp, calendario) conserva sus datos.
+  3. Se cierra y se abre **sin internet**: la app abre desde la copia guardada, los datos están y se puede cambiar la lista (se guarda).
+  4. Se vuelve a abrir con internet: el cambio hecho sin conexión se conservó.
+  Comprobé que la prueba sí detecta una pérdida de datos (con un perfil nuevo al reabrir falla y termina con código 1).
+- **Instalación:** los 47 archivos que el service worker guarda para usar sin internet, el manifiesto y sus 4 íconos responden 200 en el enlace.
+- Revisé las capturas en vivo (Mi día a 390 px y calendario sin internet en escritorio).
+- Las 6 pruebas de la demostración (captura, trimestre, apoyo, planeación, exámenes y precios) tenían fijo `localhost`; ahora aceptan `BASE` como las demás, para correrlas contra el enlace publicado (siguen funcionando igual en local: 125 comprobaciones sin fallas). README: cómo usar `BASE` y lista de pruebas actualizada.
+- Bitácora: en la entrada de P24 decía "precio de prueba 9 MXN"; corregido a **$99** (la app siempre mostró $99).
+- No hubo que cambiar la app: no se encontraron errores.
+- Habilidades usadas: `verification-before-completion` y `systematic-debugging` (la primera corrida marcó 2 fallas en la etiqueta "Mis datos" de Mi día; la causa era mi prueba: Mi día es de la demostración y por diseño dice "Demo", con tus grupos reales arriba. Ajusté la comprobación, no la app).
+
+**Qué sigue:** ya no quedan pendientes en `PENDIENTES.md`. Lo que falta depende de Edgar: crear el formulario con `ENCUESTA.md` y pegar el enlace en `js/config.js` (y subir la versión de `sw.js`), y contestar las preguntas 1, 2, 3, 4, 6, 7 y 8.
+
+**Problemas / notas:** ninguno en la app. Nota: los datos viven en el almacenamiento del navegador; si el maestro borra los datos del sitio o desinstala el navegador, se pierden (por eso existe el respaldo de P19). En iPhone, Safari puede borrar los datos guardados de un sitio que no se abre en 7 días de uso del navegador si la app **no** está instalada en la pantalla de inicio; conviene recomendar instalarla y hacer respaldos.

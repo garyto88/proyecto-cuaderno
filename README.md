@@ -59,7 +59,7 @@ python3 -m http.server 8123
 | `js/planeacion-ejemplo.js`, `js/examen-ejemplo.js` | Contenido de la planeación y del examen de ejemplo. Lo usan las pantallas y los generadores. |
 | `ejemplos/` | Archivos que se descargan desde la app: `planeacion-tecnologia-2.docx` y `examen-ejemplo.pdf`. |
 | `herramientas/generar-*.js` | Vuelven a crear el Word y el PDF de `ejemplos/` cuando cambias su contenido. |
-| `herramientas/probar-*.js` | Pruebas de cada pantalla (captura, trimestre, apoyo, planeación, exámenes, mis grupos, importar). |
+| `herramientas/probar-*.js` | Pruebas de cada pantalla (captura, trimestre, apoyo, planeación, exámenes, mis grupos, importar, pase de lista, respaldo, reportes, diario, calendario, bienvenida y presentación). `probar-persistencia.js` comprueba que los datos se conservan al cerrar y volver a abrir el navegador, con y sin internet. |
 | `js/config.js`, `ENCUESTA.md` | Enlace de la encuesta (`URL_ENCUESTA`) y las 5 preguntas listas para crear el formulario de Google. |
 | `GUIA_PRESENTACION.md` | Cómo enseñar la maqueta a otros maestros, qué preguntarles y mensaje de WhatsApp para mandar el enlace. |
 | `PENDIENTES.md`, `BITACORA.md` | Lista de trabajo y registro de cada sesión. |
@@ -90,3 +90,5 @@ Luego sube el número de `VERSION` en `sw.js` para que los celulares bajen el ar
 python3 -m http.server 8123 &
 NODE_PATH=$(npm root -g) node herramientas/revisar.js capturas hoy grupos evaluar
 ```
+
+Para revisar el enlace publicado en lugar del servidor local, antepón `BASE=https://garyto88.github.io/proyecto-cuaderno/` (sirve para `revisar.js` y para todas las pruebas `probar-*.js`).
