@@ -5,7 +5,8 @@ Cuaderno.registrar('mas', {
   render: function () {
     var I = Cuaderno.iconos;
     var opciones = [
-      { ruta: 'precios', icono: I.etiqueta, titulo: 'Planes y precios', detalle: 'Cuánto costaría y qué incluye' }
+      { ruta: 'precios', icono: I.etiqueta, titulo: 'Planes y precios', detalle: 'Cuánto costaría y qué incluye' },
+      { ruta: 'mi-respaldo', icono: I.descarga, titulo: 'Respaldo de mis datos', detalle: 'Pasa tus grupos reales a otro teléfono o descarga la asistencia en Excel' }
     ];
     if (!Cuaderno.estaInstalada()) {
       opciones.push({ id: 'opcion-instalar', icono: I.celular, titulo: 'Instalar en mi celular', detalle: 'Ábrela como una app, desde tu pantalla de inicio' });

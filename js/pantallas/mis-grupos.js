@@ -38,7 +38,8 @@
         ? '<li>Suele pasar en el modo privado o incógnito. Abre la página en una ventana normal o instálala en tu celular.</li>'
         : '') +
       '    <li>Nadie más los ve: no hay cuentas ni servidor. Tampoco el autor de la app.</li>' +
-      '    <li>Si borras los datos del navegador o desinstalas la app, <strong>se pierden</strong>. Conserva tu lista original de control escolar.</li>' +
+      '    <li>Si borras los datos del navegador o desinstalas la app, <strong>se pierden</strong>. ' +
+      (Cuaderno.existe('mi-respaldo') ? 'Descarga un <a href="#/mi-respaldo">respaldo</a> de vez en cuando.' : 'Conserva tu lista original de control escolar.') + '</li>' +
       '    <li>En iPhone, la app instalada en la pantalla de inicio y Safari guardan por separado: captura tus grupos desde donde la vayas a usar.</li>' +
       '    <li>Son datos de tus alumnos: usa un teléfono con bloqueo de pantalla.</li>' +
       '  </ul>' +
@@ -121,7 +122,11 @@
 
       return '' +
         avisoPrivacidad(grupos.length === 0) +
+        recordatorioRespaldo(grupos.length) +
         cuerpo +
+        (grupos.length && Cuaderno.existe('mi-respaldo')
+          ? Cuaderno.menu([{ ruta: 'mi-respaldo', icono: I.descarga, titulo: 'Respaldo y Excel', detalle: 'Pasa tus datos a otro teléfono o descarga la asistencia' }])
+          : '') +
         '<section class="tarjeta tarjeta-volver-demo">' +
         '  <h2>¿Quieres ver la demostración?</h2>' +
         '  <p>La demostración usa alumnos inventados. Tus grupos se quedan guardados aquí y puedes volver cuando quieras.</p>' +
@@ -138,6 +143,19 @@
       });
     }
   });
+
+  /** Aviso si hay listas guardadas y no hay respaldo reciente (más de 7 días). */
+  function recordatorioRespaldo(hayGrupos) {
+    if (!hayGrupos || !Cuaderno.existe('mi-respaldo') || !Almacen.disponible()) return '';
+    var c = Almacen.cuenta();
+    if (c.listas < 3) return '';
+    var ultimo = Almacen.ultimoRespaldo();
+    var dias = ultimo ? Math.floor((Date.now() - new Date(ultimo).getTime()) / 86400000) : null;
+    if (dias !== null && dias < 7) return '';
+    return '<p class="aviso-chico aviso-chico-ambar aviso-respaldo">' +
+      (ultimo ? 'Tu último respaldo tiene ' + dias + ' días.' : 'Todavía no tienes un respaldo de tus listas.') +
+      ' <a href="#/mi-respaldo">Descargar respaldo</a></p>';
+  }
 
   /** Texto corto para la insignia: "1° A" → "1°A", "Electrónica 2B" → "E2B" (máx. 4 letras). */
   function iniciales(nombre) {

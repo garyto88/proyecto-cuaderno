@@ -9,6 +9,7 @@ Cada sesión agrega una entrada al final: fecha y hora, qué hizo, qué sigue y 
 3. **PDA de la planeación de ejemplo (P10):** no encontré en línea el texto oficial del PDA de Tecnología 2° para el contenido "Usos e implicaciones de la energía en los procesos técnicos", así que el Word lo marca como "redactado como ejemplo". Si me pasas el PDA exacto de tu Programa sintético (o el de tu programa analítico), lo cambio en `js/planeacion-ejemplo.js` y se vuelve a generar el Word. También conviene que confirmes el campo formativo (puse "De lo Humano y lo Comunitario") y la metodología (Aprendizaje Servicio).
 4. **Precio (P13):** la pantalla muestra "$99 MXN al mes, precio de prueba" y no dice si incluye IVA. En México el precio al público debe mostrarse con impuestos incluidos; para la app real conviene decidir si $99 ya trae IVA. También quedan por decidir (no los puse para no prometer nada): ¿habrá prueba gratis o un plan gratuito limitado (por ejemplo, solo pase de lista)? ¿pago anual con descuento? ¿precio para escuelas completas?
 6. **Porcentaje de asistencia (P18):** en "Mis grupos reales" el porcentaje cuenta asistencias, retardos y faltas justificadas (la justificada no lo baja), y solo cuenta los días en que el alumno ya estaba en la lista. ¿Así lo manejan en tu escuela? ¿Cuentan "3 retardos = 1 falta" o algún mínimo (por ejemplo, 80 %) para tener derecho a evaluación? Si me dices la regla, la agrego.
+7. **Calificaciones con grupos reales (P19):** la fase 2 guarda grupos, alumnos y asistencia reales, pero los criterios, la captura de calificaciones y el trimestre siguen funcionando solo con la demostración. Por eso el Excel de P19 exporta la asistencia real (las calificaciones de la demostración ya se descargan en "Calificación del trimestre"). ¿Quieres que agregue un pendiente para capturar calificaciones con los grupos reales? Ayudaría también al reporte para papás (P20), que pide calificación parcial y trabajos sin entregar.
 5. ~~**Activar GitHub Pages**~~ — **Resuelta:** ya está activo. Enlace final: <https://garyto88.github.io/proyecto-cuaderno/> (revisado en vivo en P16b, 7 de diciembre de 2026).
 
 ## Entradas
@@ -421,3 +422,21 @@ Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
 **Qué sigue:** P19, respaldo (.json) y exportar asistencia y calificaciones a Excel.
 
 **Problemas / notas:** una sola lista por grupo y por día (si un grupo tiene dos clases el mismo día, se usa la misma lista). La regla del porcentaje queda como pregunta 6 para Edgar. Mi día sigue mostrando también las clases de la demostración.
+
+### 2026-12-07 22:34 (hora de Ciudad de México) — P19. Respaldo y exportación a Excel
+
+**Qué se hizo**
+- `js/almacen.js`: `respaldo()`, `revisarRespaldo()` (revisa sin cambiar nada: que sea un respaldo de la app, formato compatible y con grupos; limpia lo inválido), `restaurar()` (reemplaza todo y antes aparta lo anterior en `cuaderno.mis-datos.v1.antes-de-restaurar`), `cuenta()` y fecha del último respaldo.
+- `js/pantallas/mi-respaldo.js` (nuevo), `#/mi-respaldo` "Respaldo y Excel":
+  - **Descargar respaldo** `respaldo-cuaderno-AAAA-MM-DD.json` (grupos, alumnos y asistencia) y, si el teléfono lo permite, **"Enviar respaldo"** con el menú de compartir (correo, Drive…). Muestra cuándo fue el último respaldo y aconseja otro si pasó más de una semana. Advierte que el archivo tiene nombres de alumnos.
+  - **Restaurar**: elegir el .json, ver qué trae (fecha, grupos, alumnos, listas) y confirmar; si ya hay datos, avisa en rojo que se reemplaza todo. Mensajes claros para archivos que no son respaldo, de una versión más nueva o sin grupos.
+  - **Exportar asistencia a Excel** `asistencia-AAAA-MM-DD.xlsx`: una hoja por grupo (alumno × día con A/F/R/J, totales, % con formato de porcentaje y filtros) y la hoja "Cómo leerlo". Nombres de hoja limpios (sin `[]:*?/\`). Aviso amable si no hay internet la primera vez.
+- Accesos: "Respaldo y Excel" en Mis grupos reales, "Respaldo de mis datos" en Más, recordatorio en Mis grupos cuando hay 3 listas o más y no hay respaldo reciente, y enlace en el aviso de privacidad.
+- `sw.js` v16. `herramientas/probar-respaldo.js` y `herramientas/revisar-excel-asistencia.py` (nuevos).
+- Habilidades usadas: `verification-before-completion` y `xlsx` (revisión del Excel con openpyxl).
+
+**Verificación:** `probar-respaldo.js`: 28 comprobaciones sin fallas (descargar en un "teléfono", restaurar en otro navegador limpio con asistencia, color y números iguales, reemplazar con datos, 4 archivos inválidos, recordatorio, Excel con y sin internet). `revisar-excel-asistencia.py`: 8 comprobaciones del Excel (hojas, encabezados, A/F/R/J por día, totales, 33 % con formato). `revisar.js`: 37 pantallas × 2 tamaños sin errores. Todas las pruebas anteriores sin fallas.
+
+**Qué sigue:** P20, reporte para papás. Ver pregunta 7: con grupos reales todavía no hay calificaciones ni trabajos sin entregar.
+
+**Problemas / notas:** las calificaciones reales no existen todavía (pregunta 7). Restaurar reemplaza todo; no mezcla dos teléfonos.

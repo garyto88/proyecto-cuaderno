@@ -449,6 +449,68 @@
       return r;
     },
 
+    // ---------- Respaldo (P19) ----------
+
+    /** Resumen de lo que hay: { grupos, alumnos, listas }. Acepta otros datos (por ejemplo, un respaldo ya normalizado). */
+    cuenta: function (d) {
+      d = d || leer();
+      var listas = 0;
+      Object.keys(d.asistencias || {}).forEach(function (g) { listas += Object.keys(d.asistencias[g]).length; });
+      return { grupos: d.grupos.length, alumnos: d.alumnos.length, listas: listas };
+    },
+
+    /** Objeto listo para guardar como archivo .json. */
+    respaldo: function () {
+      return {
+        app: 'Proyecto Cuaderno',
+        tipo: 'respaldo',
+        formato: 1,
+        creado: new Date().toISOString(),
+        datos: copia(leer())
+      };
+    },
+
+    /**
+     * Revisa un respaldo (texto o ya interpretado) SIN cambiar nada.
+     * Devuelve { ok, error } o { ok, datos (normalizados), creado, cuenta }.
+     */
+    revisarRespaldo: function (entrada) {
+      var obj = entrada;
+      if (typeof entrada === 'string') {
+        try { obj = JSON.parse(entrada.replace(/^\uFEFF/, '')); } catch (e) { return fallo('El archivo no es un respaldo de Proyecto Cuaderno (no se pudo leer).'); }
+      }
+      if (!obj || obj.tipo !== 'respaldo' || !obj.datos || typeof obj.datos !== 'object') {
+        return fallo('El archivo no es un respaldo de Proyecto Cuaderno.');
+      }
+      if (Number(obj.formato) > 1) return fallo('Este respaldo se hizo con una versión más nueva de la app. Actualiza la página e inténtalo de nuevo.');
+      var datos = normalizar(obj.datos);
+      var cuenta = Almacen.cuenta(datos);
+      if (!cuenta.grupos) return fallo('El respaldo no tiene grupos.');
+      return { ok: true, datos: datos, creado: typeof obj.creado === 'string' ? obj.creado : '', cuenta: cuenta };
+    },
+
+    /**
+     * Reemplaza TODO lo de este dispositivo con el respaldo.
+     * Antes guarda una copia de lo que había en CLAVE + '.antes-de-restaurar' (por si hay que rescatarlo).
+     */
+    restaurar: function (entrada) {
+      var r = Almacen.revisarRespaldo(entrada);
+      if (!r.ok) return r;
+      if (disponible) {
+        try { window.localStorage.setItem(CLAVE + '.antes-de-restaurar', JSON.stringify(leer())); } catch (e) { /* sin espacio: se sigue */ }
+      }
+      memoria = r.datos;
+      return resultado({ cuenta: r.cuenta });
+    },
+
+    /** Fecha (ISO) del último respaldo descargado en este dispositivo, o ''. */
+    ultimoRespaldo: function () {
+      try { return window.localStorage.getItem(CLAVE + '.ultimo-respaldo') || ''; } catch (e) { return ''; }
+    },
+    marcarRespaldo: function () {
+      try { window.localStorage.setItem(CLAVE + '.ultimo-respaldo', new Date().toISOString()); } catch (e) { /* no pasa nada */ }
+    },
+
     /** Solo para pruebas y para "Borrar todos mis datos". */
     _reiniciarMemoria: function () { memoria = null; }
   };

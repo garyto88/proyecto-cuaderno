@@ -1133,6 +1133,11 @@ details#nivel-avanzado .nivel-cuenta { background: var(--verde-claro); color: va
 .asis-texto-alto strong { color: var(--verde); }
 .asis-texto-medio strong { color: var(--ambar); }
 .asis-texto-bajo strong { color: var(--rojo); }
+.previa-respaldo { margin-top: 14px; }
+.previa-respaldo .lista-simple { font-size: .95rem; }
+.previa-respaldo .aviso-chico-rojo { margin: 0 0 12px; }
+.aviso-respaldo { margin: 0 0 16px; }
+.lista-mis-grupos + .acciones-mis-grupos + .lista-menu { margin-bottom: 20px; }
 .nota-lista-hoy { color: var(--verde); font-weight: 600; margin: 12px 0 0; }
 .lista-hoy-real { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 10px; }
 .fila-hoy-real { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 12px 16px; }
