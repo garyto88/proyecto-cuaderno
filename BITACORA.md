@@ -556,3 +556,11 @@ Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
 **Qué sigue:** ya no quedan pendientes en `PENDIENTES.md`. Lo que falta depende de Edgar: crear el formulario con `ENCUESTA.md` y pegar el enlace en `js/config.js` (y subir la versión de `sw.js`), y contestar las preguntas 1, 2, 3, 4, 6, 7 y 8.
 
 **Problemas / notas:** ninguno en la app. Nota: los datos viven en el almacenamiento del navegador; si el maestro borra los datos del sitio o desinstala el navegador, se pierden (por eso existe el respaldo de P19). En iPhone, Safari puede borrar los datos guardados de un sitio que no se abre en 7 días de uso del navegador si la app **no** está instalada en la pantalla de inicio; conviene recomendar instalarla y hacer respaldos.
+
+### 2026-12-08 03:55 (hora de Ciudad de México) — Sesión sin pendientes
+
+- Revisé `PENDIENTES.md`: todos los pendientes (P0 a P25) están marcados como terminados. No hay respuestas nuevas de Edgar en "Preguntas para Edgar" ni cambios suyos en el repositorio, y `URL_ENCUESTA` sigue vacía.
+- No se cambió la app. No agregué pendientes nuevos por mi cuenta: la pregunta 7 (calificaciones con grupos reales) espera la decisión de Edgar.
+- **Qué sigue:** depende de Edgar: crear el formulario con `ENCUESTA.md`, pegar el enlace en `js/config.js` (y subir la versión de `sw.js`), contestar las preguntas 1, 2, 3, 4, 6, 7 y 8, o agregar pendientes nuevos a `PENDIENTES.md`.
+- Habilidades usadas: ninguna (no hubo trabajo que verificar).
+- **Problemas:** ninguno.
