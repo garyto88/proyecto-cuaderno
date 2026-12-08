@@ -13,7 +13,7 @@ const D = process.argv[2] || 'capturas'; require('fs').mkdirSync(D, { recursive:
   p.on('pageerror', e => errores.push(e.message));
   p.on('console', m => { if (m.type() === 'error') errores.push(m.text()); });
   const ok = (cond, msg) => { console.log((cond ? 'OK   ' : 'FALLA') + ' ' + msg); if (!cond) errores.push(msg); };
-  const B = 'http://localhost:8123/index.html#/';
+  const B = (process.env.BASE || 'http://localhost:8123/') + 'index.html#/';
   await p.goto(B + 'captura'); await p.waitForTimeout(200);
   ok(await p.locator('.lista-actividades li').count() === 3, 'inicio: 3 actividades sin calificar');
   await p.locator('.actividad-opcion').first().tap(); await p.waitForTimeout(200);

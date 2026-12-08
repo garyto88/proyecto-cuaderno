@@ -16,7 +16,7 @@ fs.mkdirSync(D, { recursive: true });
   p.on('pageerror', e => errores.push(e.message));
   p.on('console', m => { if (m.type() === 'error') errores.push(m.text()); });
   const ok = (cond, msg) => { console.log((cond ? 'OK   ' : 'FALLA') + ' ' + msg); if (!cond) errores.push(msg); };
-  const B = 'http://localhost:8123/index.html#/';
+  const B = (process.env.BASE || 'http://localhost:8123/') + 'index.html#/';
 
   // Menú Planear: ya no dice "Próximamente"
   await p.goto(B + 'planear'); await p.waitForTimeout(200);

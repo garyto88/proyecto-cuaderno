@@ -14,7 +14,7 @@ fs.mkdirSync(D, { recursive: true });
   const errores = [];
   const ok = (cond, msg) => { console.log((cond ? 'OK   ' : 'FALLA') + ' ' + msg); if (!cond) errores.push(msg); };
   const vigilar = p => { p.on('pageerror', e => errores.push(e.message)); p.on('console', m => { if (m.type() === 'error') errores.push(m.text()); }); };
-  const B = 'http://localhost:8123/index.html#/';
+  const B = (process.env.BASE || 'http://localhost:8123/') + 'index.html#/';
 
   // 1. Encuesta sin configurar (como viene en el repositorio)
   let c = await b.newContext(opciones); let p = await c.newPage(); vigilar(p);

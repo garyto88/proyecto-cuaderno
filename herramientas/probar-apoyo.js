@@ -10,13 +10,13 @@ fs.mkdirSync(D, { recursive: true });
 (async () => {
   const b = await chromium.launch();
   const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  await c.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'http://localhost:8123' });
+  await c.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(process.env.BASE || 'http://localhost:8123/').origin });
   const p = await c.newPage();
   const errores = [];
   p.on('pageerror', e => errores.push(e.message));
   p.on('console', m => { if (m.type() === 'error') errores.push(m.text()); });
   const ok = (cond, msg) => { console.log((cond ? 'OK   ' : 'FALLA') + ' ' + msg); if (!cond) errores.push(msg); };
-  const B = 'http://localhost:8123/index.html#/';
+  const B = (process.env.BASE || 'http://localhost:8123/') + 'index.html#/';
 
   // Desde Mi día
   await p.goto(B + 'hoy'); await p.waitForTimeout(200);

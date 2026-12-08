@@ -22,7 +22,7 @@ fs.mkdirSync(D, { recursive: true });
   await p.route('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/**', ruta => cdnDisponible
     ? ruta.fulfill({ path: process.env.SHEETJS, contentType: 'application/javascript' })
     : ruta.abort());
-  const B = 'http://localhost:8123/index.html#/';
+  const B = (process.env.BASE || 'http://localhost:8123/') + 'index.html#/';
 
   await p.goto(B + 'trimestre'); await p.waitForTimeout(200);
   ok((await p.textContent('#titulo-pantalla')) === 'Trimestre 1° A', 'sin grupo abre 1° A');
