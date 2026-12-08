@@ -495,3 +495,18 @@ Se hizo P16b; ya no quedan pendientes abiertos. Se borra `EN_CURSO.md`.
 **Qué sigue:** P23, recorrido de bienvenida.
 
 **Problemas / notas:** ver pregunta 8 sobre el calendario oficial. La demostración (Mi día) sigue usando sus propios días sin clases aunque el maestro cambie el calendario.
+
+### 2026-12-07 22:59 (hora de Ciudad de México) — P23. Recorrido de bienvenida
+
+**Qué se hizo**
+- `js/pantallas/bienvenida.js` (nuevo): ventana con **5 pasos cortos** (qué es la maqueta; Mi día; pase de lista y calificaciones; grupos reales sin internet y datos solo en el celular; planeaciones, exámenes y reportes para papás). Cada paso con dibujo hecho con SVG, "Paso N de 5", puntos para saltar a cualquier paso, Anterior/Siguiente y "¡Empezar!" al final.
+- Sale **la primera vez** que se toca "Probar la demostración" (se recuerda en el dispositivo). Quien llega por un enlace directo no lo ve. Se puede **saltar** (botón o Esc) y **volver a ver** desde Más → "Ver recorrido de bienvenida".
+- Accesible: `<dialog>` modal, foco en el título de cada paso, flechas del teclado, deslizar el dedo para cambiar de paso, botones de 44 px o más. Animación corta de entrada y de cambio de paso (CSS, 220–250 ms), que se apaga con "reducir movimiento".
+- `sw.js` v20. `herramientas/probar-bienvenida.js` (nuevo).
+- Habilidades usadas: `verification-before-completion` y `motion-web` (animaciones cortas con CSS, solo para mostrar el cambio de paso).
+
+**Verificación:** `probar-bienvenida.js`: 21 comprobaciones sin fallas (celular y escritorio). `revisar.js`: 46 pantallas × 2 tamaños sin errores. Todas las pruebas anteriores sin fallas.
+
+**Qué sigue:** P24, página de presentación para maestros que llegan por el enlace.
+
+**Problemas:** ninguno.

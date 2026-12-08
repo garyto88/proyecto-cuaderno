@@ -27,10 +27,15 @@
             '<span><strong>' + Cuaderno.esc(b.titulo) + '</strong><small>' + Cuaderno.esc(b.texto) + '</small></span></li>';
         }).join('') +
         '  </ul>' +
-        '  <a class="boton boton-grande" href="#/hoy">Probar la demostración</a>' +
+        '  <a class="boton boton-grande" href="#/hoy" id="probar-demo">Probar la demostración</a>' +
         '  <p class="nota">Sin cuenta ni contraseña. Es una maqueta: los alumnos y las calificaciones son inventados.</p>' +
         '  <p class="entrada-provisional">"Proyecto Cuaderno" es un nombre provisional.</p>' +
         '</section>';
+    },
+    alMostrar: function (contenedor) {
+      var boton = contenedor.querySelector('#probar-demo');
+      // La primera vez, al entrar sale el recorrido de bienvenida (P23).
+      if (boton && Cuaderno.bienvenida) boton.addEventListener('click', Cuaderno.bienvenida.alEntrar);
     }
   });
 })();

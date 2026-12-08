@@ -12,10 +12,13 @@ Cuaderno.registrar('mas', {
     if (!Cuaderno.estaInstalada()) {
       opciones.push({ id: 'opcion-instalar', icono: I.celular, titulo: 'Instalar en mi celular', detalle: 'Ábrela como una app, desde tu pantalla de inicio' });
     }
+    opciones.push({ id: 'ver-recorrido', icono: I.toque, titulo: 'Ver recorrido de bienvenida', detalle: '5 pasos cortos que explican la app' });
     opciones.push({ ruta: 'acerca', icono: I.info, titulo: 'Acerca de esta demostración', detalle: 'Qué es y qué no es esta maqueta' });
     return '<p class="intro">Opciones generales de la demostración.</p>' + Cuaderno.menu(opciones);
   },
   alMostrar: function (contenedor) {
+    var recorrido = contenedor.querySelector('#ver-recorrido');
+    if (recorrido && Cuaderno.bienvenida) recorrido.addEventListener('click', Cuaderno.bienvenida.mostrar);
     var boton = contenedor.querySelector('#opcion-instalar');
     if (!boton) return;
     boton.addEventListener('click', function () {
